@@ -32,6 +32,7 @@ CARRY_BETA = 0.35
 INPUT_GAIN = 0.60
 LEAK_LAMBDA = 0.35
 FRAME_DIM = 64 * 64
+GRID = 64
 
 
 class FadingMemoryReservoir:
@@ -41,6 +42,9 @@ class FadingMemoryReservoir:
         rng = np.random.default_rng(seed)
         self.W_in = rng.standard_normal((res, frame_dim)).astype(np.float32)
         self.W_in /= np.sqrt(frame_dim)
+        # Spatial readout: transposed linear layer 729 -> 64x64 for ACTION6 argmax
+        self.W_spatial = rng.standard_normal((GRID * GRID, res)).astype(np.float32)
+        self.W_spatial /= np.sqrt(res)
         self.x = np.zeros(res, dtype=np.float32)
         self.history: list[np.ndarray] = []
 
@@ -50,6 +54,12 @@ class FadingMemoryReservoir:
         self.x = (1.0 - LEAK_LAMBDA) * self.x + LEAK_LAMBDA * act
         self.history.append(self.x.copy())
         return self.x
+
+    def spatial_argmax(self) -> tuple[int, int]:
+        """Project 729-d state onto the 64x64 grid; return argmax (u, v)."""
+        flat = self.W_spatial @ self.x
+        idx = int(np.argmax(flat))
+        return idx % GRID, idx // GRID
 
 
 def frame_to_drive(frame) -> np.ndarray:
@@ -65,24 +75,31 @@ def frame_to_drive(frame) -> np.ndarray:
     return img.reshape(-1).astype(np.float32)
 
 
-def _complex_data(state_vec) -> dict:
-    """Coordinates for complex ACTION6 (must be in [0, 63])."""
+def _complex_data(state_vec, res=None) -> dict:
+    """Coordinates for complex ACTION6 (must be in [0, 63]).
+
+    Prefer spatial_argmax projection of the 729-d state onto the 64x64 grid;
+    fall back to the state-based heuristic if no reservoir is provided.
+    """
+    if res is not None:
+        x, y = res.spatial_argmax()
+        return {"x": int(x) % 64, "y": int(y) % 64}
     return {"x": int(abs(int(state_vec[0] * 100)) % 64),
             "y": int(abs(int(state_vec[1] * 100)) % 64)}
 
 
-def choose_action(state_vec, available_actions):
+def choose_action(state_vec, available_actions, res=None):
     """Deterministic-but-state-dependent action choice from the available set."""
     acts = [GameAction.from_id(a) for a in available_actions]
     if not acts:
         return GameAction.RESET, None
     if len(acts) == 1:
         action = acts[0]
-        return action, (_complex_data(state_vec) if action.is_complex() else None)
+        return action, (_complex_data(state_vec, res) if action.is_complex() else None)
     k = len(acts)
     scores = [np.mean(state_vec[j::k]) for j in range(k)]
     action = acts[int(np.argmax(scores))]
-    return action, (_complex_data(state_vec) if action.is_complex() else None)
+    return action, (_complex_data(state_vec, res) if action.is_complex() else None)
 
 
 def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
@@ -101,6 +118,8 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     success_proxy = 0.0
     final_state = "n/a"
     win_levels = 0
+    prev_phase = None
+    phase_velocities: list[float] = []
 
     start = time.time()
     for t in range(steps):
@@ -110,12 +129,20 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         tail = res.history[-2:] if len(res.history) >= 2 else [drive, drive]
         waveform = float(np.linalg.norm(tail[-1] - tail[-2]))
 
-        action, data = choose_action(state_vec, fd.available_actions)
+        # Phase angle of the reservoir state (normalized alpha -> Bloch phase)
+        norm = float(np.linalg.norm(state_vec))
+        phase = np.arctan2(float(state_vec[1]), float(state_vec[0])) if norm > 1e-9 else 0.0
+        phase_velocity = abs(phase - prev_phase) if prev_phase is not None else 0.0
+        prev_phase = phase
+        phase_velocities.append(phase_velocity)
+
+        action, data = choose_action(state_vec, fd.available_actions, res)
         total_actions += 1
         nxt = env.step(action, data=data, reasoning={
             "desired_action": action.name,
-            "reservoir_norm": float(np.linalg.norm(state_vec)),
+            "reservoir_norm": norm,
             "waveform": waveform,
+            "phase_velocity": phase_velocity,
         })
         if nxt is None:
             errors.append(f"step {t}: env.step returned None")
@@ -135,8 +162,9 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "win_levels": win_levels,
             "reward": reward,
             "success_proxy": round(success_proxy, 4),
-            "reservoir_norm": round(float(np.linalg.norm(state_vec)), 4),
+            "reservoir_norm": round(norm, 4),
             "waveform": round(waveform, 4),
+            "phase_velocity": round(phase_velocity, 5),
             "frame_layers": len(nxt.frame),
         })
 
@@ -155,6 +183,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         "success_proxy": round(success_proxy, 4),
         "total_reward": float(np.sum(gov_rewards)) if gov_rewards else 0.0,
         "mean_waveform": round(float(np.mean([m["waveform"] for m in metrics_rows])), 4) if metrics_rows else 0.0,
+        "mean_phase_velocity": round(float(np.mean(phase_velocities)), 5) if phase_velocities else 0.0,
         "elapsed_sec": round(elapsed, 3),
         "errors": errors,
     }
