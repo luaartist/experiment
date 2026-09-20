@@ -27,10 +27,10 @@ app = modal.App("epoch2-brain-forward")
 
 VOL_EPOCH2   = modal.Volume.from_name("Epoch_2")
 VOL_MESH     = modal.Volume.from_name("Quantum_Mesh")
-VOL_PT       = modal.Volume.from_name("Quantum_PT")
 VOL_TREES    = modal.Volume.from_name("springboard-400-trees")
 # Account has no "springboard-vol"; report artifacts land in the Quantum_PT
-# evidence volume — same policy as the tph/qstep POCs.
+# evidence volume (mounted ONCE at /springboard — Modal forbids mounting the
+# same volume at multiple paths in one function). Same policy as tph/qstep.
 VOL_SPRING   = modal.Volume.from_name("Quantum_PT")
 
 # CPU tier: this arm is Python + CPU torch end to end (tree/embedding math,
@@ -69,7 +69,6 @@ STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
     volumes={
         "/weights/epoch2": VOL_EPOCH2,
         "/weights/mesh":   VOL_MESH,
-        "/weights/pt":     VOL_PT,
         "/weights/trees":  VOL_TREES,
         "/springboard":    VOL_SPRING,
     },

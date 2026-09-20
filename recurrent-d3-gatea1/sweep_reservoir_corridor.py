@@ -63,10 +63,9 @@ TARGET_VOLUMES = {
     "d3":           {"/mesh": VOL_MESH, "/weights": VOL_156,
                      "/trees": VOL_TREES, "/evidence": VOL_PT},
     "epoch2_brain": {"/weights/epoch2": VOL_EPOCH2, "/weights/mesh": VOL_MESH,
-                     "/weights/pt": VOL_PT, "/weights/trees": VOL_TREES,
-                     "/springboard": VOL_PT},
+                     "/weights/trees": VOL_TREES, "/springboard": VOL_PT},
     "tph":          {"/weights": VOL_156, "/mesh": VOL_MESH, "/springboard": VOL_PT},
-    "qstep":        {"/pt": VOL_PT, "/springboard": VOL_PT},
+    "qstep":        {"/pt": VOL_PT},
 }
 
 # Same pins as the verified launcher image (no einops — launcher never needed it)

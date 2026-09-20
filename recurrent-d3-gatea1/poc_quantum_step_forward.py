@@ -21,7 +21,6 @@ import modal
 app = modal.App("poc-quantum-step-forward")
 
 VOL_PT = modal.Volume.from_name("Quantum_PT")
-VOL_SPRING = modal.Volume.from_name("Quantum_PT")
 
 IMAGE = modal.Image.debian_slim(python_version="3.11").pip_install("torch==2.4.1", "safetensors", "numpy")
 
@@ -42,7 +41,7 @@ STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
     cpu=2.0,
     memory=8192,
     timeout=600,
-    volumes={"/pt": VOL_PT, "/springboard": VOL_SPRING},
+    volumes={"/pt": VOL_PT},
 )
 def run_poc_quantum_step(carry_beta=None, leak_lambda=None, input_gain=None, norm_mode=None):
     import torch
@@ -205,10 +204,10 @@ def run_poc_quantum_step(carry_beta=None, leak_lambda=None, input_gain=None, nor
         "elapsed_s": round(time.monotonic() - t0, 4),
     })
 
-    out = Path(f"/springboard/runs/poc_qstep/{rid}")
+    out = Path(f"/pt/runs/poc_qstep/{rid}")
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.json").write_text(json.dumps(report, indent=2))
-    VOL_SPRING.commit()
+    VOL_PT.commit()
 
     print(json.dumps({"run_id": rid, "gate_a1_status": gstat, "final_separation": b1["final_separation"], "lag1": fmd["lag1_cosine_mean"]}, indent=2))
     return report
