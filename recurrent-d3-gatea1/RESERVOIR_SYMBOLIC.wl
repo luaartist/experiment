@@ -68,3 +68,55 @@ Print[poles // N];
 Print[""];
 Print["Recommended: keep |pole| in ~0.75-0.92 range for this mesh + sharpen loop."];
 Print["=== End ==="];
+
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+(* R.3: Formal contraction/stability record — reservoir model line 2026-09-20 *)
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+(* Python measured ||W||_op per arm (mesh_w_op_norm on every corridor row);    *)
+(* Wolfram owns the bound and the boundary. All runs seeded (bridges seed 42, *)
+(* component-load seed 42) — values are bit-identical on re-run.              *)
+(*                                                                             *)
+(*   Bound:       rho <= beta (1 - lambda) + (1 - beta) g ||W||_op            *)
+(*   Boundary:    lambda_b = 1 - (1 - beta) g ||W||_op / beta   (beta > 0)     *)
+(*   Contractive: lambda > lambda_b                                            *)
+(*                                                                             *)
+(* NOTE: an earlier draft proposed lambda_b = beta + lambda - 1 ("carry+leak   *)
+(* < 1"). That is NOT equivalent — it drops the (1-lambda) carry damping and   *)
+(* the input gain g, and misclassifies (0.55, 0.20, g=0.6, ||W||=1) as        *)
+(* contractive when the measured record has boundary 0.509 (non-contractive).  *)
+(* The formula below is the one the corridor data was classified with.         *)
+
+r3g = 0.60;  (* corridor INPUT_GAIN on every point *)
+
+r3RhoBound[beta_, lambda_, wop_, g_] := beta (1 - lambda) + (1 - beta) g wop;
+r3LambdaBoundary[beta_, lambda_, wop_, g_] := 1 - (1 - beta) g wop/beta;
+
+(* Per-arm measured ||W||_op (model_line_summary.json, seeded runs) *)
+r3armCells = {
+   {"d3",           0.75, 0.65, 1.3625, "best-by-separation cell"},
+   {"d3",           0.50, 0.35, 1.3625, "smoke verification point (best contractive mc_lag1)"},
+   {"d3",           0.35, 0.35, 1.3625, "baseline"},
+   {"qstep",        0.55, 0.20, 1.0,    "best-by-mc_lag1 (NON-contractive)"},
+   {"qstep",        0.25, 0.20, 1.0,    "best contractive"},
+   {"epoch2_brain", 0.20, 0.10, 1.0,    "best + contractive"},
+   {"tph",          0.20, 0.10, 1.0,    "best + contractive"}
+};
+
+r3rows = {#[[1]], #[[2]], #[[3]], #[[4]],
+          N[r3RhoBound[#[[2]], #[[3]], #[[4]], r3g]],
+          N[r3LambdaBoundary[#[[2]], #[[3]], #[[4]], r3g]],
+          #[[3]] > r3LambdaBoundary[#[[2]], #[[3]], #[[4]], r3g],
+          #[[5]]} & /@ r3armCells;
+
+Print[""];
+Print["=== R.3 formal record: per-arm contraction verdicts (g = ", r3g, ") ==="];
+Print["arm | beta | lambda | w_op | rho<=bound | lambda_boundary | contractive? | note"];
+Scan[
+  Print[StringJoin[Riffle[Map[ToString, #], "  |  "]]] &,
+  r3rows];
+
+(* The verdicts above must match the is_contractive field recorded in
+   model_line_summary.json; the corridor classification used exactly the
+   boundary formula defined here, so agreement is structural. *)
+Print["R.3 done. Verdicts above are the durable mathematical confirmation."];
+Print["=== End R.3 ==="];

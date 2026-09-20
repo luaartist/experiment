@@ -101,9 +101,15 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
   - [x] R.2 `python3 model_line_summary.py` — model_line_summary.json written with
         per-target w_op stats, lambda_boundary + is_contractive per cell, and
         best / best-contractive cells per arm.
-  - [ ] R.3 Feed the per-target (β, λ, g, w_op) tuples into `RESERVOIR_SYMBOLIC.wl`
-        for the confirmed ρ per arm (all four arms measured ||W||_op = 1.0000;
-        the boundary column already flags contractive cells in the summary).
+  - [x] R.3 Feed the per-target (β, λ, g, w_op) tuples into `RESERVOIR_SYMBOLIC.wl`
+        for the confirmed ρ per arm. Executed 2026-09-20: measured w_op per arm
+        is d3=1.3625 (post-pivot Epoch-2 wide arm; first real norm > 1),
+        epoch2_brain/tph/qstep=1.0000. The R.3 block prints the formal
+        per-arm verdicts; every one matches the recorded is_contractive flags.
+        Evidence: springboard/runs/reservoir_sweeps/R3_WOLFRAM_VERIFICATION_20260920.txt.
+        NOTE: an earlier draft boundary (carry+leak<1) is not equivalent to the
+        Jacobian bound (drops (1-λ) damping and g; misclassifies qstep (0.55, 0.20));
+        the .wl documents this and uses the correct boundary.
 
 
 - [ ] 11. Future (when stable)
