@@ -91,33 +91,8 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
         global NORM_MODE
         NORM_MODE = norm_mode
 
-    # Reservoir dynamics match the D3 harness (for |p| corridor equivalence).
-    # |p| = (1 - leak_lambda) + leak_lambda * carry_beta   (see RESERVOIR_SYMBOLIC.wl)
-    def apply_reservoir_norm(x: torch.Tensor, mode: str | None = None, target_rms: float = 2.35) -> torch.Tensor:
-        m = mode or NORM_MODE
-        if m == "unnormalized":
-            return x
-        elif m == "rms_only":
-            current_rms = torch.sqrt(torch.mean(x ** 2, dim=-1, keepdim=True) + 1e-8)
-            return x * (target_rms / (current_rms + 1e-8))
-        else:
-            mean = x.mean(dim=-1, keepdim=True)
-            std = x.std(dim=-1, keepdim=True) + 1e-8
-            return (x - mean) / std
-
-    def reservoir_update(x_prev: torch.Tensor, mesh_out: torch.Tensor,
-                         input_vec: torch.Tensor | None = None,
-                         carry_beta: float | None = None,
-                         input_gain: float | None = None,
-                         leak_lambda: float | None = None) -> torch.Tensor:
-        cb = CARRY_BETA if carry_beta is None else float(carry_beta)
-        ig = INPUT_GAIN if input_gain is None else float(input_gain)
-        ll = LEAK_LAMBDA if leak_lambda is None else float(leak_lambda)
-        driven = mesh_out + cb * x_prev
-        if input_vec is not None:
-            driven = driven + ig * input_vec
-        x_next = (1.0 - ll) * x_prev + ll * driven
-        return apply_reservoir_norm(x_next)
+    # Reservoir dynamics (apply_reservoir_norm + reservoir_update) are defined
+    # ONCE in section 5 below — no early duplicate shadow definitions.
 
     # ── 1. Load Epoch 2 checkpoint (robust) ───────────────────────────────────
     ckpt_candidates = [
@@ -282,7 +257,7 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
         """x: [B, 729] → [B, 729]"""
         return torch.tanh(x @ mesh_W.T)
 
-    # ── 5. Reservoir functions ────────────────────────────────────────────────
+    # ── 5. Reservoir functions (SINGLE definition — see note at impl top) ─────
     def apply_reservoir_norm(x: torch.Tensor, mode: str | None = None, target_rms: float = 2.35) -> torch.Tensor:
         m = mode or NORM_MODE
         if m == "unnormalized":
