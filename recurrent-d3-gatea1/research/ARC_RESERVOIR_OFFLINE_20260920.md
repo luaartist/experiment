@@ -40,6 +40,26 @@ single-action branch too. This is exactly the kind of bug the summary predicted
 All 4 games now run with **0 errors**. Waveform (temporal-difference of
 successive drives) measured in `0.23–0.31` band.
 
+## Proprioceptive sensors + escape reflex (this run)
+
+- Phase velocity `Δθ = |θ_t − θ_{t−1}|` measured per step (Bloch phase of the
+  729-d state). `ls20` stays exploratory (Δθ ≈ 0.33); `su15`/`sb26`/`tn36`
+  collapse to a limit cycle (Δθ ≈ 1e-4 … 8e-3).
+- `escape_limit_cycle()`: when `Δθ < 0.005` after step 10, force an orthogonal
+  probe — exclude the last 5 actions, and for `ACTION6` jump the click to the
+  opposite corner `(x+32)%64,(y+32)%64`.
+- **Bug fixed**: `phase_velocity < STUCK_THRESHOLD` produced a numpy `np.bool_`,
+  which pydantic's `reasoning` guard rejected ("must be JSON-serialisable").
+  Cast to `bool()`.
+
+## 25-game batch (this run)
+
+`arc_batch_runner.py` → `aggregates.csv` (25 rows, 0 errors). Escape reflex fires
+per-game (range 0 … 49 activations). `sp80` terminates at 5 actions (GAME_OVER);
+`r11l`/`s5i5`/`sc25`/`su15`/`tu93`/`vc33` hit GAME_OVER. No game completed Level 1
+yet — the random-projection action policy needs the deliberative (LLM) forebrain
+to convert sensory convergence into a structured action, which is the next step.
+
 ## Remapping note
 
 Reuse `FadingMemoryReservoir` + `frame_to_drive` (max-over-layers → 4096-d →
