@@ -40,6 +40,10 @@ TARGET_RMS = 2.35
 NUM_STEPS = 10
 BATCH_SIZE = 4
 
+# 11.8(c) task-floor probes set this via run_probe_stress(collect_states=True):
+# the B.1 loop then records the per-step 729-d states in the report.
+COLLECT_STATES = False
+
 STREAM_A = [0x55, 0xAA] * (NUM_STEPS // 2)
 STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
 
@@ -71,7 +75,8 @@ def _poc_tph_impl(carry_beta: float | None = None,
                   norm_mode: str | None = None,
                   num_steps: int | None = None,
                   perturb_at: int | None = None,
-                  perturb_stream: str | None = None):
+                  perturb_stream: str | None = None,
+                  collect_states: bool | None = None):
     import torch
     import torch.nn as nn
     from safetensors.torch import load_file
@@ -89,6 +94,10 @@ def _poc_tph_impl(carry_beta: float | None = None,
         NUM_STEPS = int(num_steps)
         STREAM_A = [0x55, 0xAA] * (NUM_STEPS // 2)
         STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
+
+    global COLLECT_STATES
+    if collect_states is not None:
+        COLLECT_STATES = bool(collect_states)
 
     t0 = time.monotonic()
     report = {}
@@ -213,16 +222,23 @@ def _poc_tph_impl(carry_beta: float | None = None,
     xA = torch.zeros(BATCH_SIZE, 729, device=device)
     xB = torch.zeros(BATCH_SIZE, 729, device=device)
     seps = []
+    states_A, states_B = [], []
     for tau_b1, (ba, bb) in enumerate(zip(STREAM_A, STREAM_B)):
         ia = encode_byte(ba); ma = mesh_forward(ia); xA = reservoir_update(xA, ma, ia)
         ib = encode_byte(bb); mb = mesh_forward(ib); xB = reservoir_update(xB, mb, ib)
         if perturb_at is not None and tau_b1 == int(perturb_at):
             eps = torch.randn_like(xA) * (0.15 * float(xA.square().mean().sqrt().item()))
             xA = xA + eps
+        if COLLECT_STATES:
+            states_A.append(xA.detach().cpu().tolist())
+            states_B.append(xB.detach().cpu().tolist())
         cos = torch.nn.functional.cosine_similarity(xA.mean(0, keepdim=True), xB.mean(0, keepdim=True)).item()
         seps.append(round(1.0 - cos, 6))
 
     b1 = {"separation_by_step": seps, "final_separation": seps[-1], "mean_separation": sum(seps)/len(seps)}
+    if COLLECT_STATES:
+        b1["states_A"] = states_A
+        b1["states_B"] = states_B
 
     # Fading memory (lag)
     hist = []
@@ -301,12 +317,16 @@ def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lam
 
 
 def run_probe_stress(carry_beta=None, input_gain=None, leak_lambda=None,
-                     norm_mode=None, num_steps=None, perturb_at=None, perturb_stream=None):
-    """11.5 stress entry: long horizon + A.2-style perturbation (in-process, no RPC)."""
+                     norm_mode=None, num_steps=None, perturb_at=None, perturb_stream=None,
+                     collect_states=None):
+    """11.5 stress entry: long horizon + A.2-style perturbation (in-process, no RPC).
+    collect_states=True records the per-step 729-d B.1 states in the report
+    (11.8(c) task-floor probes)."""
     return _poc_tph_impl(carry_beta=carry_beta, leak_lambda=leak_lambda,
                          input_gain=input_gain, norm_mode=norm_mode,
                          num_steps=num_steps, perturb_at=perturb_at,
-                         perturb_stream=perturb_stream)
+                         perturb_stream=perturb_stream,
+                         collect_states=collect_states)
 
 
 @app.local_entrypoint()

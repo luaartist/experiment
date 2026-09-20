@@ -65,6 +65,10 @@ STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
 # epoch2 wide arm is built (the coord_adapter init draws from it).
 BRIDGE_SEED = 42
 
+# 11.8(c) task-floor probes set this via run_probe_stress(collect_states=True):
+# the B.1 loop then records the per-step 729-d states in the report.
+COLLECT_STATES = False
+
 
 def _epoch2_brain_impl(carry_beta: float | None = None,
                        leak_lambda: float | None = None,
@@ -73,7 +77,8 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
                        bridge_seed: int | None = None,
                        num_steps: int | None = None,
                        perturb_at: int | None = None,
-                       perturb_stream: str | None = None):
+                       perturb_stream: str | None = None,
+                       collect_states: bool | None = None):
     """Main entry. Params via function args for sweep compatibility (no sidecar).
 
     bridge_seed: 729-bridge init seed (default 42, the R.3 record seed).
@@ -93,6 +98,10 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
     global BRIDGE_SEED
     if bridge_seed is not None:
         BRIDGE_SEED = int(bridge_seed)
+
+    global COLLECT_STATES
+    if collect_states is not None:
+        COLLECT_STATES = bool(collect_states)
 
     global NUM_STEPS, STREAM_A, STREAM_B
     if num_steps is not None:
@@ -377,12 +386,16 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
     xA = torch.zeros(BATCH_SIZE, 729, device=device)
     xB = torch.zeros(BATCH_SIZE, 729, device=device)
     sep_by_step = []
+    states_A, states_B = [], []
     for tau_b1, (byte_a, byte_b) in enumerate(zip(STREAM_A, STREAM_B)):
         iA = encode_byte(byte_a); mA = mesh_forward(iA); xA = reservoir_update(xA, mA, iA)
         iB = encode_byte(byte_b); mB = mesh_forward(iB); xB = reservoir_update(xB, mB, iB)
         if perturb_at is not None and tau_b1 == int(perturb_at):
             eps = torch.randn_like(xA) * (0.15 * float(xA.square().mean().sqrt().item()))
             xA = xA + eps
+        if COLLECT_STATES:
+            states_A.append(xA.detach().cpu().tolist())
+            states_B.append(xB.detach().cpu().tolist())
         cos = torch.nn.functional.cosine_similarity(xA.mean(0, keepdim=True),
                                                     xB.mean(0, keepdim=True)).item()
         sep_by_step.append(round(1.0 - cos, 6))
@@ -392,6 +405,9 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
         "final_separation":   sep_by_step[-1],
         "mean_separation":    sum(sep_by_step) / len(sep_by_step),
     }
+    if COLLECT_STATES:
+        b1["states_A"] = states_A
+        b1["states_B"] = states_B
 
     # ── 8. Fading memory diagnostics ─────────────────────────────────────────
     history = []
@@ -517,8 +533,11 @@ def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lam
 
 def run_probe_stress(carry_beta=None, input_gain=None, leak_lambda=None,
                      norm_mode=None, num_steps=None, perturb_at=None,
-                     perturb_stream=None, bridge_seed=42):
-    """11.5 stress entry: long horizon + A.2-style perturbation (in-process, no RPC)."""
+                     perturb_stream=None, bridge_seed=42,
+                     collect_states=None):
+    """11.5 stress entry: long horizon + A.2-style perturbation (in-process, no RPC).
+    collect_states=True records the per-step 729-d B.1 states in the report
+    (11.8(c) task-floor probes)."""
     return _epoch2_brain_impl(
         carry_beta=carry_beta,
         leak_lambda=leak_lambda,
@@ -528,6 +547,7 @@ def run_probe_stress(carry_beta=None, input_gain=None, leak_lambda=None,
         num_steps=num_steps,
         perturb_at=perturb_at,
         perturb_stream=perturb_stream,
+        collect_states=collect_states,
     )
 
 

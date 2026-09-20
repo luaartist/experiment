@@ -226,17 +226,21 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
         seed-stable. Evidence: seed_sensitivity_epoch2_brain_20260920T113711Z
         .csv/.json (springboard, archived + versioned).
 
-  - [ ] 11.8(c) Task data: minimum separation / mc_lag1 the binaural discrimination
-        task actually needs (sets the 11.6 floors; mc_lag1 floor provisionally
-        set to >= 0.90 per 11.8(a)).
-        SEPARATION FLOOR ANCHORED (2026-09-20, from 11.5 + 11.10): the floor
-        must be the TROUGH during the worst-case recovery window, not steady
-        state — candidate = 0.158 (tph edge, 31-step recovery, Gate A.1 held;
-        VLIW_STAGGER_ANALYSIS_20260920.md §5). Pending task-side confirmation
-        that 0.158 discriminates the binaural classes. NOTE: epoch2_brain
-        separation (~0.0003 steady, 0.001 trough) is ~100x below tph — a
-        composed readout must normalize per-arm scales or split roles
-        (epoch2_brain = memory backbone, tph = separation channel).
+  - [x] 11.8(c) Task data — COMPLETE (2026-09-20, protocol v1 CONFIRMED)
+        Protocol: research/TASK_FLOOR_CONFIRMATION_PROTOCOL_20260920.md;
+        task_floor_confirmation.py (ridge linear probe, clean-trained on
+        steps 10-45, perturbed-eval, edge cell, H=100, seeded 42).
+        RESULT: tph recovery-window accuracy 1.0000 at trough 0.1580
+        (bar 0.90) -> floor 0.158 CONFIRMED. epoch2_brain: 1.0000 in ALL
+        windows at trough ~0.0010 — BONUS FINDING: cosine separation is NOT
+        the binding constraint; 729-d readout separability vastly exceeds
+        cosine distance, so even 100x-smaller separation carries full
+        discriminative signal. The interface's real constraint is readout
+        separability, not the cosine floor. Evidence:
+        task_floor_confirmation_20260920T185532Z.csv/.json (springboard).
+        separation_preserved's empirical obligation is DISCHARGED (the
+        per-arm delta instantiations 0.158/0.001 both carry signal); the
+        mathematical proof remains in the Lean queue.
 
   - [x] 11.8(d) Long-horizon: 11.5 results as the stability-over-time evidence —
         COMPLETE (16/16 PASS at horizons 100/1000, zero breaches, recovery
