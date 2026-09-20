@@ -206,13 +206,19 @@ def _poc_tph_impl(carry_beta: float | None = None,
     gate = gate_check(all_telem)
     gate_status = "GATE_A1_NUMERICAL_STABILITY_PASS" if all(gate.values()) else "GATE_A1_NUMERICAL_STABILITY_FAIL"
 
-    # B.1 separation (simple)
+    # B.1 separation (simple).
+    # NOTE: perturbation must ALSO fire here — this loop recomputes states
+    # independently of run_stream, so a run_stream-only perturbation would
+    # leave separation (and the recovery metric) untouched.
     xA = torch.zeros(BATCH_SIZE, 729, device=device)
     xB = torch.zeros(BATCH_SIZE, 729, device=device)
     seps = []
-    for ba, bb in zip(STREAM_A, STREAM_B):
+    for tau_b1, (ba, bb) in enumerate(zip(STREAM_A, STREAM_B)):
         ia = encode_byte(ba); ma = mesh_forward(ia); xA = reservoir_update(xA, ma, ia)
         ib = encode_byte(bb); mb = mesh_forward(ib); xB = reservoir_update(xB, mb, ib)
+        if perturb_at is not None and tau_b1 == int(perturb_at):
+            eps = torch.randn_like(xA) * (0.15 * float(xA.square().mean().sqrt().item()))
+            xA = xA + eps
         cos = torch.nn.functional.cosine_similarity(xA.mean(0, keepdim=True), xB.mean(0, keepdim=True)).item()
         seps.append(round(1.0 - cos, 6))
 

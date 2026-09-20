@@ -103,10 +103,25 @@ def _drift_stats(steps):
         "/weights/mesh": VOL_MESH,
         "/weights/trees": VOL_TREES,
         "/springboard": VOL_PT,
-        "/weights156": VOL_156,
     },
 )
-def run_stress_point(cfg: dict) -> dict:
+def run_stress_epoch2(cfg: dict) -> dict:
+    return _stress_body(cfg)
+
+
+@app.function(
+    image=image, cpu=4.0, memory=16384, timeout=3600, max_containers=8, retries=0,
+    volumes={
+        "/weights": VOL_156,
+        "/mesh": VOL_MESH,
+        "/springboard": VOL_PT,
+    },
+)
+def run_stress_tph(cfg: dict) -> dict:
+    return _stress_body(cfg)
+
+
+def _stress_body(cfg: dict) -> dict:
     import sys
     sys.path.insert(0, "/root")
     target = cfg["target"]
@@ -167,7 +182,9 @@ def main():
                                  "perturbed": perturbed})
     print(f"11.5 long-horizon stress: {len(grid)} runs "
           f"({TARGETS} x {list(CELLS)} x {HORIZONS} x [plain, perturbed])")
-    results = list(run_stress_point.map(grid))
+    e2_cfgs = [g for g in grid if g["target"] == "epoch2_brain"]
+    tp_cfgs = [g for g in grid if g["target"] == "tph"]
+    results = list(run_stress_epoch2.map(e2_cfgs)) + list(run_stress_tph.map(tp_cfgs))
 
     # Recovery: pair each perturbed run with its unperturbed twin.
     by_key = {}
