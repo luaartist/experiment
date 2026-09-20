@@ -228,9 +228,19 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
 
   - [ ] 11.8(c) Task data: minimum separation / mc_lag1 the binaural discrimination
         task actually needs (sets the 11.6 floors; mc_lag1 floor provisionally
-        set to >= 0.90 per 11.8(a) — separation floor still open).
+        set to >= 0.90 per 11.8(a)).
+        SEPARATION FLOOR ANCHORED (2026-09-20, from 11.5 + 11.10): the floor
+        must be the TROUGH during the worst-case recovery window, not steady
+        state — candidate = 0.158 (tph edge, 31-step recovery, Gate A.1 held;
+        VLIW_STAGGER_ANALYSIS_20260920.md §5). Pending task-side confirmation
+        that 0.158 discriminates the binaural classes. NOTE: epoch2_brain
+        separation (~0.0003 steady, 0.001 trough) is ~100x below tph — a
+        composed readout must normalize per-arm scales or split roles
+        (epoch2_brain = memory backbone, tph = separation channel).
 
-  - [ ] 11.8(d) Long-horizon: 11.5 results as the stability-over-time evidence.
+  - [x] 11.8(d) Long-horizon: 11.5 results as the stability-over-time evidence —
+        COMPLETE (16/16 PASS at horizons 100/1000, zero breaches, recovery
+        matching the analytic |p|^t decay; see 11.5).
 
   Deliverable: one research note per item, committed + versioned; goal posts
   in 11.6 updated from (c) before the interface work starts.
@@ -257,13 +267,19 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
       until an explicit pin step. No implementation until the security model is
       written down and reviewed; nothing here touches the public IPFS network.
 
-  - [ ] 11.10 VLIW stagger analysis (AFTER 11.5, BEFORE 11.6)
-    Composing arms with different latency profiles (d3's 1.3625 drive norm vs
-    epoch2_brain/tph) in a binaural readout must be checked for pipeline
-    hazards / ordering dependencies that the stress test cannot catch. Input:
-    11.5's empirical long-horizon trajectories (timing characterization).
-    Goal post: a written hazard analysis (data hazards, ordering deps,
-    stagger schedule) consumed by the 11.6 interface design.
+  - [x] 11.10 VLIW stagger analysis — COMPLETE (2026-09-20)
+    Deliverable: research/VLIW_STAGGER_ANALYSIS_20260920.md. Outputs:
+    STAGGER_WINDOW = 31 steps (tph edge recovery is the critical path);
+    HOLD_SIGNAL = 26 steps (max-min recovery) for synchronized-recovery
+    designs, or a documented mixed-tolerance budget; hazard formalized as a
+    cross-slot RAW hazard (arms in different recovery stages during the
+    k+17..k+31 window when composed); per-arm separation normalization
+    required (epoch2_brain separation ~100x smaller than tph at the same
+    cells — epoch2_brain is the memory backbone, tph the separation
+    channel); aligned with vessel-production VLIW terminology (staggered
+    stores, critical_path_analyzer, SoftwareSystemModel Lean 4 project).
+    The 11.6 interface gate now consumes this contract (criteria a-d in the
+    analysis §6).
 
   - [x] 11.11 Orphan framework analysis — COMPLETE (2026-09-20, ran in parallel
     with 11.5). Deliverable: research/ORPHAN_ANALYSIS_20260920.md. Verdict: NO
