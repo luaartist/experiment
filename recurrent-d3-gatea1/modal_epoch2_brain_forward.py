@@ -60,18 +60,30 @@ STREAM_A = [0x55, 0xAA] * (NUM_STEPS // 2)
 STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
 
 
+# Bridge init seed (R.3 record default). Parameterizable for 11.8(b) seed
+# sensitivity: the impl accepts bridge_seed and sets this global before the
+# epoch2 wide arm is built (the coord_adapter init draws from it).
+BRIDGE_SEED = 42
+
+
 def _epoch2_brain_impl(carry_beta: float | None = None,
                        leak_lambda: float | None = None,
                        input_gain: float | None = None,
-                       norm_mode: str | None = None):
+                       norm_mode: str | None = None,
+                       bridge_seed: int | None = None):
     """Main entry. Params via function args for sweep compatibility (no sidecar).
 
+    bridge_seed: 729-bridge init seed (default 42, the R.3 record seed).
     Higher math (pole, spectral radius bounds, MC theory) is in RESERVOIR_SYMBOLIC.wl.
     """
     import torch
     import torch.nn as nn
     import safetensors.torch as st
     from pathlib import Path
+
+    global BRIDGE_SEED
+    if bridge_seed is not None:
+        BRIDGE_SEED = int(bridge_seed)
 
     device = torch.device("cpu")
     t_start = time.monotonic()
@@ -176,8 +188,9 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
                 self.ln_f = nn.LayerNorm(1536, eps=1e-5)
                 self.ln_f.weight = nn.Parameter(st["ln_f.weight"].clone())
                 self.ln_f.bias = nn.Parameter(st["ln_f.bias"].clone())
-                # Fixed-seed bridge init for reproducibility (R.3 formal record).
-                torch.manual_seed(42)
+                # Fixed-seed bridge init for reproducibility (R.3 formal record;
+                # seed parameterizable for 11.8(b) sensitivity).
+                torch.manual_seed(BRIDGE_SEED)
                 self.coord_adapter = nn.Linear(1536, 729, bias=False)
                 torch.nn.init.normal_(self.coord_adapter.weight, mean=0.0, std=0.02)
 
@@ -442,7 +455,8 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
 def run_epoch2_brain(carry_beta: float | None = None,
                      leak_lambda: float | None = None,
                      input_gain: float | None = None,
-                     norm_mode: str | None = None):
+                     norm_mode: str | None = None,
+                     bridge_seed: int | None = None):
     """Modal entry. Params via function args for sweep compatibility (no sidecar).
 
     Thin wrapper over _epoch2_brain_impl: the impl is callable in-process
@@ -453,11 +467,13 @@ def run_epoch2_brain(carry_beta: float | None = None,
     return _epoch2_brain_impl(carry_beta=carry_beta,
                                leak_lambda=leak_lambda,
                                input_gain=input_gain,
-                               norm_mode=norm_mode)
+                               norm_mode=norm_mode,
+                               bridge_seed=bridge_seed)
 
 
 def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lambda=None,
-                                      norm_mode=None, injection_point=None, run_id=None):
+                                      norm_mode=None, injection_point=None, run_id=None,
+                                      bridge_seed=None):
     """
     Sweep-compatible entry point.
     Sets params from args (bypasses sidecar) and runs the probe.
@@ -470,6 +486,7 @@ def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lam
         leak_lambda=leak_lambda,
         input_gain=input_gain,
         norm_mode=norm_mode,
+        bridge_seed=bridge_seed,
     )
 
 

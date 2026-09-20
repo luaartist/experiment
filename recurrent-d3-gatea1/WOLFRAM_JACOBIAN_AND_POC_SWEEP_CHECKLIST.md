@@ -187,31 +187,70 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
     The chosen primary arm must show, on its seeded corridor record:
     (a) Gate A.1 PASS, (b) state_map_contractive=True on the operating cell,
     (c) final_separation above the task floor, (d) mc_lag1 above the task
-    floor, (e) 11.5 stress evidence complete.
-    Task floors are NOT yet set — see the deep-research request in 11.8(c).
+    floor — PROVISIONALLY SET to >= 0.90 (per 11.8(a); epoch2_brain/tph clear
+    it, d3 does not), (e) 11.5 stress evidence complete.
+    Separation floor remains open pending 11.8(c).
 
-  - [ ] 11.7 Primary-arm decision (OPEN — the next real fork)
-    Option A: proceed with epoch2_brain / tph as primary arms (|p|=0.92,
-    w_op=1.0, mc_lag1 ~0.98, no drive-amplification issue) and treat d3 as a
-    documented variant.
-    Option B: invest in d3 drive attenuation first (11.3).
-    Criteria: if d3 cannot reach the 11.3 separation goal post within 3
-    seeded lever runs, take Option A and record d3 as variant (its corridor
-    + R.3b derivation stay as the variant documentation).
+  - [x] 11.7 Primary-arm decision — SETTLED: Option A (2026-09-20, per 11.8(a))
+    epoch2_brain / tph are the PRIMARY arms: |p|=0.92, w_op=1.0, mc_lag1~0.98,
+    and — decisively — the 11.8(a) finding that they EXCEED the linear MC
+    ceiling shows the transformer backbone's memory is actively contributing.
+    d3 is recorded as a DOCUMENTED VARIANT (its corridor + R.3b derivation +
+    w_op=1.3625 drive-amplification analysis stay as the variant docs).
+    11.3 (d3 drive attenuation levers) proceeds in PARALLEL as variant
+    research, not as a prerequisite for the interface.
 
   - [ ] 11.8 Data-sufficiency / deep-research requests (safeguards for frontier
-    progress — run BEFORE any irreversible interface commitment)
-    (a) Wolfram: analytic memory-capacity ceiling for the leaky reservoir as a
-        function of (β, λ, g, ‖W‖_op, N=729) — is mc_lag1≈0.984 near the
-        ceiling, or is there headroom to chase?
-    (b) Empirical: bridge-seed sensitivity — run the chosen operating cell at
-        seeds {0, 1, 2, 3, 42}; quantify mc_lag1 spread. (Seed 42 is verified
-        bit-identical; seed SENSITIVITY is unmeasured.)
-    (c) Task data: minimum separation / mc_lag1 the binaural discrimination
-        task actually needs (sets the 11.6 floors).
-    (d) Long-horizon: 11.5 results as the stability-over-time evidence.
-    Deliverable: one research note per item, committed + versioned; goal posts
-    in 11.6 updated from (c) before the interface work starts.
+  progress — run BEFORE any irreversible interface commitment)
+  - [x] 11.8(a) ANSWERED (Wolfram, 2026-09-20): analytic MC ceiling for the linear
+        leaky reservoir — lag-1 ceiling p², total MC ceiling p²/(1−p²).
+        |p|=0.92 → lag-1 ceiling 0.846, total 5.51. CRITICAL FINDING: measured
+        mc_lag1 EXCEEDS the linear ceiling on the transformer-backed arms
+        (epoch2_brain/tph: 0.984/0.846 = 1.163; qstep: 0.924/0.828 = 1.116).
+        Impossible for a purely linear system → the Epoch 2 backbone
+        contributes nonlinear memory on top of the reservoir state; the
+        effective memory unit is "state vector + transformer implicit
+        context". d3 meas/p² ≈ 0.05 — its w_op=1.3625 drive washes out the
+        backbone's memory contribution (the 11.3 problem stated precisely).
+
+  - [x] 11.8(b) ANSWERED (2026-09-20): bridge-seed sensitivity measured on
+        epoch2_brain at the (0.20, 0.10, 0.60) cell across seeds {0,1,2,3,42}
+        on Modal CPU — all GATE_A1 PASS, mc_lag1 in [0.9829, 0.9841],
+        spread 0.0012 (~0.1%). The >p² backbone memory excess is
+        ARCHITECTURAL, not bridge-seed luck; the recorded mc_lag1 values are
+        seed-stable. Evidence: seed_sensitivity_epoch2_brain_20260920T113711Z
+        .csv/.json (springboard, archived + versioned).
+
+  - [ ] 11.8(c) Task data: minimum separation / mc_lag1 the binaural discrimination
+        task actually needs (sets the 11.6 floors; mc_lag1 floor provisionally
+        set to >= 0.90 per 11.8(a) — separation floor still open).
+
+  - [ ] 11.8(d) Long-horizon: 11.5 results as the stability-over-time evidence.
+
+  Deliverable: one research note per item, committed + versioned; goal posts
+  in 11.6 updated from (c) before the interface work starts.
+
+  - [ ] 11.9 New-arm extensions (post-interface candidates; harness contract applies
+    to ALL of them: identical schema, seeded bridge, explicit args, mesh_w_op_norm
+    measured, artifacts archived never deleted)
+    - [ ] 11.9.1 Small-LLM arm (tiny-llama / small open models): load weights into a
+      NEW Modal volume, wire an encode/bridge to the 729 drive, run the seeded
+      corridor as a new target. Inference-only memory-extension tests on Modal
+      CPU first; adding the method INTO a transformer (learned integration) is
+      the hard part and is deliberately out of scope until the interface lands.
+    - [ ] 11.9.2 Quasimodal / JEPA readout features: the binaural pipeline target
+      artifacts live in LABLAB/lablab-ai-web-data-unlocked-competition/
+      eeg_jepa_submission/paper/bineuro_audio_jepa_paper.tex (audio JEPA with
+      129-channel EEG equalizer bridge into latent speech dims). Feature
+      candidates to test against the primary-arm reservoir output: band-power
+      mapping, latent speech-dim injection, Griffin-Lim invertibility of
+      predicted mels. Reading list: LABLAB .../survey/SURVEY_READING_CHECKLIST.md.
+    - [ ] 11.9.3 Local-first encrypted artifact storage (deferred research): design
+      for a LOCAL-ONLY IPFS-style hash-locker using
+      survey/Wolfram_Components_Handover/biofilter_encryption.py (AES-256-GCM,
+      user-held keys) so content-addressed packets stay off the public network
+      until an explicit pin step. No implementation until the security model is
+      written down and reviewed; nothing here touches the public IPFS network.
 
 ## Quick Reference – Report Keys That Must Be Present
 
