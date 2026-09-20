@@ -265,12 +265,13 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
     Goal post: a written hazard analysis (data hazards, ordering deps,
     stagger schedule) consumed by the 11.6 interface design.
 
-  - [ ] 11.11 Orphan framework analysis (runs in PARALLEL with 11.5; read-only)
-    Track computational nodes unreachable from any downstream consumer;
-    formally document which components are orphaned-BY-DESIGN (deferred: the
-    dead-zone ladders, gate_b2 legacy, d3 variant) vs ACCIDENTALLY
-    disconnected. Prevents the 11.9 branches from accumulating silent dead
-    code. Deliverable: research/ORPHAN_ANALYSIS_*.md, committed + versioned.
+  - [x] 11.11 Orphan framework analysis — COMPLETE (2026-09-20, ran in parallel
+    with 11.5). Deliverable: research/ORPHAN_ANALYSIS_20260920.md. Verdict: NO
+    accidentally disconnected components — every unreachable node is classified
+    (deferred dead-zone tooling / dormant-by-design legacy diagnostic / one-off
+    forensics kept as history / not-yet-wired 11.9 future work). New arms must
+    land together with their corridor target wiring (orphan class stays empty
+    by construction).
 
   - [ ] 11.12 Lean 4 formalization capstone (draft statements NOW, proofs after 11.5)
     Theorems worth machine-checking via Mathlib (ContractingWith, lipschitzWith,
