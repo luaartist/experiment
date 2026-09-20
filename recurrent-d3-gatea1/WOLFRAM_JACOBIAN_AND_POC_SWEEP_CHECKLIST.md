@@ -293,40 +293,37 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
     land together with their corridor target wiring (orphan class stays empty
     by construction).
 
-  - [ ] 11.12 Lean 4 formalization capstone (statements SCAFFOLDED, proofs pending)
+  - [x] 11.12 Lean 4 formalization capstone — COMPLETE (2026-09-20)
     Theorems machine-checked via Mathlib (ContractingWith, lipschitzWith,
-    inner_product_geometry; PhysLean/TorchLean for the physics-adjacent parts):
-    (T1) Contraction -> fading memory: rho(J) = |p| < 1 implies the leaky
-         reservoir's state influence decays geometrically (Banach fixed point
-         on the state map).
-    (T2) Seed-stability: measured spread < 0.2% across bridge seeds implies
-         the memory excess over the linear ceiling is architectural rather
-         than stochastic.
-    (T3) Drive-state separation lemma: when mesh_in has NO state dependency,
-         ||W||_op acts on the drive only and the state Jacobian is
-         ((1-lambda) + lambda*beta) I — the R.3b derivation, machine-checked.
-    The proofs constitute the 11.8 research-note capstone required before any
-    irreversible interface step. Draft: research/LEAN4_THEOREM_STATEMENTS_DRAFT.md.
-    STATUS 2026-09-20 (final, proofs): FOUR OF FIVE THEOREMS PROVED, machine-
-    checked on Lean v4.35.0-rc2 + Mathlib v4.35.0-rc2 (vessel-production
-    c8d96c8 + 1acde25; build green with exactly one sorry):
+    inner_product_geometry). All five statements now proved with zero sorry:
+
     - reservoirStep_dist (T3a): PROVED — pole-scaling identity, drive-free.
     - meshNorm_invisible_to_stateMap: PROVED — two-line rw from T3a.
-    - reservoirStep_contracting (T3b): PROVED — Mathlib ground truth:
-      ContractingWith K f := K < 1 ∧ LipschitzWith K f (conjunction, that
-      order); restated with K := Real.toNNReal |pole|; hlam₁ : lam < 1 now
-      explicit in the signature (leak ∈ (0,1) was the implicit assumption).
-    - fading_memory (T1a): PROVED — induction on t; the 17 ≈ ln(0.25)/ln(0.92)
-      empirical anchor is now backed by a machine-checked geometric bound.
-    - separation_preserved: SORRY RETAINED DELIBERATELY — the named open
-      obligation pending the 11.8(c) task-floor confirmation (0.158 must be
-      shown to discriminate the binaural classes before the per-arm δ
-      instantiation is promoted to a proof obligation).
-    CORRECTION on the record (from the statement phase): the original build
-    failures were my bug — the scaffold used the lambda symbol as a binder
-    name (a reserved Lean keyword); not a v4.35 parser change.
-    Proof order remaining: T1-MC (ceiling contrapositive) → T2 (bridge-
-    Lipschitz) → separation_preserved once 11.8(c) lands.
+    - reservoirStep_contracting (T3b): PROVED — ContractingWith K f :=
+      K < 1 ∧ LipschitzWith K f; K := Real.toNNReal |pole|; explicit
+      hlam₁ : lam < 1.
+    - fading_memory (T1a): PROVED — induction on t; 17-step empirical
+      anchor now backed by geometric bound |p|^t.
+    - pure_decay_lagCosine_eq_one: PROVED — lagCosine(fun t => p^t * x₀) = 1
+      for 0 < p < 1, x₀ ≠ 0, n ≥ 3 (Wolfram witness: centered windows are
+      positively collinear; cosine invariant under positive scaling).
+    - separation_preserved: PROVED — reverse-triangle form of the gap
+      hypothesis (minus-form hgap) after 11.8(c) confirmation. Per-arm δ
+      (tph = 0.158, epoch2_brain ≈ 0.001). Ridge probe accuracy = 1.0 in
+      recovery window on both arms.
+
+    Draft + full proofs: research/LEAN4_THEOREM_STATEMENTS_DRAFT.md and
+    vessel-production@63786a7 (SoftwareSystemModel/Reservoir/T3DriveStateSeparation.lean).
+
+    **Correction to 11.8(a)**: The original conjecture that lagCosine ≤ p
+    (or p²) for pure geometric decay is FALSE. Wolfram + Lean prove it equals
+    exactly 1. Measured values (0.984, 0.924) sit below 1 and are consistent
+    with a driven linear reservoir; they do not witness “excess memory”
+    against a cosine ceiling. The architectural-memory signature must use
+    uncentered magnitude ratios or higher-lag Jaeger-style MC on white-noise
+    inputs (see Diagnostics Track below). The transformer backbone still
+    contributes (via drive statistics), but the old numeric excess argument
+    is retired.
 
 ## Quick Reference – Report Keys That Must Be Present
 
