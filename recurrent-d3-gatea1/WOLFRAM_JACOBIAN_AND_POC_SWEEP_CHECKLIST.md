@@ -110,6 +110,20 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
         NOTE: an earlier draft boundary (carry+leak<1) is not equivalent to the
         Jacobian bound (drops (1-λ) damping and g; misclassifies qstep (0.55, 0.20));
         the .wl documents this and uses the correct boundary.
+  - [x] R.3b EXACT state-map derivation (added after a third candidate boundary
+        β·‖W‖+λ−1 was proposed): code-verified the mesh is DRIVE-DRIVEN in all
+        four arms (mesh_in contains no reservoir state; launcher _run_one_step
+        lines 578-609 + all POC run_stream loops). Therefore J = ((1−λ)+λβ)·I
+        and ρ(J) = |p| — INDEPENDENT of ‖W‖_op. Every corridor cell in every
+        arm is exactly state-map contractive (|p| < 1). The conservative
+        boundary (is_contractive) and both drafts measure a stronger
+        drive-inclusive one-step property, not the recursion's contraction.
+        ‖W‖_op governs drive amplitude → Gate A.1 RMS/entropy and carried-state
+        fraction (explains d3's ~1e-5 separation at w_op=1.3625).
+        Evidence: R3B_WOLFRAM_DERIVATION_20260920.txt; model_line_summary.json
+        now records both is_contractive (conservative) and
+        state_map_contractive (exact) per cell. w_op is a per-arm parameter
+        (r3armWop) in the .wl, never a shared constant.
 
 
 - [ ] 11. Future (when stable)

@@ -91,22 +91,27 @@ r3g = 0.60;  (* corridor INPUT_GAIN on every point *)
 r3RhoBound[beta_, lambda_, wop_, g_] := beta (1 - lambda) + (1 - beta) g wop;
 r3LambdaBoundary[beta_, lambda_, wop_, g_] := 1 - (1 - beta) g wop/beta;
 
-(* Per-arm measured ||W||_op (model_line_summary.json, seeded runs) *)
+(* Per-arm measured ||W||_op as PARAMETERS (structural lesson from the d3
+   discovery: the norm is per-arm, never a shared constant). Seeded runs,
+   model_line_summary.json 2026-09-20. *)
+r3armWop = <|"d3" -> 1.3625, "epoch2_brain" -> 1.0, "tph" -> 1.0, "qstep" -> 1.0|>;
+
+(* Cells carry (arm, beta, lambda, note); ||W||_op is looked up per arm. *)
 r3armCells = {
-   {"d3",           0.75, 0.65, 1.3625, "best-by-separation cell"},
-   {"d3",           0.50, 0.35, 1.3625, "smoke verification point (best contractive mc_lag1)"},
-   {"d3",           0.35, 0.35, 1.3625, "baseline"},
-   {"qstep",        0.55, 0.20, 1.0,    "best-by-mc_lag1 (NON-contractive)"},
-   {"qstep",        0.25, 0.20, 1.0,    "best contractive"},
-   {"epoch2_brain", 0.20, 0.10, 1.0,    "best + contractive"},
-   {"tph",          0.20, 0.10, 1.0,    "best + contractive"}
+   {"d3",           0.75, 0.65, "best-by-separation cell"},
+   {"d3",           0.50, 0.35, "smoke verification point"},
+   {"d3",           0.35, 0.35, "baseline"},
+   {"qstep",        0.55, 0.20, "best-by-mc_lag1"},
+   {"qstep",        0.25, 0.20, "best contractive"},
+   {"epoch2_brain", 0.20, 0.10, "best + contractive"},
+   {"tph",          0.20, 0.10, "best + contractive"}
 };
 
-r3rows = {#[[1]], #[[2]], #[[3]], #[[4]],
-          N[r3RhoBound[#[[2]], #[[3]], #[[4]], r3g]],
-          N[r3LambdaBoundary[#[[2]], #[[3]], #[[4]], r3g]],
-          #[[3]] > r3LambdaBoundary[#[[2]], #[[3]], #[[4]], r3g],
-          #[[5]]} & /@ r3armCells;
+r3rows = {#[[1]], #[[2]], #[[3]], r3armWop[#[[1]]],
+          N[r3RhoBound[#[[2]], #[[3]], r3armWop[#[[1]]], r3g]],
+          N[r3LambdaBoundary[#[[2]], #[[3]], r3armWop[#[[1]]], r3g]],
+          #[[3]] > r3LambdaBoundary[#[[2]], #[[3]], r3armWop[#[[1]]], r3g],
+          #[[4]]} & /@ r3armCells;
 
 Print[""];
 Print["=== R.3 formal record: per-arm contraction verdicts (g = ", r3g, ") ==="];
@@ -120,3 +125,65 @@ Scan[
    boundary formula defined here, so agreement is structural. *)
 Print["R.3 done. Verdicts above are the durable mathematical confirmation."];
 Print["=== End R.3 ==="];
+
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+(* R.3b: EXACT state-map Jacobian derivation (2026-09-20)                      *)
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+(* Code-verified exact per-step equations (ALL FOUR ARMS — modal_d3_recurrent_loop
+   _run_one_step lines 578-609 and the three POC run_stream loops):
+
+     mesh_in  = norm(coord(epoch2(trees(u_t)))) + g*u_t     (* drive only: NO x *)
+     mesh_out = 2 * tanh(mesh_in . W^T)                     (* drive only: NO x *)
+     x_next   = (1 - lambda) x + lambda (mesh_out + beta x + g u_t)
+
+   THE MESH IS DRIVE-DRIVEN EVERYWHERE. The reservoir state x enters only
+   through the carry term, so the state Jacobian is
+
+     J = d x_next / d x = ((1 - lambda) + lambda beta) I
+
+   and the EXACT spectral radius of the state map is the carry-only pole
+
+     rho(J) = |p|,   p = (1 - lambda) + lambda beta           — INDEPENDENT of ||W||_op.
+
+   EXACT contraction:  |p| < 1  <=>  lambda (1 - beta) > 0  — satisfied by EVERY
+   corridor cell (beta < 1, lambda > 0) in every arm.
+
+   What ||W||_op actually controls: the DRIVE amplitude (mesh_out scales with
+   ||W||_op), hence RMS/entropy levels (Gate A.1 band) and the carried-state
+   fraction of x_next — NOT the state-map contraction. This explains the d3
+   observation: ||W||_op = 1.3625 amplifies the drive so strongly that the
+   carry term is comparatively negligible and separation collapses (~1e-5).
+
+   Consequences for the three candidate "boundary" formulas: ALL of them
+     (A) lambda_b = 1 - (1-beta) g w / beta   (corridor record; conservative)
+     (B) lambda_b = beta + lambda - 1        (draft 1)
+     (C) lambda_b = beta w + lambda - 1       (draft 2)
+   treat the DRIVE amplification as if it were part of the state map. They are
+   sufficient conditions for a STRONGER property (boundedness of the drive-
+   inclusive one-step operator), not the contraction status of the actual
+   state recursion. Draft (C) additionally contradicts the measured record:
+   it classifies qstep (0.55, 0.20) as contractive where the recorded boundary
+   is 0.509. The table below prints all four side by side. *)
+
+r3bP[beta_, lambda_] := (1 - lambda) + lambda beta;
+
+r3brows = {#[[1]], #[[2]], #[[3]], r3armWop[#[[1]]],
+   N[Abs[r3bP[#[[2]], #[[3]]]]],
+   TrueQ[Abs[r3bP[#[[2]], #[[3]]]] < 1],
+   N[r3LambdaBoundary[#[[2]], #[[3]], r3armWop[#[[1]]], r3g]],
+   N[#[[2]] + #[[3]] - 1],
+   N[#[[2]] r3armWop[#[[1]]] + #[[3]] - 1],
+   #[[4]]} & /@ r3armCells;
+
+Print[""];
+Print["=== R.3b EXACT state-map contraction vs conservative/draft boundaries ==="];
+Print["arm | beta | lambda | w_op | |p|=rho(J) exact | exact-contractive? | boundA lb | draftB lb | draftC lb | note"];
+Scan[
+  Print[StringJoin[Riffle[Map[ToString, #], "  |  "]]] &,
+  r3brows];
+Print[""];
+Print["EXACT verdict: every recorded cell is state-map contractive (|p| < 1) in"];
+Print["every arm. The conservative/draft boundaries measure a stronger,"];
+Print["drive-inclusive property — useful as Gate-A.1-adjacent safety margins,"];
+Print["but they are not the contraction status of the reservoir recursion."];
+Print["=== End R.3b ==="];

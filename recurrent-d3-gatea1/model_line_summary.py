@@ -15,6 +15,12 @@ tph, qstep). For each target it records:
     formula DERIVED IN WOLFRAM (λ_boundary = 1 - (1-β)·g·w_op/β, for the
     contraction condition λ > λ_boundary). Python only applies the
     Wolfram-produced formula to measured numbers — no derivation here.
+  - per-cell state_map_contractive (|p| < 1), the EXACT state-map
+    contraction from R.3b: the mesh is drive-driven in every arm, so
+    J = ((1-λ)+λβ)·I and ρ(J) = |p| — independent of ||W||_op.
+    is_contractive (above) evaluates the CONSERVATIVE drive-inclusive
+    bound; state_map_contractive evaluates the actual recursion. See
+    RESERVOIR_SYMBOLIC.wl R.3/R.3b and R3B_WOLFRAM_DERIVATION_20260920.txt.
 
 w_op fallback policy per row: row's own mesh_w_op_norm -> target mean ->
 conservative documented default 1.0. The applied value is recorded per row
@@ -107,6 +113,8 @@ def main():
             contractive = (lam > lb) if lb is not None else None
             if contractive:
                 n_contractive += 1
+            pole = _f(r.get("pole"))
+            state_map_contractive = (abs(pole) < 1.0) if pole is not None else None
             cell_rows.append({
                 "beta": r.get("carry_beta"),
                 "lambda": r.get("leak_lambda"),
@@ -118,6 +126,7 @@ def main():
                 "w_op_source": w_src,
                 "lambda_boundary": lb,
                 "is_contractive": contractive,
+                "state_map_contractive": state_map_contractive,
                 "mc_lag1": r.get("mc_lag1"),
                 "final_separation": r.get("final_separation"),
                 "source": r.get("_source"),
