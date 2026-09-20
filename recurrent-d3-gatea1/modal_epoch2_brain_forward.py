@@ -60,23 +60,10 @@ STREAM_A = [0x55, 0xAA] * (NUM_STEPS // 2)
 STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
 
 
-@app.function(
-    image=CPU_IMAGE,
-    cpu=4.0,
-    memory=16384,
-    timeout=900,
-    max_containers=10,
-    volumes={
-        "/weights/epoch2": VOL_EPOCH2,
-        "/weights/mesh":   VOL_MESH,
-        "/weights/trees":  VOL_TREES,
-        "/springboard":    VOL_SPRING,
-    },
-)
-def run_epoch2_brain(carry_beta: float | None = None,
-                     leak_lambda: float | None = None,
-                     input_gain: float | None = None,
-                     norm_mode: str | None = None):
+def _epoch2_brain_impl(carry_beta: float | None = None,
+                       leak_lambda: float | None = None,
+                       input_gain: float | None = None,
+                       norm_mode: str | None = None):
     """Main entry. Params via function args for sweep compatibility (no sidecar).
 
     Higher math (pole, spectral radius bounds, MC theory) is in RESERVOIR_SYMBOLIC.wl.
@@ -459,6 +446,36 @@ def run_epoch2_brain(carry_beta: float | None = None,
     return report
 
 
+@app.function(
+    image=CPU_IMAGE,
+    cpu=4.0,
+    memory=16384,
+    timeout=900,
+    max_containers=10,
+    volumes={
+        "/weights/epoch2": VOL_EPOCH2,
+        "/weights/mesh":   VOL_MESH,
+        "/weights/trees":  VOL_TREES,
+        "/springboard":    VOL_SPRING,
+    },
+)
+def run_epoch2_brain(carry_beta: float | None = None,
+                     leak_lambda: float | None = None,
+                     input_gain: float | None = None,
+                     norm_mode: str | None = None):
+    """Modal entry. Params via function args for sweep compatibility (no sidecar).
+
+    Thin wrapper over _epoch2_brain_impl: the impl is callable in-process
+    from other containers (CPU sweeps) without an RPC back to Modal.
+
+    Higher math (pole, spectral radius bounds, MC theory) is in RESERVOIR_SYMBOLIC.wl.
+    """
+    return _epoch2_brain_impl(carry_beta=carry_beta,
+                               leak_lambda=leak_lambda,
+                               input_gain=input_gain,
+                               norm_mode=norm_mode)
+
+
 def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lambda=None,
                                       norm_mode=None, injection_point=None, run_id=None):
     """
@@ -466,12 +483,9 @@ def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lam
     Sets params from args (bypasses sidecar) and runs the probe.
     Returns the report dict.
     """
-    # .fn bypasses the Modal Function proxy: inside a container (CPU sweep)
-    # this executes the function body in-process against the mounted volumes
-    # instead of attempting an RPC back to Modal (which raises
-    # TypeError: 'Function' object is not callable). The local entrypoint
-    # keeps using run_epoch2_brain.remote().
-    return run_epoch2_brain.fn(
+    # Calls the plain impl in-process inside the sweep container (no RPC back
+    # to Modal; the installed Modal Function proxy exposes no .fn attribute).
+    return _epoch2_brain_impl(
         carry_beta=carry_beta,
         leak_lambda=leak_lambda,
         input_gain=input_gain,

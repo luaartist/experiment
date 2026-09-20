@@ -65,21 +65,10 @@ def _load_tph(state_path: Path):
     return model, hidden
 
 
-@app.function(
-    image=IMAGE,
-    cpu=2.0,
-    memory=8192,
-    timeout=600,
-    volumes={
-        "/weights": VOL_WEIGHTS,
-        "/mesh": VOL_MESH,
-        "/springboard": VOL_SPRING,
-    },
-)
-def run_poc_tph(carry_beta: float | None = None,
-                leak_lambda: float | None = None,
-                input_gain: float | None = None,
-                norm_mode: str | None = None):
+def _poc_tph_impl(carry_beta: float | None = None,
+                  leak_lambda: float | None = None,
+                  input_gain: float | None = None,
+                  norm_mode: str | None = None):
     import torch
     import torch.nn as nn
     from safetensors.torch import load_file
@@ -260,12 +249,32 @@ def run_poc_tph(carry_beta: float | None = None,
     return report
 
 
+@app.function(
+    image=IMAGE,
+    cpu=2.0,
+    memory=8192,
+    timeout=600,
+    volumes={
+        "/weights": VOL_WEIGHTS,
+        "/mesh": VOL_MESH,
+        "/springboard": VOL_SPRING,
+    },
+)
+def run_poc_tph(carry_beta: float | None = None,
+                leak_lambda: float | None = None,
+                input_gain: float | None = None,
+                norm_mode: str | None = None):
+    """Modal entry. Thin wrapper over _poc_tph_impl (in-process callable from sweep containers)."""
+    return _poc_tph_impl(carry_beta=carry_beta, leak_lambda=leak_lambda,
+                         input_gain=input_gain, norm_mode=norm_mode)
+
+
 def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lambda=None,
                                        norm_mode=None, injection_point=None, run_id=None):
     # injection_point/run_id accepted for sweep-driver parity; TPH arm is mesh_direct + container run_id.
-    # .fn executes the body in-process inside the sweep container (no RPC back to Modal).
-    return run_poc_tph.fn(carry_beta=carry_beta, leak_lambda=leak_lambda,
-                          input_gain=input_gain, norm_mode=norm_mode)
+    # Calls the plain impl in-process inside the sweep container (no RPC back to Modal).
+    return _poc_tph_impl(carry_beta=carry_beta, leak_lambda=leak_lambda,
+                         input_gain=input_gain, norm_mode=norm_mode)
 
 
 @app.local_entrypoint()

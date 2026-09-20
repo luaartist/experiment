@@ -36,14 +36,7 @@ STREAM_A = [0x55, 0xAA] * (NUM_STEPS // 2)
 STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
 
 
-@app.function(
-    image=IMAGE,
-    cpu=2.0,
-    memory=8192,
-    timeout=600,
-    volumes={"/pt": VOL_PT},
-)
-def run_poc_quantum_step(carry_beta=None, leak_lambda=None, input_gain=None, norm_mode=None):
+def _poc_quantum_step_impl(carry_beta=None, leak_lambda=None, input_gain=None, norm_mode=None):
     import torch
     import torch.nn as nn
 
@@ -213,12 +206,25 @@ def run_poc_quantum_step(carry_beta=None, leak_lambda=None, input_gain=None, nor
     return report
 
 
+@app.function(
+    image=IMAGE,
+    cpu=2.0,
+    memory=8192,
+    timeout=600,
+    volumes={"/pt": VOL_PT},
+)
+def run_poc_quantum_step(carry_beta=None, leak_lambda=None, input_gain=None, norm_mode=None):
+    """Modal entry. Thin wrapper over _poc_quantum_step_impl (in-process callable from sweep containers)."""
+    return _poc_quantum_step_impl(carry_beta=carry_beta, leak_lambda=leak_lambda,
+                                  input_gain=input_gain, norm_mode=norm_mode)
+
+
 def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lambda=None,
                                        norm_mode=None, injection_point=None, run_id=None):
     # injection_point/run_id accepted for sweep-driver parity; qstep arm is mesh_direct + container run_id.
-    # .fn executes the body in-process inside the sweep container (no RPC back to Modal).
-    return run_poc_quantum_step.fn(carry_beta=carry_beta, leak_lambda=leak_lambda,
-                                   input_gain=input_gain, norm_mode=norm_mode)
+    # Calls the plain impl in-process inside the sweep container (no RPC back to Modal).
+    return _poc_quantum_step_impl(carry_beta=carry_beta, leak_lambda=leak_lambda,
+                                  input_gain=input_gain, norm_mode=norm_mode)
 
 
 @app.local_entrypoint()
