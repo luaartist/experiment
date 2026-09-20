@@ -1,0 +1,14 @@
+{
+  "game": "tu93",
+  "actions_taken": 50,
+  "final_state": "GAME_OVER",
+  "levels_completed": 0,
+  "win_levels": 9,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.1822,
+  "mean_phase_velocity": 0.00991,
+  "escape_count": 12,
+  "elapsed_sec": 0.047,
+  "errors": []
+}

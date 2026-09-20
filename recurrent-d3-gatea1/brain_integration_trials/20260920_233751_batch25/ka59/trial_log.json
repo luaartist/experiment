@@ -1,0 +1,14 @@
+{
+  "game": "ka59",
+  "actions_taken": 60,
+  "final_state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 7,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.155,
+  "mean_phase_velocity": 0.03416,
+  "escape_count": 6,
+  "elapsed_sec": 0.051,
+  "errors": []
+}

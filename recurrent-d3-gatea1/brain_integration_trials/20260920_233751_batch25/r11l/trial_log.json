@@ -1,0 +1,14 @@
+{
+  "game": "r11l",
+  "actions_taken": 60,
+  "final_state": "GAME_OVER",
+  "levels_completed": 0,
+  "win_levels": 6,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.2138,
+  "mean_phase_velocity": 0.01242,
+  "escape_count": 15,
+  "elapsed_sec": 0.084,
+  "errors": []
+}

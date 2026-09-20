@@ -1,0 +1,6 @@
+step,action,state,levels_completed,win_levels,reward,success_proxy,reservoir_norm,waveform,phase_velocity,escape,frame_layers
+0,ACTION5,NOT_FINISHED,0,6,0.0,0.0,3.8575,0.0,0.0,0,22
+1,ACTION5,NOT_FINISHED,0,6,0.0,0.0,6.6849,2.957,0.19027,0,22
+2,ACTION5,NOT_FINISHED,0,6,0.0,0.0,8.776,2.1377,0.03816,0,22
+3,ACTION5,NOT_FINISHED,0,6,0.0,0.0,10.2909,1.5443,0.02702,0,22
+4,ACTION5,GAME_OVER,0,6,0.0,0.0,11.3822,1.1184,0.01152,0,1

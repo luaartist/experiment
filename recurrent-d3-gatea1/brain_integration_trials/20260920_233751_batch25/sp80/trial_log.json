@@ -1,0 +1,14 @@
+{
+  "game": "sp80",
+  "actions_taken": 5,
+  "final_state": "GAME_OVER",
+  "levels_completed": 0,
+  "win_levels": 6,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 1.5515,
+  "mean_phase_velocity": 0.05339,
+  "escape_count": 0,
+  "elapsed_sec": 0.026,
+  "errors": []
+}

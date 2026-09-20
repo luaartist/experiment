@@ -1,0 +1,14 @@
+{
+  "game": "s5i5",
+  "actions_taken": 50,
+  "final_state": "GAME_OVER",
+  "levels_completed": 0,
+  "win_levels": 8,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.1258,
+  "mean_phase_velocity": 0.00081,
+  "escape_count": 39,
+  "elapsed_sec": 0.073,
+  "errors": []
+}

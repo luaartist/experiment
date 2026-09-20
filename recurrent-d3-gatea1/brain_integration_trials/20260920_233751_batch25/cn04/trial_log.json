@@ -1,0 +1,14 @@
+{
+  "game": "cn04",
+  "actions_taken": 60,
+  "final_state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 6,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.5578,
+  "mean_phase_velocity": 0.02821,
+  "escape_count": 1,
+  "elapsed_sec": 0.047,
+  "errors": []
+}

@@ -1,0 +1,14 @@
+{
+  "game": "sc25",
+  "actions_taken": 52,
+  "final_state": "GAME_OVER",
+  "levels_completed": 0,
+  "win_levels": 6,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.2742,
+  "mean_phase_velocity": 0.01758,
+  "escape_count": 3,
+  "elapsed_sec": 0.074,
+  "errors": []
+}

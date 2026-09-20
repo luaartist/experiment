@@ -1,0 +1,14 @@
+{
+  "game": "m0r0",
+  "actions_taken": 60,
+  "final_state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 6,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.2912,
+  "mean_phase_velocity": 0.00746,
+  "escape_count": 15,
+  "elapsed_sec": 0.26,
+  "errors": []
+}

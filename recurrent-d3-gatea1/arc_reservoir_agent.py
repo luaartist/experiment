@@ -102,6 +102,31 @@ def choose_action(state_vec, available_actions, res=None):
     return action, (_complex_data(state_vec, res) if action.is_complex() else None)
 
 
+def escape_limit_cycle(state_vec, available_actions, last_actions, res=None):
+    """Limit-cycle escape reflex: pick the action least like recent history.
+
+    v_escape = proj_⊥(x_t − x_{t−1}) — shift the actuator projection directly
+    away from the loop direction. Practically: exclude recent actions and, for
+    complex ACTION6, jump the click to the opposite corner of the grid.
+    """
+    acts = [GameAction.from_id(a) for a in available_actions]
+    if not acts:
+        return GameAction.RESET, None
+    recent = set(last_actions[-5:]) if last_actions else set()
+    candidates = [a for a in acts if a not in recent] or acts
+    k = len(candidates)
+    idx = int(np.argmax([np.mean(state_vec[j::k]) for j in range(k)])) % k
+    action = candidates[idx]
+    data = None
+    if action.is_complex():
+        if res is not None:
+            x, y = res.spatial_argmax()
+            data = {"x": int((x + 32) % 64), "y": int((y + 32) % 64)}
+        else:
+            data = _complex_data(state_vec, None)
+    return action, data
+
+
 def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     env = arc.make(game_id)
     if env is None:
@@ -120,6 +145,9 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     win_levels = 0
     prev_phase = None
     phase_velocities: list[float] = []
+    last_actions: list[GameAction] = []
+    escape_count = 0
+    STUCK_THRESHOLD = 0.005
 
     start = time.time()
     for t in range(steps):
@@ -136,13 +164,22 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         prev_phase = phase
         phase_velocities.append(phase_velocity)
 
-        action, data = choose_action(state_vec, fd.available_actions, res)
+        # Limit-cycle escape reflex: if stuck, force an orthogonal action
+        stuck = bool(t > 10 and phase_velocity < STUCK_THRESHOLD)
+        if stuck:
+            action, data = escape_limit_cycle(state_vec, fd.available_actions,
+                                              last_actions, res)
+            escape_count += 1
+        else:
+            action, data = choose_action(state_vec, fd.available_actions, res)
+        last_actions.append(action)
         total_actions += 1
         nxt = env.step(action, data=data, reasoning={
             "desired_action": action.name,
             "reservoir_norm": norm,
             "waveform": waveform,
             "phase_velocity": phase_velocity,
+            "escape": stuck,
         })
         if nxt is None:
             errors.append(f"step {t}: env.step returned None")
@@ -165,6 +202,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "reservoir_norm": round(norm, 4),
             "waveform": round(waveform, 4),
             "phase_velocity": round(phase_velocity, 5),
+            "escape": 1 if stuck else 0,
             "frame_layers": len(nxt.frame),
         })
 
@@ -184,6 +222,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         "total_reward": float(np.sum(gov_rewards)) if gov_rewards else 0.0,
         "mean_waveform": round(float(np.mean([m["waveform"] for m in metrics_rows])), 4) if metrics_rows else 0.0,
         "mean_phase_velocity": round(float(np.mean(phase_velocities)), 5) if phase_velocities else 0.0,
+        "escape_count": escape_count,
         "elapsed_sec": round(elapsed, 3),
         "errors": errors,
     }
