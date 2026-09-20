@@ -83,8 +83,19 @@ Wheel source: `/home/ai-conceptions/workspace/kaggle_arc_agi3/arc_agi_3_wheels/`
 
 1. Write real offline reservoir agent + smoke on real games. **[DONE]**
 2. Modal volume pack script + produce tarball. **[DONE]**
-3. Update research notes + commit. **[IN PROGRESS]**
-4. Side-car: alpha/angle/π reservoir POC vs model-line on real games.
-5. Qwen3-8B brain on Modal volume (backbone choice).
+3. Update research notes + commit. **[DONE]**
+4. Push `competition-first-wave` to origin. **[DONE — remote tracks `a080423`]**
+5. Spatial argmax for ACTION6 (W_spatial 729→64×64 projected click coords). **[DONE]**
+6. Phase-velocity intrinsic reward (Δθ = |θ_t − θ_{t−1}|). **[DONE — measured]**
+7. Side-car: alpha/angle/π reservoir POC vs model-line on real games.
+8. Modal distributed 25-game concurrent evaluation from `dist/` tarball.
+9. Qwen3-8B brain on Modal volume (backbone choice).
+
+## Phase-velocity finding (this run)
+
+`mean_phase_velocity` cleanly separates games: `ls20` exploratory (≈0.335),
+`su15`/`sb26`/`tn36` converge to a limit cycle (≈0.0006–0.008). A drop in Δθ
+signals policy convergence — usable as an intrinsic exploration reward prior to
+environment feedback (Δ levels_completed).
 
 (Last updated: 2026-09-20, from a verified filesystem audit.)
