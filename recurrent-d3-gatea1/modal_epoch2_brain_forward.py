@@ -318,19 +318,22 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
         return apply_reservoir_norm(x_next)
 
     def gate_a1_check(steps_telem):
-        # None-safe: a non-finite step carries rms/entropy=None and must read as
-        # FAIL data, never crash the gate itself. Thresholds match D3 exactly.
-        all_finite = all(s["finite"] for s in steps_telem)
+        # Accepts step records ({"telemetry": {...}} — D3/POC shape) or bare
+        # telemetry dicts. None-safe: a non-finite step carries rms/entropy=None
+        # and must read as FAIL data, never crash the gate itself.
+        # Thresholds match D3 exactly.
+        tels = [s.get("telemetry", s) for s in steps_telem]
+        all_finite = all(t.get("finite", False) for t in tels)
         all_rms_ok = all(
-            isinstance(s.get("rms"), (int, float)) and 0.5 <= s["rms"] <= 3.0
-            for s in steps_telem
+            isinstance(t.get("rms"), (int, float)) and 0.5 <= t["rms"] <= 3.0
+            for t in tels
         )
-        def _eratio(s):
-            e = s.get("entropy")
+        def _eratio(t):
+            e = t.get("entropy")
             return (e / math.log(729)) if isinstance(e, (int, float)) else None
         all_ent_ok = all(
-            (_eratio(s) is not None) and (_eratio(s) < 0.90)
-            for s in steps_telem
+            (_eratio(t) is not None) and (_eratio(t) < 0.90)
+            for t in tels
         )
         return {
             "all_finite":              all_finite,
