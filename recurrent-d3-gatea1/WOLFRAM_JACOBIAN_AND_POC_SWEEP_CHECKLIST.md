@@ -126,9 +126,92 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
         (r3armWop) in the .wl, never a shared constant.
 
 
-- [ ] 11. Future (when stable)
-  - [ ] 11.1 POC-4 / POC-5 (400-tree ensemble) must follow the identical harness + emit `mesh_w_op_norm`.
-  - [ ] 11.2 If a real mesh checkpoint for a given arm has ||W||_op significantly > 1, re-run the relevant corridor points with the measured value and re-evaluate the hyperbolic boundary.
+- [ ] 11. Future (when stable) — expandable forward-test ledger
+  Run an item ONLY when its goal posts align (each item lists trigger + goal post +
+  deliverable). Characterization record to date: commit f1883cb (experiment) +
+  springboard 2090ccd — 4 arms, seeded 19-pt corridors, Gate A.1 PASS, per-arm
+  measured w_op (d3=1.3625; others=1.0), dual contraction record per cell
+  (state_map_contractive exact |p|<1; is_contractive conservative bound).
+
+  - [ ] 11.1 POC-4 / POC-5 (400-tree ensemble)
+    Trigger: model line stable for one full pass. Harness contract: identical
+    report schema, seeded bridge (42), explicit function args (corridor pattern),
+    emit mesh_w_op_norm on every row. Goal post: 19-pt corridor 19/19 Gate A.1
+    PASS + w_op measured (not defaulted).
+
+  - [x] 11.2 Real-mesh ||W||_op > 1 handling — RESOLVED for d3 (2026-09-20):
+    d3 measured 1.3625, corridor re-run with the measured value, and R.3b showed
+    the norm scales the DRIVE (not the state map; ρ(J)=|p| is W-independent).
+    No hyperbolic re-evaluation is pending; the remaining action is the
+    drive-to-memory optimization in 11.3. Re-open only if a future arm feeds
+    the reservoir state (not the drive) through its mesh — then the mesh term
+    enters J and the boundary question returns.
+
+  - [ ] 11.3 d3 drive-to-memory balance probes (OPTIMIZATION, not contraction —
+    every corridor cell is state-map contractive per R.3b)
+    Context: at w_op=1.3625 the drive swamps the carried term; d3 separation
+    collapsed to ~1e-5 (vs ~1e-1 on the POC arms). Actionable cells and levers:
+    - Cells: (carry=0.45, leak=0.35), (carry=0.40, leak=0.35) — seeded, via
+      corridor --smoke-style single points or a 2-pt mini-grid.
+    - Drive attenuation levers, in order: INPUT_GAIN 0.60 -> 0.30 -> 0.15;
+      mesh sharpen factor 2.0 -> 1.0; optional row-normalize mesh_W
+      (||W||_op -> ~1, document as a variant of the mesh checkpoint usage).
+    - Metric: drive-to-carry ratio per step
+      R = (λ·g·‖W‖_op·|u|) / (λ·β·|x|); sweep levers until separation recovers.
+    - Goal post: final_separation >= 1e-3 on d3 (2 orders above current) while
+      Gate A.1 PASS and |p| stays in the [0.75, 0.92] corridor.
+    - Deliverable: per-lever corridor rows (w_op, sep, mc_lag1, gate) added to
+      model_line_summary.json; archived (never deleted) per artifact policy.
+
+  - [ ] 11.4 Extreme-regime fallback envelope (DEFERRED — do not act on until
+    11.5 exists)
+    The dead-zone maps already exist as tooling (sweep_deadzone.py 1k->7k both
+    signs; sweep_ultra.py 1000-scale probes; rms_only vs unnormalized passes).
+    When a real stress test validates them, they become the documented fallback
+    envelope for operating outside the corridor at extremes. Until then they
+    are unvalidated tooling, not evidence.
+
+  - [ ] 11.5 Stress-test harness (prerequisite for 11.4; also the basis for any
+    "does it shutter at the extremes" claim)
+    - Long-horizon: NUM_STEPS 10 -> 100 (then 1000) at corridor edge cells
+      (|p| >= 0.90) + baseline; check Gate A.1 per step over time (drift of
+      rms/entropy), separation persistence, mc_lag stability.
+    - Perturbation recovery: A.2-style perturb (0.15·rms) at each edge cell;
+      measure recovery steps and whether separation survives.
+    - Trigger: before wiring ANY arm into a downstream task that assumes
+      stable long-running behavior.
+    - Goal post: no Gate A.1 breach across horizon; recovery < N steps
+      (N TBD from first runs); evidence archived + versioned.
+
+  - [ ] 11.6 Binaural pipeline interface gate (entry criteria for the readout)
+    The chosen primary arm must show, on its seeded corridor record:
+    (a) Gate A.1 PASS, (b) state_map_contractive=True on the operating cell,
+    (c) final_separation above the task floor, (d) mc_lag1 above the task
+    floor, (e) 11.5 stress evidence complete.
+    Task floors are NOT yet set — see the deep-research request in 11.8(c).
+
+  - [ ] 11.7 Primary-arm decision (OPEN — the next real fork)
+    Option A: proceed with epoch2_brain / tph as primary arms (|p|=0.92,
+    w_op=1.0, mc_lag1 ~0.98, no drive-amplification issue) and treat d3 as a
+    documented variant.
+    Option B: invest in d3 drive attenuation first (11.3).
+    Criteria: if d3 cannot reach the 11.3 separation goal post within 3
+    seeded lever runs, take Option A and record d3 as variant (its corridor
+    + R.3b derivation stay as the variant documentation).
+
+  - [ ] 11.8 Data-sufficiency / deep-research requests (safeguards for frontier
+    progress — run BEFORE any irreversible interface commitment)
+    (a) Wolfram: analytic memory-capacity ceiling for the leaky reservoir as a
+        function of (β, λ, g, ‖W‖_op, N=729) — is mc_lag1≈0.984 near the
+        ceiling, or is there headroom to chase?
+    (b) Empirical: bridge-seed sensitivity — run the chosen operating cell at
+        seeds {0, 1, 2, 3, 42}; quantify mc_lag1 spread. (Seed 42 is verified
+        bit-identical; seed SENSITIVITY is unmeasured.)
+    (c) Task data: minimum separation / mc_lag1 the binaural discrimination
+        task actually needs (sets the 11.6 floors).
+    (d) Long-horizon: 11.5 results as the stability-over-time evidence.
+    Deliverable: one research note per item, committed + versioned; goal posts
+    in 11.6 updated from (c) before the interface work starts.
 
 ## Quick Reference – Report Keys That Must Be Present
 
