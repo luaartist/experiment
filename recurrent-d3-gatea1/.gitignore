@@ -8,3 +8,4 @@ springboard/runs/
 *.pt
 *.safetensors
 .DS_Store
+dist/

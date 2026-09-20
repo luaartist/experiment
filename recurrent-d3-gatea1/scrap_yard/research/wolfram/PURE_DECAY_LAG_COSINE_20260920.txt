@@ -1,0 +1,20 @@
+Status: CONFIRMED
+Assumptions: p,x0 in Reals; 0<p<1; x0!=0; m in Integers; m>=2
+Symbolic results:
+  muY == p*muX:            True
+  num == p*denX2:          True
+  denY2 == p^2*denX2:      True
+  denX2 > 0:               m*(-1 + p)*(-1 + p^(2*m)) > (1 + p)*(-1 + p^m)^2
+  lagCosine == 1:          True
+
+Spot check: p=0.92, x0=1, m=44 -> lagCosine = 0.9999999999999998 ≈ 1
+
+Theorem implication: The equal-window mean-centered cosine of a pure geometric
+sequence is exactly 1, NOT p or p^2. The proposed "T1-MC ceiling = p" is FALSE.
+
+Correct Lean theorem: pure_decay_lagCosine_eq_one (lagCosine = 1).
+Proof technique: y_i = p*x_i, muY = p*muX, centered vectors collinear -> cosine = 1.
+Variance positivity: two-point contradiction (x0 != x1 since 0<p<1, x0!=0).
+Lean file: SoftwareSystemModel/SoftwareSystemModel/Reservoir/T3DriveStateSeparation.lean
+Git SHA: <current>
+Date: 2026-09-20

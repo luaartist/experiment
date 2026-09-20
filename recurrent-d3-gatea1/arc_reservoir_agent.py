@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""
+ARC-AGI-3 offline reservoir agent (real game loop).
+
+Corrected integration: ARC-AGI-3 is an agent game engine (arc_agi + arcengine),
+NOT classic ARC grids. Plays real local games, projects each 64x64 int8 frame
+into a 4096-d drive -> 729-d leaky reservoir (fading memory), chooses actions,
+and records a governance reward (delta levels_completed).
+
+Run:
+  python3 arc_reservoir_agent.py --game ls20 --steps 60
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+from arc_agi import Arcade, OperationMode
+from arcengine import GameAction, GameState
+
+ENV_DIR = Path("/home/ai-conceptions/workspace/kaggle_arc_agi3/environment_files")
+TRIALS_DIR = Path(__file__).parent / "brain_integration_trials"
+
+RES = 729
+CARRY_BETA = 0.35
+INPUT_GAIN = 0.60
+LEAK_LAMBDA = 0.35
+FRAME_DIM = 64 * 64
+
+
+class FadingMemoryReservoir:
+    """Leaky echo-state reservoir: x' = (1-leak)*x + leak*tanh(carry*x + gain*(W_in@u))."""
+
+    def __init__(self, res: int = RES, frame_dim: int = FRAME_DIM, seed: int = 42) -> None:
+        rng = np.random.default_rng(seed)
+        self.W_in = rng.standard_normal((res, frame_dim)).astype(np.float32)
+        self.W_in /= np.sqrt(frame_dim)
+        self.x = np.zeros(res, dtype=np.float32)
+        self.history: list[np.ndarray] = []
+
+    def step(self, drive: np.ndarray) -> np.ndarray:
+        pre = CARRY_BETA * self.x + INPUT_GAIN * (self.W_in @ drive)
+        act = np.tanh(pre.astype(np.float64)).astype(np.float32)
+        self.x = (1.0 - LEAK_LAMBDA) * self.x + LEAK_LAMBDA * act
+        self.history.append(self.x.copy())
+        return self.x
+
+
+def frame_to_drive(frame) -> np.ndarray:
+    """Collapse frame layers into a 4096-d float drive (max over layers)."""
+    if not frame:
+        return np.zeros(FRAME_DIM, dtype=np.float32)
+    img = frame[0].astype(np.float32)
+    for layer in frame[1:]:
+        img = np.maximum(img, layer.astype(np.float32))
+    mx = float(img.max()) if img.size else 1.0
+    if mx > 0:
+        img = img / mx
+    return img.reshape(-1).astype(np.float32)
+
+
+def _complex_data(state_vec) -> dict:
+    """Coordinates for complex ACTION6 (must be in [0, 63])."""
+    return {"x": int(abs(int(state_vec[0] * 100)) % 64),
+            "y": int(abs(int(state_vec[1] * 100)) % 64)}
+
+
+def choose_action(state_vec, available_actions):
+    """Deterministic-but-state-dependent action choice from the available set."""
+    acts = [GameAction.from_id(a) for a in available_actions]
+    if not acts:
+        return GameAction.RESET, None
+    if len(acts) == 1:
+        action = acts[0]
+        return action, (_complex_data(state_vec) if action.is_complex() else None)
+    k = len(acts)
+    scores = [np.mean(state_vec[j::k]) for j in range(k)]
+    action = acts[int(np.argmax(scores))]
+    return action, (_complex_data(state_vec) if action.is_complex() else None)
+
+
+def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
+    env = arc.make(game_id)
+    if env is None:
+        return {"game": game_id, "error": "env not found"}
+
+    res = FadingMemoryReservoir(seed=42)
+    metrics_rows: list[dict] = []
+    errors: list[str] = []
+
+    fd = env.reset()
+    total_actions = 0
+    last_score = 0
+    gov_rewards: list[float] = []
+    success_proxy = 0.0
+    final_state = "n/a"
+    win_levels = 0
+
+    start = time.time()
+    for t in range(steps):
+        drive = frame_to_drive(fd.frame)
+        state_vec = res.step(drive)
+
+        tail = res.history[-2:] if len(res.history) >= 2 else [drive, drive]
+        waveform = float(np.linalg.norm(tail[-1] - tail[-2]))
+
+        action, data = choose_action(state_vec, fd.available_actions)
+        total_actions += 1
+        nxt = env.step(action, data=data, reasoning={
+            "desired_action": action.name,
+            "reservoir_norm": float(np.linalg.norm(state_vec)),
+            "waveform": waveform,
+        })
+        if nxt is None:
+            errors.append(f"step {t}: env.step returned None")
+            break
+
+        reward = float(nxt.levels_completed - last_score)
+        last_score = nxt.levels_completed
+        gov_rewards.append(reward)
+        win_levels = nxt.win_levels
+        success_proxy = float(nxt.levels_completed) / max(float(win_levels), 1.0)
+
+        metrics_rows.append({
+            "step": t,
+            "action": action.name,
+            "state": nxt.state.name,
+            "levels_completed": nxt.levels_completed,
+            "win_levels": win_levels,
+            "reward": reward,
+            "success_proxy": round(success_proxy, 4),
+            "reservoir_norm": round(float(np.linalg.norm(state_vec)), 4),
+            "waveform": round(waveform, 4),
+            "frame_layers": len(nxt.frame),
+        })
+
+        fd = nxt
+        final_state = fd.state.name
+        if fd.state in (GameState.WIN, GameState.GAME_OVER):
+            break
+
+    elapsed = time.time() - start
+    result = {
+        "game": game_id,
+        "actions_taken": total_actions,
+        "final_state": final_state,
+        "levels_completed": last_score,
+        "win_levels": win_levels,
+        "success_proxy": round(success_proxy, 4),
+        "total_reward": float(np.sum(gov_rewards)) if gov_rewards else 0.0,
+        "mean_waveform": round(float(np.mean([m["waveform"] for m in metrics_rows])), 4) if metrics_rows else 0.0,
+        "elapsed_sec": round(elapsed, 3),
+        "errors": errors,
+    }
+
+    if metrics_rows:
+        with open(trial_dir / "metrics.csv", "w") as f:
+            f.write(",".join(metrics_rows[0].keys()) + "\n")
+            for row in metrics_rows:
+                f.write(",".join(str(v) for v in row.values()) + "\n")
+
+    return result
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--game", default="ls20")
+    ap.add_argument("--steps", type=int, default=60)
+    args = ap.parse_args()
+
+    arc = Arcade(operation_mode=OperationMode.OFFLINE, environments_dir=str(ENV_DIR))
+    n_env = len(arc.get_environments())
+    print(f"[arc_reservoir_agent] offline environments available: {n_env}")
+
+    ts = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    trial_dir = TRIALS_DIR / f"{ts}_{args.game}_reservoir_agent"
+    trial_dir.mkdir(parents=True, exist_ok=True)
+
+    result = run_game(arc, args.game, args.steps, trial_dir)
+
+    (trial_dir / "trial_log.json").write_text(json.dumps(result, indent=2))
+    (trial_dir / "errors.txt").write_text("\n".join(result["errors"]) or "(no errors)")
+    (trial_dir / "README.md").write_text(
+        "# Trial {ts} — {game} offline reservoir agent\n\n"
+        "Real arc_agi/arcengine loop. 64x64 int8 frames -> 729-d drive -> leaky "
+        "reservoir (beta={cb}, gain={ig}, leak={ll}).\n\n"
+        "```json\n{payload}\n```\n".format(
+            ts=ts, game=args.game, cb=CARRY_BETA, ig=INPUT_GAIN, ll=LEAK_LAMBDA,
+            payload=json.dumps(result, indent=2),
+        )
+    )
+    (trial_dir / "submission.jsonl").write_text(
+        json.dumps({"game": args.game,
+                    "actions_taken": result["actions_taken"],
+                    "levels_completed": result["levels_completed"]}) + "\n"
+    )
+
+    print(json.dumps(result, indent=2))
+    print(f"[arc_reservoir_agent] trial written to {trial_dir}")
+
+
+if __name__ == "__main__":
+    main()

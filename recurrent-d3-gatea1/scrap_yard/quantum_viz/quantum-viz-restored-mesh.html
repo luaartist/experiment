@@ -1,0 +1,3790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>729 Flavor Quantum System - Yang-Mills Confinement</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            max-width: 350px;
+        }
+        #controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 5px 10px;
+            background: #333;
+            color: #fff;
+            border: 1px solid #666;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #555;
+        }
+        .param {
+            margin: 5px 0;
+        }
+        input[type="range"] {
+            width: 200px;
+        }
+        .value {
+            color: #0ff;
+            font-weight: bold;
+        }
+        .zoom-increment-controls {
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+        }
+        .planetary-defaults {
+            margin-top: 3px;
+            border-top: 1px solid #444;
+            padding-top: 3px;
+        }
+        .negative-increment {
+            background: #a42 !important;
+            border-color: #c64 !important;
+        }
+        .negative-increment:hover {
+            background: #b53 !important;
+        }
+        .planetary-button {
+            background: #246 !important;
+            border-color: #468 !important;
+            font-size: 10px !important;
+            padding: 2px 6px !important;
+        }
+        .planetary-button:hover {
+            background: #357 !important;
+        }
+        .reset-warning {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20, 0, 0, 0.95);
+            border: 2px solid #f44;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 10000;
+            text-align: center;
+            min-width: 300px;
+        }
+        .shutdown-warning {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(40, 20, 0, 0.95);
+            border: 2px solid #f84;
+            color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 10000;
+            text-align: center;
+            min-width: 400px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: pulse 2s infinite;
+        }
+        .status-success {
+            background: #4f4;
+        }
+        .status-error {
+            background: #f44;
+        }
+        .status-warning {
+            background: #ff4;
+        }
+        .view-controller {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+        .view-controller button {
+            margin: 2px;
+            padding: 5px 8px;
+            font-size: 10px;
+        }
+        .zoom-increment-controls button {
+            margin: 2px;
+            padding: 3px 8px;
+            font-size: 11px;
+            background: #2a4;
+            border-color: #4a6;
+        }
+        .zoom-increment-controls button:hover {
+            background: #3a5;
+        }
+        .preset-controls, .preset-clipboard {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .preset-controls input {
+            width: 120px;
+            padding: 4px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #666;
+            border-radius: 3px;
+        }
+        .preset-controls button {
+            font-size: 11px;
+            background: #426;
+            border-color: #648;
+        }
+        .preset-clipboard button {
+            font-size: 11px;
+            background: #264;
+            border-color: #486;
+        }
+        .preset-clipboard button:hover {
+            background: #375;
+        }
+        .logging-active {
+            background: #640 !important;
+            border-color: #860 !important;
+        }
+        .playback-mode {
+            background: #046 !important;
+            border-color: #068 !important;
+        }
+        #presetModal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.95);
+            border: 2px solid #666;
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 400px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        /* Remote Control Pad */
+        .remote-control-pad {
+            position: absolute;
+            bottom: 120px;
+            right: 10px;
+            width: 200px;
+            height: 300px;
+            background: rgba(0,0,0,0.9);
+            border: 3px solid #666;
+            border-radius: 10px;
+            padding: 15px;
+            z-index: 450;
+            display: none; /* Initially hidden */
+        }
+        .remote-pad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: move;
+            user-select: none;
+        }
+        .remote-pad-title {
+            color: #0ff;
+            font-size: 11px;
+            text-align: center;
+            font-weight: bold;
+            flex-grow: 1;
+        }
+        .remote-pad-close {
+            background: #f44;
+            border: none;
+            color: white;
+            width: 16px;
+            height: 16px;
+            font-size: 12px;
+            border-radius: 2px;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .remote-pad-close:hover {
+            background: #f66;
+        }
+        .remote-toggle-btn {
+            position: absolute;
+            bottom: 440px;
+            right: 55px;
+            background: rgba(0,100,200,0.9);
+            color: white;
+            border: 1px solid #0cf;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            z-index: 500;
+        }
+        .remote-toggle-btn:hover {
+            background: rgba(0,120,220,0.9);
+            border-color: #2cf;
+        }
+        .control-pad-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            height: 220px;
+        }
+        .control-btn {
+            background: #333;
+            border: 1px solid #666;
+            color: #fff;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transition: all 0.1s;
+        }
+        .control-btn:hover {
+            background: #555;
+            border-color: #888;
+            transform: scale(1.1);
+        }
+        .control-btn:active {
+            background: #777;
+            transform: scale(0.95);
+        }
+        .control-btn.zoom-in { background: #246; border-color: #468; }
+        .control-btn.zoom-out { background: #642; border-color: #864; }
+        .control-btn.center { background: #444; border-color: #666; font-size: 12px; }
+
+        /* Secondary Global Movement Pad */
+        .global-movement-pad {
+            position: absolute;
+            bottom: 120px;
+            right: 270px;
+            width: 195px;
+            height: 280px;
+            background: rgba(20,0,40,0.9);
+            border: 3px solid #a0f;
+            border-radius: 10px;
+            padding: 15px;
+            z-index: 450;
+            display: none;
+        }
+        .global-pad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: move;
+            user-select: none;
+        }
+        .global-pad-title {
+            color: #a0f;
+            font-size: 11px;
+            text-align: center;
+            font-weight: bold;
+            flex-grow: 1;
+        }
+        .global-toggle-btn {
+            position: absolute;
+            bottom: 415px;
+            right: 310px;
+            background: rgba(100,0,200,0.9);
+            color: white;
+            border: 1px solid #a0f;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            z-index: 500;
+        }
+        .global-toggle-btn:hover {
+            background: rgba(120,0,220,0.9);
+            border-color: #c2f;
+        }
+        .global-control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: repeat(5, 1fr);
+            gap: 8px;
+            height: 180px;
+        }
+        .global-btn {
+            background: #303;
+            border: 1px solid #606;
+            color: #fff;
+            font-size: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transition: all 0.1s;
+        }
+        .global-btn:hover {
+            background: #505;
+            border-color: #808;
+            transform: scale(1.05);
+        }
+        .global-btn:active {
+            background: #707;
+            transform: scale(0.95);
+        }
+        .global-btn.reset {
+            background: #600;
+            border-color: #a00;
+            grid-column: span 3;
+        }
+        .global-btn.glow-toggle {
+            background: #046;
+            border-color: #08a;
+            grid-column: span 3;
+        }
+        .global-btn.glow-active {
+            background: #0a8;
+            border-color: #0fc;
+            box-shadow: 0 0 10px rgba(0,255,255,0.5);
+        }
+
+        /* Glow effect for off-screen points */
+        .offscreen-glow {
+            position: absolute;
+            pointer-events: none;
+            z-index: 200;
+        }
+        .glow-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,0,0.8) 0%, rgba(255,200,0,0.4) 50%, transparent 70%);
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+
+        /* 3-Plane Viewport System */
+        .viewport-panel {
+            position: absolute;
+            right: 10px;
+            top: 200px;
+            background: rgba(0,0,0,0.85);
+            border: 1px solid #666;
+            border-radius: 8px;
+            padding: 10px;
+            width: 280px;
+            z-index: 500;
+        }
+        .viewport-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .viewport-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .mini-viewport {
+            width: 80px;
+            height: 60px;
+            border: 2px solid #444;
+            border-radius: 4px;
+            background: #111;
+            position: relative;
+            cursor: pointer;
+            transition: border-color 0.3s, transform 0.2s;
+        }
+        .mini-viewport:hover {
+            border-color: #0ff;
+            transform: scale(1.05);
+        }
+        .mini-viewport.active {
+            border-color: #4f4;
+            box-shadow: 0 0 10px rgba(68, 255, 68, 0.5);
+        }
+        .magnify-icon {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 16px;
+            height: 16px;
+            background: rgba(0, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .magnify-icon:hover {
+            background: rgba(0, 255, 255, 1);
+            transform: scale(1.2);
+        }
+        .viewport-label {
+            color: #ccc;
+            font-size: 11px;
+            min-width: 30px;
+            text-align: center;
+        }
+        .viewport-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 8px;
+        }
+        .viewport-title {
+            color: #0ff;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .reset-viewports-btn {
+            font-size: 10px;
+            padding: 3px 8px;
+            background: #642 !important;
+            border-color: #864 !important;
+        }
+        .reset-viewports-btn:hover {
+            background: #753 !important;
+        }
+        }
+        .preset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+            margin: 3px 0;
+            background: #222;
+            border-radius: 3px;
+        }
+        .preset-item:hover {
+            background: #333;
+        }
+        .note-overlay {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.9);
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #666;
+            z-index: 500;
+            display: none;
+        }
+        .note-overlay textarea {
+            width: 200px;
+            height: 80px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #666;
+            border-radius: 3px;
+            padding: 5px;
+        }
+        .playback-controls {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .playback-controls button {
+            font-size: 10px;
+            padding: 2px 6px;
+            background: #024;
+            border-color: #246;
+        }
+        .playback-controls button:hover {
+            background: #135;
+        }
+        .playback-controls button.active {
+            background: #046;
+            border-color: #068;
+        }
+
+        /* ========================= MESH NETWORK STYLES ========================= */
+        #meshStatus {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.9);
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            max-width: 300px;
+            border: 2px solid #0cf;
+            z-index: 600;
+        }
+        #meshStatus h3 {
+            margin: 0 0 10px 0;
+            color: #0cf;
+            font-size: 14px;
+            border-bottom: 1px solid #0cf;
+            padding-bottom: 5px;
+        }
+        .mesh-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            padding: 3px 0;
+        }
+        .mesh-label {
+            color: #aaa;
+        }
+        .mesh-value {
+            color: #0ff;
+            font-weight: bold;
+        }
+        .safety-status {
+            position: absolute;
+            top: 200px;
+            right: 10px;
+            background: rgba(0,0,0,0.95);
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            min-width: 250px;
+            border: 3px solid #666;
+            z-index: 600;
+            text-align: center;
+        }
+        .safety-status h3 {
+            margin: 0 0 15px 0;
+            color: #fff;
+            font-size: 16px;
+        }
+        .safety-indicator {
+            width: 100%;
+            height: 60px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            animation: safety-pulse 2s infinite;
+        }
+        .safety-safe {
+            background: rgba(0, 255, 0, 0.2);
+            border-color: #0f0;
+            color: #0f0;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+        .safety-danger {
+            background: rgba(255, 0, 0, 0.2);
+            border-color: #f00;
+            color: #f00;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        @keyframes safety-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.02); opacity: 1; }
+        }
+        .safety-metrics {
+            margin-top: 10px;
+            text-align: left;
+            font-size: 11px;
+        }
+        .safety-metric {
+            display: flex;
+            justify-content: space-between;
+            margin: 3px 0;
+            padding: 2px 0;
+            border-bottom: 1px solid #333;
+        }
+        .ws-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+        .ws-connected {
+            background: #0f0;
+            box-shadow: 0 0 5px #0f0;
+        }
+        .ws-disconnected {
+            background: #f00;
+            box-shadow: 0 0 5px #f00;
+        }
+        .ws-connecting {
+            background: #ff0;
+            box-shadow: 0 0 5px #ff0;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================= MESH NETWORK STATUS ========================= -->
+    <div id="meshStatus">
+        <h3>Mesh Node Status</h3>
+        <div class="mesh-info-row">
+            <span class="mesh-label">Node ID:</span>
+            <span class="mesh-value" id="nodeId">Loading...</span>
+        </div>
+        <div class="mesh-info-row">
+            <span class="mesh-label">Instance:</span>
+            <span class="mesh-value" id="nodeInstance">0/2187</span>
+        </div>
+        <div class="mesh-info-row">
+            <span class="mesh-label">Coordinator:</span>
+            <span class="mesh-value" id="coordinatorStatus">
+                <span id="wsStatus" class="ws-status ws-disconnected"></span>
+                <span id="wsText">Disconnected</span>
+            </span>
+        </div>
+        <div class="mesh-info-row">
+            <span class="mesh-label">EEG Points:</span>
+            <span class="mesh-value" id="eegPointsProcessed">0</span>
+        </div>
+        <div class="mesh-info-row">
+            <span class="mesh-label">Results Sent:</span>
+            <span class="mesh-value" id="resultsSent">0</span>
+        </div>
+    </div>
+
+    <!-- ========================= DYNAMICFLUX SAFETY STATUS ========================= -->
+    <div class="safety-status">
+        <h3>DynamicFlux Safety Monitor</h3>
+        <div id="safetyIndicator" class="safety-indicator safety-safe">
+            SAFE
+        </div>
+        <div class="safety-metrics">
+            <div class="safety-metric">
+                <span>Flux Level:</span>
+                <span id="fluxLevel">0.00</span>
+            </div>
+            <div class="safety-metric">
+                <span>Convergence:</span>
+                <span id="convergenceRate">0.0%</span>
+            </div>
+            <div class="safety-metric">
+                <span>Ray Plates:</span>
+                <span id="activePlates">0/729</span>
+            </div>
+            <div class="safety-metric">
+                <span>Threshold:</span>
+                <span id="safetyThreshold">50.0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remote control toggle button -->
+    <button class="remote-toggle-btn" id="remoteToggleBtn" onclick="toggleRemoteControls()">
+        🎮 Remote Pad
+    </button>
+
+    <!-- Global Movement toggle button -->
+    <button class="global-toggle-btn" id="globalToggleBtn" onclick="toggleGlobalControls()">
+        🌐 Global Pad
+    </button>
+
+    <!-- Remote Control Pad with close button and drag capability -->
+    <div class="remote-control-pad" id="remoteControlPad">
+        <div class="remote-pad-header">
+            <div class="remote-pad-title">🎮 Remote Pad</div>
+            <button class="remote-pad-close" onclick="hideRemoteControls()" title="Close Remote Pad">×</button>
+        </div>
+        <div class="control-pad-grid">
+            <button class="control-btn" onmousedown="startPan('up-left')" onmouseup="stopPan()" onmouseleave="stopPan()">↖</button>
+            <button class="control-btn" onmousedown="startPan('up')" onmouseup="stopPan()" onmouseleave="stopPan()">↑</button>
+            <button class="control-btn" onmousedown="startPan('up-right')" onmouseup="stopPan()" onmouseleave="stopPan()">↗</button>
+            <button class="control-btn" onmousedown="startPan('left')" onmouseup="stopPan()" onmouseleave="stopPan()">←</button>
+            <button class="control-btn" onclick="resetCameraToOrigin()" title="Reset to Origin">⌂</button>
+            <button class="control-btn" onmousedown="startPan('right')" onmouseup="stopPan()" onmouseleave="stopPan()">→</button>
+            <button class="control-btn" onmousedown="startPan('down-left')" onmouseup="stopPan()" onmouseleave="stopPan()">↙</button>
+            <button class="control-btn" onmousedown="startPan('down')" onmouseup="stopPan()" onmouseleave="stopPan()">↓</button>
+            <button class="control-btn" onmousedown="startPan('down-right')" onmouseup="stopPan()" onmouseleave="stopPan()">↘</button>
+        </div>
+        <!-- Zoom controls -->
+        <div style="margin-top: 5px; display: flex; justify-content: space-between;">
+            <button class="control-btn" onclick="adjustZoom(-1)" style="width: 30%; font-size: 14px;" title="Zoom Out">−</button>
+            <button class="control-btn" onclick="adjustZoom(1)" style="width: 30%; font-size: 14px;" title="Zoom In">+</button>
+            <button class="control-btn" onclick="autoFit()" style="width: 30%; font-size: 10px;" title="Auto Fit">FIT</button>
+        </div>
+    </div>
+
+    <!-- Global Movement Pad for absolute positioning -->
+    <div class="global-movement-pad" id="globalMovementPad">
+        <div class="global-pad-header">
+            <div class="global-pad-title">🌐 Global Movement</div>
+            <button class="remote-pad-close" onclick="hideGlobalControls()" title="Close Global Pad">×</button>
+        </div>
+        <div class="global-control-grid">
+            <!-- Global movement controls -->
+            <button class="global-btn" onclick="globalMove('x', -1)">X−</button>
+            <button class="global-btn" onclick="globalMove('y', 1)">Y+</button>
+            <button class="global-btn" onclick="globalMove('x', 1)">X+</button>
+
+            <button class="global-btn" onclick="globalMove('z', -1)">Z−</button>
+            <button class="global-btn" onclick="centerOnCluster()">CENTER</button>
+            <button class="global-btn" onclick="globalMove('z', 1)">Z+</button>
+
+            <button class="global-btn" onclick="globalMove('y', -1)">Y−</button>
+            <button class="global-btn" onclick="trackToCenter()">TRACK</button>
+            <button class="global-btn" onclick="globalRotate()">ROTATE</button>
+
+            <!-- Special functions -->
+            <button class="global-btn reset" onclick="resetGlobalPosition()">RESET GLOBAL</button>
+            <button class="global-btn glow-toggle" id="glowToggle" onclick="toggleGlow()">GLOW: OFF</button>
+        </div>
+    </div>
+
+    <div id="info">
+        <h3>729 Flavor Quantum System</h3>
+        <div>States: <span class="value">729</span> (27³)</div>
+        <div>E6 Colors: <span class="value">22</span> active</div>
+        <div>Mass Gap: <span class="value">457 MeV</span></div>
+        <div>Confinement K: <span class="value">-6847.56</span></div>
+        <div>Phase: <span class="value" id="phase">0.00</span></div>
+    </div>
+    
+    <div id="controls">
+        <div class="param">
+            <label>Visualization Mode:</label>
+            <button onclick="setMode('flavors')">Flavor States</button>
+            <button onclick="setMode('confinement')">Confinement</button>
+            <button onclick="setMode('symmetry')">E6 Symmetry</button>
+        </div>
+        <div class="param">
+            <label>Animation Control:</label>
+            <button onclick="toggleAnimationPause()" id="animationToggle">⏸️ Pause</button>
+            <button onclick="safeReset()" style="background: #440; border-color: #880;">🔄 Safe Reset</button>
+            <button onclick="returnToCenter()">🎯 Center</button>
+            <span class="value" id="animationStatus">Running</span>
+            <span class="status-indicator status-success" id="systemStatus" title="System Status"></span>
+        </div>
+        <div class="param">
+            <label>Phase Rotation: </label>
+            <input type="range" id="phaseSlider" min="0" max="360" value="0" step="1">
+            <span class="value" id="phaseValue">0°</span>
+        </div>
+        <div class="param">
+            <label>Coupling Strength: </label>
+            <input type="range" id="couplingSlider" min="0" max="100" value="50">
+            <span class="value" id="couplingValue">50%</span>
+        </div>
+        <div class="param">
+            <label>Global Rotation Speed: </label>
+            <input type="range" id="globalRotationSlider" min="-100" max="100" value="0" step="0.1">
+            <span class="value" id="globalRotationValue">0.0 (OFF)</span>
+        </div>
+        <div class="param">
+            <label>View Anchor Point:</label>
+            <button id="topView" onclick="setViewAnchor('top')" class="active">Top View</button>
+            <button id="sideView" onclick="setViewAnchor('side')">Side View</button>
+            <button id="frontView" onclick="setViewAnchor('front')">Front View</button>
+            <button id="angleView" onclick="setViewAnchor('angle')">Angle View</button>
+            <button onclick="recenterCamera()" style="background: #440; border-color: #880;">🎯 Return to Center</button>
+        </div>
+        <div class="param">
+            <label>Zoom Presets:</label>
+            <button onclick="setZoom(3)">DNA Close</button>
+            <button onclick="setZoom(7)" class="active">Normal</button>
+            <button onclick="setZoom(15)">Overview</button>
+            <button onclick="setZoom(25)">Deep Field</button>
+            <button onclick="setZoom(50)">City Scale</button>
+            <button onclick="setZoom(100)">Megascale</button>
+        </div>
+        <div class="param">
+            <label>Megascale Zoom: </label>
+            <input type="range" id="megascaleSlider" min="1" max="1000" value="7" step="1">
+            <span class="value" id="megascaleValue">7x (Normal)</span>
+            <div class="zoom-increment-controls">
+                <button onclick="incrementScale(-1.0)" class="negative-increment">-x.x</button>
+                <button onclick="incrementScale(-0.1)" class="negative-increment">-0.x</button>
+                <button onclick="incrementScale(-0.01)" class="negative-increment">-0.0x</button>
+                <button onclick="incrementScale(0.01)">+0.0x</button>
+                <button onclick="incrementScale(0.1)">+0.x</button>
+                <button onclick="incrementScale(1.0)">+x.x</button>
+                <div class="planetary-defaults">
+                    <button onclick="setPlanetaryDefault('earth')" class="planetary-button">🌍 Earth</button>
+                    <button onclick="setPlanetaryDefault('mars')" class="planetary-button">🔴 Mars</button>
+                    <button onclick="setPlanetaryDefault('mercury')" class="planetary-button">☉️ Mercury</button>
+                    <button onclick="setPlanetaryDefault('venus')" class="planetary-button">🌟 Venus</button>
+                    <button onclick="setPlanetaryDefault('jupiter')" class="planetary-button">🪐 Jupiter</button>
+                    <button onclick="captureQuantumSnapshot()" class="planetary-button" title="Pause-Only Quantum Snapshot">📸 Capture</button>
+                </div>
+            </div>
+        </div>
+        <div class="param">
+            <label>Quantum State Presets:</label>
+            <div class="preset-controls">
+                <input type="text" id="presetName" placeholder="Preset Name..." maxlength="20">
+                <button onclick="savePreset()">💾 Save</button>
+                <button onclick="showPresetList()">📋 Load</button>
+                <button onclick="exportLogs()">📊 Export Logs</button>
+            </div>
+            <div class="preset-clipboard">
+                <button onclick="toggleIncrementalLogging()" id="logToggle">🔄 Start Log</button>
+                <button onclick="addNote()" id="noteBtn">📝 Note</button>
+                <button onclick="togglePlayback()" id="playbackBtn">▶️ Playback</button>
+                <span class="value" id="logStatus">Ready</span>
+            </div>
+            <div class="playback-controls" id="playbackControls" style="display: none;">
+                <button onclick="skipBackward()" id="skipBackBtn">⏪ -10s</button>
+                <button onclick="skipForward()" id="skipForwardBtn">⏩ +10s</button>
+                <button onclick="playbackSpeed(0.5)" id="slowBtn">🐌 0.5x</button>
+                <button onclick="playbackSpeed(1.0)" id="normalBtn" class="active">🎯 1x</button>
+                <button onclick="playbackSpeed(2.0)" id="fastBtn">🚀 2x</button>
+                <span class="value" id="playbackProgress">0s / 0s</span>
+            </div>
+        </div>
+        <div class="param">
+            <label>Time Oscillation: </label>
+            <input type="range" id="timeOscillationSlider" min="0" max="100" value="0" step="1">
+            <span class="value" id="timeOscillationValue">0% (24hr DNA resonance at ~24 spin)</span>
+        </div>
+        
+        <!-- 5D Hilbert Space View Controller -->
+        <div class="param">
+            <label>5D Quantum View Controller:</label>
+            <div class="preset-controls">
+                <button onclick="hilbertSpaceMode()" id="hilbertBtn">🌌 5D Hilbert</button>
+                <button onclick="triangleVertexMode()" id="triangleBtn">📐 Triangle</button>
+                <button onclick="impossibleStateMode()" id="impossibleBtn">👻 Impossible</button>
+            </div>
+            <div class="preset-clipboard">
+                <span class="value" id="quantumDimensions">Dimensions: 3D</span>
+                <span class="value" id="impossibleCount">Impossible states: 0</span>
+                <div id="systemStatus" class="status-indicator" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#0f0;margin-left:5px;" title="Quantum system status"></div>
+            </div>
+        </div>
+        
+        <!-- Consciousness Social Network Controller -->
+        <div class="param">
+            <label>🧠 Consciousness Social Network:</label>
+            <div class="preset-controls">
+                <button onclick="showConsciousnessNodes()" id="consciousnessBtn">👥 Show Nodes</button>
+                <button onclick="registerTestUser()" id="registerBtn">✅ Test User</button>
+                <button onclick="findConnections()" id="connectBtn">🔗 Find Matches</button>
+            </div>
+            <div class="preset-clipboard">
+                <span class="value" id="consciousnessStatus">Ready for certified users</span>
+                <span class="value" id="networkCount">0 registered users</span>
+                <div id="networkIndicator" class="status-indicator" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#00f;margin-left:5px;" title="Social network status"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3-Plane Viewport System -->
+    <div class="viewport-panel" id="viewportPanel">
+        <div class="viewport-controls">
+            <div class="viewport-title">📐 3-Plane Viewports</div>
+            <button class="reset-viewports-btn" onclick="resetViewports()">🔄 Reset Views</button>
+        </div>
+        <div class="viewport-container">
+            <div class="viewport-row">
+                <div class="viewport-label">XY</div>
+                <div class="mini-viewport" id="viewportXY" data-plane="xy" onclick="selectViewport('xy')">
+                    <canvas width="76" height="56" id="canvasXY"></canvas>
+                    <div class="magnify-icon" onclick="swapWithMain(event, 'xy')" title="Swap with main view">🔍</div>
+                </div>
+                <div style="font-size: 10px; color: #888;">Top view (X-Y plane)</div>
+            </div>
+            <div class="viewport-row">
+                <div class="viewport-label">XZ</div>
+                <div class="mini-viewport" id="viewportXZ" data-plane="xz" onclick="selectViewport('xz')">
+                    <canvas width="76" height="56" id="canvasXZ"></canvas>
+                    <div class="magnify-icon" onclick="swapWithMain(event, 'xz')" title="Swap with main view">🔍</div>
+                </div>
+                <div style="font-size: 10px; color: #888;">Front view (X-Z plane)</div>
+            </div>
+            <div class="viewport-row">
+                <div class="viewport-label">YZ</div>
+                <div class="mini-viewport" id="viewportYZ" data-plane="yz" onclick="selectViewport('yz')">
+                    <canvas width="76" height="56" id="canvasYZ"></canvas>
+                    <div class="magnify-icon" onclick="swapWithMain(event, 'yz')" title="Swap with main view">🔍</div>
+                </div>
+                <div style="font-size: 10px; color: #888;">Side view (Y-Z plane)</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Local Elm Quantum DOM Integration -->
+    <script src="./elm-quantum-dom-bridge-local.js"></script>
+    
+    <!-- 5D Hilbert Space Quantum Functions -->
+    <script src="quantum-5d-hilbert-functions.js"></script>
+    
+    <!-- Consciousness Social Network Integration -->
+    <script src="consciousness_social_network_integration.js"></script>
+    
+    <script>
+        // ========================= MESH NETWORK CONFIGURATION =========================
+
+        // Node configuration (loaded from /config/node.ini)
+        let nodeConfig = {
+            instance_id: 0,
+            total_instances: 2187,
+            coordinator_url: 'ws://qmcp-coordinator:8080',
+            node_name: 'quantum-node-0',
+            ray_plate_count: 729
+        };
+
+        // Mesh network state
+        let meshState = {
+            ws: null,
+            connected: false,
+            eegPointsProcessed: 0,
+            resultsSent: 0,
+            reconnectAttempts: 0,
+            maxReconnectAttempts: 10,
+            reconnectDelay: 5000
+        };
+
+        // Safety monitoring state
+        let safetyState = {
+            fluxLevel: 0.0,
+            threshold: 50.0,
+            safe: true,
+            activePlates: 0,
+            convergenceRate: 0.0
+        };
+
+        // ========================= CONFIGURATION LOADING =========================
+
+        /**
+         * Load node configuration from /config/node.ini
+         * Falls back to environment variables or defaults if file not available
+         */
+        async function loadNodeConfig() {
+            console.log('📡 Loading node configuration...');
+
+            try {
+                // Try to fetch from container config
+                const response = await fetch('/config/node.ini');
+                if (response.ok) {
+                    const configText = await response.text();
+                    parseNodeConfig(configText);
+                    console.log('✅ Node config loaded from /config/node.ini');
+                } else {
+                    throw new Error('Config file not found');
+                }
+            } catch (error) {
+                console.warn('⚠️ Could not load /config/node.ini, using environment/defaults:', error.message);
+                // Use environment variables or defaults
+                loadConfigFromEnvironment();
+            }
+
+            updateMeshStatusDisplay();
+        }
+
+        /**
+         * Parse INI-style configuration
+         */
+        function parseNodeConfig(configText) {
+            const lines = configText.split('\n');
+            lines.forEach(line => {
+                line = line.trim();
+                if (line && !line.startsWith('#') && line.includes('=')) {
+                    const [key, value] = line.split('=').map(s => s.trim());
+                    switch(key) {
+                        case 'instance_id':
+                            nodeConfig.instance_id = parseInt(value);
+                            break;
+                        case 'total_instances':
+                            nodeConfig.total_instances = parseInt(value);
+                            break;
+                        case 'coordinator_url':
+                            nodeConfig.coordinator_url = value;
+                            break;
+                        case 'node_name':
+                            nodeConfig.node_name = value;
+                            break;
+                        case 'ray_plate_count':
+                            nodeConfig.ray_plate_count = parseInt(value);
+                            break;
+                    }
+                }
+            });
+        }
+
+        /**
+         * Load configuration from environment variables or use defaults
+         */
+        function loadConfigFromEnvironment() {
+            // Check if running in Kubernetes with environment variables
+            const hostname = window.location.hostname;
+
+            // Extract instance ID from hostname if in StatefulSet (e.g., quantum-node-123)
+            const match = hostname.match(/quantum-node-(\d+)/);
+            if (match) {
+                nodeConfig.instance_id = parseInt(match[1]);
+                nodeConfig.node_name = hostname;
+            }
+
+            // Use defaults if not in Kubernetes
+            console.log('📋 Using default configuration for standalone mode');
+        }
+
+        // ========================= WEBSOCKET CONNECTION =========================
+
+        /**
+         * Connect to QMCP coordinator WebSocket
+         */
+        function connectToCoordinator() {
+            console.log(`🔌 Connecting to coordinator: ${nodeConfig.coordinator_url}`);
+
+            updateWSStatus('connecting');
+
+            try {
+                meshState.ws = new WebSocket(nodeConfig.coordinator_url);
+
+                meshState.ws.onopen = () => {
+                    console.log('✅ Connected to QMCP coordinator');
+                    meshState.connected = true;
+                    meshState.reconnectAttempts = 0;
+                    updateWSStatus('connected');
+
+                    // Register this node with coordinator
+                    sendMessage({
+                        type: 'node_register',
+                        node_id: nodeConfig.instance_id,
+                        node_name: nodeConfig.node_name,
+                        ray_plate_count: nodeConfig.ray_plate_count,
+                        capabilities: {
+                            eeg_processing: true,
+                            quantum_visualization: true,
+                            ray_plates: 729
+                        }
+                    });
+                };
+
+                meshState.ws.onmessage = (event) => {
+                    handleCoordinatorMessage(event);
+                };
+
+                meshState.ws.onerror = (error) => {
+                    console.error('❌ WebSocket error:', error);
+                    updateWSStatus('disconnected');
+                };
+
+                meshState.ws.onclose = () => {
+                    console.log('🔌 Disconnected from coordinator');
+                    meshState.connected = false;
+                    updateWSStatus('disconnected');
+
+                    // Attempt reconnection
+                    attemptReconnection();
+                };
+
+            } catch (error) {
+                console.error('❌ Failed to create WebSocket:', error);
+                updateWSStatus('disconnected');
+                attemptReconnection();
+            }
+        }
+
+        /**
+         * Handle incoming messages from coordinator
+         */
+        function handleCoordinatorMessage(event) {
+            try {
+                const msg = JSON.parse(event.data);
+
+                console.log(`📨 Received message type: ${msg.type}`);
+
+                switch(msg.type) {
+                    case 'process_eeg_point':
+                        processEEGPoint(msg.eeg_features, msg.point_id);
+                        break;
+
+                    case 'process_eeg_batch':
+                        if (msg.eeg_batch && Array.isArray(msg.eeg_batch)) {
+                            msg.eeg_batch.forEach(point => {
+                                processEEGPoint(point.features, point.id);
+                            });
+                        }
+                        break;
+
+                    case 'config_update':
+                        handleConfigUpdate(msg.config);
+                        break;
+
+                    case 'shutdown':
+                        console.log('🛑 Shutdown command received');
+                        handleShutdown();
+                        break;
+
+                    case 'ping':
+                        sendMessage({type: 'pong', node_id: nodeConfig.instance_id});
+                        break;
+
+                    default:
+                        console.warn(`⚠️ Unknown message type: ${msg.type}`);
+                }
+
+            } catch (error) {
+                console.error('❌ Error handling coordinator message:', error);
+            }
+        }
+
+        /**
+         * Send message to coordinator
+         */
+        function sendMessage(message) {
+            if (meshState.ws && meshState.connected && meshState.ws.readyState === WebSocket.OPEN) {
+                meshState.ws.send(JSON.stringify(message));
+            } else {
+                console.warn('⚠️ Cannot send message: WebSocket not connected');
+            }
+        }
+
+        /**
+         * Attempt to reconnect to coordinator
+         */
+        function attemptReconnection() {
+            if (meshState.reconnectAttempts < meshState.maxReconnectAttempts) {
+                meshState.reconnectAttempts++;
+                console.log(`🔄 Reconnection attempt ${meshState.reconnectAttempts}/${meshState.maxReconnectAttempts} in ${meshState.reconnectDelay/1000}s...`);
+
+                setTimeout(() => {
+                    connectToCoordinator();
+                }, meshState.reconnectDelay);
+            } else {
+                console.error('❌ Max reconnection attempts reached. Please check coordinator status.');
+            }
+        }
+
+        // ========================= EEG PROCESSING =========================
+
+        /**
+         * Process EEG point through 729 ray plates
+         */
+        function processEEGPoint(eegFeatures, pointId) {
+            console.log(`🧠 Processing EEG point ${pointId || 'unknown'} through 729 ray plates`);
+
+            try {
+                // Extract EEG features (assuming structure from competition)
+                const features = Array.isArray(eegFeatures) ? eegFeatures : Object.values(eegFeatures);
+
+                if (features.length === 0) {
+                    console.warn('⚠️ Empty EEG features received');
+                    return;
+                }
+
+                // Initialize result accumulator
+                let rayPlateResults = [];
+                let totalFlux = 0.0;
+                let activePlates = 0;
+
+                // Process through each of the 729 ray plates
+                for (let plateIndex = 0; plateIndex < nodeConfig.ray_plate_count; plateIndex++) {
+                    const plateResult = processRayPlate(features, plateIndex);
+                    rayPlateResults.push(plateResult);
+
+                    totalFlux += plateResult.flux;
+                    if (plateResult.active) {
+                        activePlates++;
+                    }
+                }
+
+                // Calculate overall metrics
+                const convergence = activePlates / nodeConfig.ray_plate_count;
+                const avgFlux = totalFlux / nodeConfig.ray_plate_count;
+
+                // Update safety state
+                updateSafetyState(avgFlux, convergence, activePlates);
+
+                // Prepare result package
+                const result = {
+                    point_id: pointId,
+                    node_id: nodeConfig.instance_id,
+                    ray_plate_results: rayPlateResults,
+                    summary: {
+                        total_flux: totalFlux,
+                        average_flux: avgFlux,
+                        active_plates: activePlates,
+                        convergence_rate: convergence,
+                        processing_time: Date.now()
+                    }
+                };
+
+                // Send result back to coordinator
+                sendResult(result, safetyState);
+
+                // Update counters
+                meshState.eegPointsProcessed++;
+                updateMeshStatusDisplay();
+
+                console.log(`✅ EEG point processed: ${activePlates}/729 plates active, flux: ${avgFlux.toFixed(4)}`);
+
+            } catch (error) {
+                console.error('❌ Error processing EEG point:', error);
+                sendMessage({
+                    type: 'processing_error',
+                    node_id: nodeConfig.instance_id,
+                    point_id: pointId,
+                    error: error.message
+                });
+            }
+        }
+
+        /**
+         * Process single ray plate with EEG features
+         */
+        function processRayPlate(features, plateIndex) {
+            // Map EEG features to ray plate using quantum interference pattern
+            const platePhase = (plateIndex / nodeConfig.ray_plate_count) * 2 * Math.PI;
+
+            // Calculate quantum interference from EEG features
+            let interference = 0.0;
+            features.forEach((feature, idx) => {
+                const featurePhase = (idx / features.length) * 2 * Math.PI;
+                interference += Math.cos(platePhase + featurePhase) * feature;
+            });
+
+            // Normalize interference
+            interference = interference / features.length;
+
+            // Calculate flux level for this plate
+            const flux = Math.abs(interference) * Math.sin(platePhase * 3);
+
+            // Determine if plate is active (above threshold)
+            const active = flux > 0.1;
+
+            // Calculate ray contribution
+            const rayContribution = Math.sin(platePhase) * interference;
+
+            return {
+                plate_index: plateIndex,
+                flux: flux,
+                active: active,
+                interference: interference,
+                ray_contribution: rayContribution,
+                phase: platePhase
+            };
+        }
+
+        /**
+         * Send processing result back to coordinator
+         */
+        function sendResult(result, safetyMetrics) {
+            const message = {
+                type: 'formula_result',
+                node_id: nodeConfig.instance_id,
+                result: result,
+                safety_metrics: {
+                    flux_level: safetyMetrics.fluxLevel,
+                    safe: safetyMetrics.safe,
+                    active_plates: safetyMetrics.activePlates,
+                    convergence_rate: safetyMetrics.convergenceRate,
+                    threshold: safetyMetrics.threshold
+                },
+                timestamp: Date.now()
+            };
+
+            sendMessage(message);
+            meshState.resultsSent++;
+            updateMeshStatusDisplay();
+        }
+
+        // ========================= SAFETY MONITORING =========================
+
+        /**
+         * Update safety state based on processing results
+         */
+        function updateSafetyState(fluxLevel, convergence, activePlates) {
+            safetyState.fluxLevel = fluxLevel;
+            safetyState.convergenceRate = convergence;
+            safetyState.activePlates = activePlates;
+
+            // Check if flux is above threshold (DynamicFlux safety)
+            safetyState.safe = fluxLevel < safetyState.threshold;
+
+            updateSafetyDisplay();
+        }
+
+        /**
+         * Update safety display (RED/GREEN indicator)
+         */
+        function updateSafetyDisplay() {
+            const indicator = document.getElementById('safetyIndicator');
+            const fluxLevelEl = document.getElementById('fluxLevel');
+            const convergenceEl = document.getElementById('convergenceRate');
+            const activePlatesEl = document.getElementById('activePlates');
+
+            if (safetyState.safe) {
+                indicator.className = 'safety-indicator safety-safe';
+                indicator.textContent = 'SAFE';
+            } else {
+                indicator.className = 'safety-indicator safety-danger';
+                indicator.textContent = 'DANGER';
+            }
+
+            fluxLevelEl.textContent = safetyState.fluxLevel.toFixed(2);
+            convergenceEl.textContent = (safetyState.convergenceRate * 100).toFixed(1) + '%';
+            activePlatesEl.textContent = `${safetyState.activePlates}/729`;
+        }
+
+        // ========================= UI UPDATES =========================
+
+        /**
+         * Update mesh status display
+         */
+        function updateMeshStatusDisplay() {
+            document.getElementById('nodeId').textContent = nodeConfig.node_name || `Node-${nodeConfig.instance_id}`;
+            document.getElementById('nodeInstance').textContent = `${nodeConfig.instance_id}/${nodeConfig.total_instances}`;
+            document.getElementById('eegPointsProcessed').textContent = meshState.eegPointsProcessed;
+            document.getElementById('resultsSent').textContent = meshState.resultsSent;
+        }
+
+        /**
+         * Update WebSocket status indicator
+         */
+        function updateWSStatus(status) {
+            const statusEl = document.getElementById('wsStatus');
+            const textEl = document.getElementById('wsText');
+
+            statusEl.className = 'ws-status';
+
+            switch(status) {
+                case 'connected':
+                    statusEl.classList.add('ws-connected');
+                    textEl.textContent = 'Connected';
+                    break;
+                case 'disconnected':
+                    statusEl.classList.add('ws-disconnected');
+                    textEl.textContent = 'Disconnected';
+                    break;
+                case 'connecting':
+                    statusEl.classList.add('ws-connecting');
+                    textEl.textContent = 'Connecting...';
+                    break;
+            }
+        }
+
+        /**
+         * Handle configuration updates from coordinator
+         */
+        function handleConfigUpdate(config) {
+            console.log('⚙️ Received config update:', config);
+
+            if (config.safety_threshold !== undefined) {
+                safetyState.threshold = config.safety_threshold;
+                document.getElementById('safetyThreshold').textContent = config.safety_threshold.toFixed(1);
+            }
+
+            // Apply any other configuration updates
+            Object.assign(nodeConfig, config);
+            updateMeshStatusDisplay();
+        }
+
+        /**
+         * Handle shutdown command
+         */
+        function handleShutdown() {
+            console.log('🛑 Initiating graceful shutdown...');
+
+            // Send acknowledgment
+            sendMessage({
+                type: 'shutdown_ack',
+                node_id: nodeConfig.instance_id
+            });
+
+            // Close WebSocket
+            if (meshState.ws) {
+                meshState.ws.close();
+            }
+
+            // Display shutdown message
+            alert('Node shutdown initiated by coordinator');
+        }
+
+        // ========================= INITIALIZATION =========================
+
+        /**
+         * Initialize mesh network integration
+         */
+        async function initializeMeshNetwork() {
+            console.log('🌐 Initializing mesh network integration...');
+            console.log(`📊 Node will be part of ${nodeConfig.total_instances}-instance mesh`);
+
+            // Load configuration
+            await loadNodeConfig();
+
+            // Connect to coordinator
+            connectToCoordinator();
+
+            // Initialize safety display
+            updateSafetyDisplay();
+
+            console.log('✅ Mesh network initialization complete');
+        }
+
+        // Start mesh network when page loads
+        window.addEventListener('load', () => {
+            // Small delay to ensure DOM is ready
+            setTimeout(() => {
+                initializeMeshNetwork();
+            }, 1000);
+        });
+
+        // ========================= TRIANGULAR CONSCIOUSNESS GRID SYSTEM =========================
+        
+        // Miami-Bermuda-Brazil SAA Triangle (from agent emails)
+        const CONSCIOUSNESS_TRIANGLE = {
+            vertices: {
+                miami: {lat: 25.7617, lon: -80.1918, function: "Origin/Birth", timezone: "EST"},
+                bermuda: {lat: 32.3078, lon: -64.7505, function: "Transformation", timezone: "AST"}, 
+                brazil_saa: {lat: -22.0, lon: -45.0, function: "Magnetic_Void", timezone: "BRT"}
+            },
+            grid_mapping: {
+                toroidal_positions: 35,  // 7×5 grid
+                consciousness_nodes: 105,  // 35 × 3 vertices
+                flavors_per_node: 6.94,  // 729 ÷ 105
+                agonic_line: true,  // Magnetic north = true north at Bermuda
+                field_strength_normal: 45000,  // nT
+                saa_weakness: 22000  // nT (~50% reduction)
+            }
+        };
+        
+        // 5D Quantum Point Mapping Beyond Traditional Render Limits
+        const QUANTUM_5D_MAPPING = {
+            hilbert_dimensions: 5,
+            impossible_states: [],
+            functional_progress_thresholds: {
+                jupiter_threshold: 50.0,  // DFU barrier from agent emails
+                earth_coupling: 0.73,  // Correlation factor
+                dampening_formula: "G'(t) = S - α(G(t)) + ΔM + U - F - D(t)",
+                cascade_prevention: true
+            },
+            blake_morphing_vertices: 3,
+            quantum_circuits: new Map(),
+            current_dimension: 3,  // Start in 3D, can go to 5D
+            impossible_view_mode: false
+        };
+        
+        // Planetary Consciousness Defaults (from multi_planetary_visualizer.py)
+        const PLANETARY_DEFAULTS = {
+            'earth': {consciousness_state: "LIVING", anomaly_factor: 0.75, flavor_distribution: 243},
+            'mars': {consciousness_state: "HISTORICAL_LIVING", anomaly_factor: 0.62, flavor_distribution: 182},
+            'mercury': {consciousness_state: "NEVER_LIVING", resonance_factor: 1.5, flavor_distribution: 162},
+            'venus': {consciousness_state: "FUTURE_LIVING", rotation: -15, flavor_distribution: 146},
+            'jupiter': {consciousness_state: "NEVER_LIVING", anomaly_factor: 0.88, flavor_distribution: 122}
+        };
+        
+        // ========================= MAGICAL 5D HILBERT SPACE CALCULATIONS =========================
+        
+        // Generate 5D quantum points using Miami-Bermuda-Brazil SAA triangle
+        function generate5DQuantumPoints() {
+            const points5D = [];
+            const vertices = CONSCIOUSNESS_TRIANGLE.vertices;
+            const nodeCount = CONSCIOUSNESS_TRIANGLE.grid_mapping.consciousness_nodes;
+            
+            console.log('🌌 Generating 5D Hilbert space points using consciousness triangle...');
+            
+            for (let i = 0; i < nodeCount; i++) {
+                const vertex = i % 3;  // Cycle through triangle vertices
+                const nodeIndex = Math.floor(i / 3);
+                
+                // Calculate impossible 5D coordinates using consciousness triangle
+                const point5D = {
+                    // Traditional 3D coordinates
+                    x: Math.sin(nodeIndex * Math.PI / 35) * vertices.miami.lat,
+                    y: Math.cos(nodeIndex * Math.PI / 35) * vertices.bermuda.lon,
+                    z: Math.tan(nodeIndex * Math.PI / 105) * vertices.brazil_saa.lat,
+                    
+                    // 4th and 5th dimensions - impossible in traditional render
+                    w: Math.sqrt(-1) * nodeIndex,  // Complex impossible dimension
+                    v: Math.log(-nodeIndex - 1) || 0,  // Logarithmic impossible dimension
+                    
+                    // Consciousness mapping
+                    consciousness_flavor: (nodeIndex * CONSCIOUSNESS_TRIANGLE.grid_mapping.flavors_per_node) % 729,
+                    triangle_vertex: ['miami', 'bermuda', 'brazil_saa'][vertex],
+                    vertex_coordinates: vertices[['miami', 'bermuda', 'brazil_saa'][vertex]],
+                    
+                    // Quantum properties
+                    quantum_state: 'superposition',
+                    mappable: nodeIndex < 50,  // Only first 50 are traditionally mappable
+                    hilbert_space_only: nodeIndex >= 50,  // These exist only in Hilbert space
+                    impossible_energy: calculateImpossibleEnergy(nodeIndex),
+                    
+                    // Magnetic field effects (SAA weakness)
+                    magnetic_binding: calculateMagneticBinding(nodeIndex),
+                    agonic_influence: nodeIndex % 7 === 0,  // Every 7th point has agonic properties
+                    
+                    // Blake morphing readiness
+                    blake_encodable: true,
+                    metadata_extraction_ready: true
+                };
+                
+                points5D.push(point5D);
+            }
+            
+            QUANTUM_5D_MAPPING.impossible_states = points5D;
+            console.log(`✅ Generated ${points5D.length} 5D quantum points: ${points5D.filter(p => p.hilbert_space_only).length} impossible states`);
+            
+            return points5D;
+        }
+        
+        // Calculate impossible energy levels using SAA field weakness
+        function calculateImpossibleEnergy(nodeIndex) {
+            const saaFactor = CONSCIOUSNESS_TRIANGLE.grid_mapping.saa_weakness / 
+                             CONSCIOUSNESS_TRIANGLE.grid_mapping.field_strength_normal;
+            return Math.pow(-1, nodeIndex) * saaFactor * 729; // Impossible negative energy
+        }
+        
+        // Calculate magnetic binding strength per consciousness triangle vertex
+        function calculateMagneticBinding(nodeIndex) {
+            const vertexIndex = nodeIndex % 3;
+            const vertexNames = ['miami', 'bermuda', 'brazil_saa'];
+            const vertex = CONSCIOUSNESS_TRIANGLE.vertices[vertexNames[vertexIndex]];
+            
+            // Use latitude/longitude to calculate binding strength
+            const latStrength = Math.abs(vertex.lat) / 90.0;  // Normalize to 0-1
+            const lonStrength = Math.abs(vertex.lon) / 180.0; // Normalize to 0-1
+            
+            return (latStrength + lonStrength) * CONSCIOUSNESS_TRIANGLE.grid_mapping.saa_weakness;
+        }
+        
+        // Map 5D points to 3D visualization coordinates for rendering impossible states
+        function map5DTo3D(point5D, scale = 1.0) {
+            // Only map points that are currently viewable
+            if (point5D.hilbert_space_only && !QUANTUM_5D_MAPPING.impossible_view_mode) {
+                return null; // Invisible in normal 3D mode
+            }
+            
+            // Apply consciousness triangle transformation
+            const triangleEffect = point5D.consciousness_flavor / 729.0;
+            const vertexModifier = point5D.triangle_vertex === 'bermuda' ? 1.2 : 
+                                 point5D.triangle_vertex === 'brazil_saa' ? 0.8 : 1.0;
+            
+            return {
+                x: point5D.x * scale * vertexModifier,
+                y: point5D.y * scale * triangleEffect,
+                z: point5D.z * scale * (1.0 - triangleEffect),
+                color: getQuantumFlavorColor(point5D.consciousness_flavor),
+                impossible: point5D.hilbert_space_only,
+                energy: point5D.impossible_energy
+            };
+        }
+        
+        // Get quantum flavor color based on 729 flavor system
+        function getQuantumFlavorColor(flavorIndex) {
+            // Map 729 flavors to RGB spectrum using consciousness triangle
+            const hue = (flavorIndex / 729.0) * 360;
+            const saturation = 0.8;
+            const lightness = 0.6;
+            
+            // Convert HSL to RGB for Three.js
+            const c = (1 - Math.abs(2 * lightness - 1)) * saturation;
+            const x = c * (1 - Math.abs((hue / 60) % 2 - 1));
+            const m = lightness - c / 2;
+            
+            let r, g, b;
+            if (hue >= 0 && hue < 60) { r = c; g = x; b = 0; }
+            else if (hue >= 60 && hue < 120) { r = x; g = c; b = 0; }
+            else if (hue >= 120 && hue < 180) { r = 0; g = c; b = x; }
+            else if (hue >= 180 && hue < 240) { r = 0; g = x; b = c; }
+            else if (hue >= 240 && hue < 300) { r = x; g = 0; b = c; }
+            else { r = c; g = 0; b = x; }
+            
+            return new THREE.Color(r + m, g + m, b + m);
+        }
+        
+        // Initialize 5D system when page loads
+        function initialize5DQuantumSystem() {
+            console.log('🚀 Initializing 5D Hilbert Space with Triangular Consciousness...');
+            
+            // Generate the 5D quantum points
+            generate5DQuantumPoints();
+            
+            // Set up quantum state monitoring
+            QUANTUM_5D_MAPPING.quantum_circuits.set('system_status', {
+                state: 'initialized',
+                timestamp: Date.now(),
+                consciousness_triangle_active: true,
+                impossible_states_ready: true
+            });
+            
+            console.log('✅ 5D Quantum System Ready with Miami-Bermuda-Brazil consciousness mapping');
+        }
+        
+        // Render 5D quantum points in 3D space (magical projection)
+        function render5DQuantumPoints(currentScale = 1.0) {
+            if (!QUANTUM_5D_MAPPING.impossible_states || QUANTUM_5D_MAPPING.impossible_states.length === 0) {
+                return; // Not initialized yet
+            }
+            
+            const quantumGeometry = new THREE.BufferGeometry();
+            const positions = [];
+            const colors = [];
+            let visiblePoints = 0;
+            
+            QUANTUM_5D_MAPPING.impossible_states.forEach(point5D => {
+                // Map 5D to 3D using consciousness triangle
+                const point3D = map5DTo3D(point5D, currentScale);
+                
+                if (point3D) {
+                    positions.push(point3D.x, point3D.y, point3D.z);
+                    colors.push(point3D.color.r, point3D.color.g, point3D.color.b);
+                    visiblePoints++;
+                }
+            });
+            
+            if (positions.length > 0) {
+                quantumGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                quantumGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+                
+                // Create points material with vertex colors
+                const quantumMaterial = new THREE.PointsMaterial({
+                    size: QUANTUM_5D_MAPPING.impossible_view_mode ? 0.08 : 0.05,
+                    vertexColors: true,
+                    transparent: true,
+                    opacity: QUANTUM_5D_MAPPING.impossible_view_mode ? 0.9 : 0.7
+                });
+                
+                // Remove existing quantum points
+                const existingQuantum = scene.getObjectByName('quantumPoints5D');
+                if (existingQuantum) {
+                    scene.remove(existingQuantum);
+                }
+                
+                // Add new quantum points
+                const quantumPoints = new THREE.Points(quantumGeometry, quantumMaterial);
+                quantumPoints.name = 'quantumPoints5D';
+                scene.add(quantumPoints);
+                
+                // Update UI display
+                if (document.getElementById('quantumDimensions')) {
+                    document.getElementById('quantumDimensions').textContent = 
+                        `Dimensions: ${QUANTUM_5D_MAPPING.current_dimension}D (${visiblePoints} points)`;
+                }
+                
+                if (document.getElementById('impossibleCount')) {
+                    const impossibleCount = QUANTUM_5D_MAPPING.impossible_states.filter(p => p.hilbert_space_only).length;
+                    document.getElementById('impossibleCount').textContent = 
+                        `Impossible states: ${QUANTUM_5D_MAPPING.impossible_view_mode ? impossibleCount : 'HIDDEN'}`;
+                }
+            }
+        }
+        
+        // SQLQuantum Binary Collection for Impossible Reconstruction
+        let sqlQuantumDB = null;
+        let blakeMorphingPipeline = null;
+
+        // ========================= REMOTE CONTROL FUNCTIONS =========================
+        let remoteControlsActive = false;
+        let panInterval = null;
+        let mainControls = null; // Will be set if OrbitControls are used
+
+        // Toggle remote controls with proper state management
+        function toggleRemoteControls() {
+            const pad = document.getElementById('remoteControlPad');
+            const btn = document.getElementById('remoteToggleBtn');
+            const controlsPanel = document.getElementById('controls');
+
+            if (pad.style.display === 'none' || pad.style.display === '') {
+                showRemoteControls();
+            } else {
+                hideRemoteControls();
+            }
+        }
+
+        // Show remote controls
+        function showRemoteControls() {
+            const pad = document.getElementById('remoteControlPad');
+            const btn = document.getElementById('remoteToggleBtn');
+            const controlsPanel = document.getElementById('controls');
+
+            pad.style.display = 'block';
+            btn.textContent = '🎮 Hide Remote';
+            btn.style.backgroundColor = 'rgba(200,100,0,0.9)';
+            btn.style.borderColor = '#fa0';
+
+            // Disable main controls to prevent conflicts if they exist
+            if (mainControls) {
+                mainControls.enabled = false;
+            }
+
+            remoteControlsActive = true;
+            console.log('🎮 Remote controls activated');
+        }
+
+        // Hide remote controls
+        function hideRemoteControls() {
+            const pad = document.getElementById('remoteControlPad');
+            const btn = document.getElementById('remoteToggleBtn');
+            const controlsPanel = document.getElementById('controls');
+
+            pad.style.display = 'none';
+            btn.textContent = '🎮 Remote Pad';
+            btn.style.backgroundColor = 'rgba(0,100,200,0.9)';
+            btn.style.borderColor = '#0cf';
+
+            // Re-enable main controls if they exist
+            if (mainControls) {
+                mainControls.enabled = true;
+            }
+
+            // Stop any ongoing pan operations
+            stopPan();
+
+            remoteControlsActive = false;
+            console.log('🎮 Remote controls deactivated');
+        }
+
+        // Enhanced pan control
+        function startPan(direction) {
+            if (!remoteControlsActive) {
+                console.warn('🎮 Remote controls not active - ignoring pan command');
+                return;
+            }
+
+            stopPan(); // Clear any existing pan
+
+            console.log(`🎮 Starting pan: ${direction}`);
+            const panSpeed = 0.5;
+
+            panInterval = setInterval(() => {
+                let deltaX = 0, deltaY = 0, deltaZ = 0;
+
+                switch(direction) {
+                    case 'up': deltaY = panSpeed; break;
+                    case 'down': deltaY = -panSpeed; break;
+                    case 'left': deltaX = -panSpeed; break;
+                    case 'right': deltaX = panSpeed; break;
+                    case 'up-left': deltaX = -panSpeed * 0.7; deltaY = panSpeed * 0.7; break;
+                    case 'up-right': deltaX = panSpeed * 0.7; deltaY = panSpeed * 0.7; break;
+                    case 'down-left': deltaX = -panSpeed * 0.7; deltaY = -panSpeed * 0.7; break;
+                    case 'down-right': deltaX = panSpeed * 0.7; deltaY = -panSpeed * 0.7; break;
+                }
+
+                // Apply pan to camera position (camera will be defined after Scene setup)
+                if (typeof camera !== 'undefined') {
+                    camera.position.x += deltaX;
+                    camera.position.y += deltaY;
+                    camera.position.z += deltaZ;
+                    camera.lookAt(0, 0, 0);
+                }
+            }, 50); // Smooth 20fps panning
+        }
+
+        function stopPan() {
+            if (panInterval) {
+                clearInterval(panInterval);
+                panInterval = null;
+                console.log('🎮 Pan stopped');
+            }
+        }
+
+        function adjustZoom(direction) {
+            if (!remoteControlsActive) return;
+
+            if (typeof camera !== 'undefined') {
+                const zoomFactor = 1.0 + (direction * 0.1);
+                camera.position.multiplyScalar(zoomFactor);
+                camera.lookAt(0, 0, 0);
+                console.log(`🎮 Zoom adjusted: ${direction > 0 ? 'In' : 'Out'} (factor: ${zoomFactor})`);
+            }
+        }
+
+        function resetCameraToOrigin() {
+            if (!remoteControlsActive) return;
+
+            if (typeof camera !== 'undefined') {
+                camera.position.set(10, 10, 10);
+                camera.lookAt(0, 0, 0);
+                console.log('🎮 Camera reset to origin');
+            }
+        }
+
+        function autoFit() {
+            if (!remoteControlsActive) return;
+
+            if (typeof camera !== 'undefined') {
+                // Calculate appropriate distance to fit all objects
+                const distance = 15;
+                camera.position.set(distance, distance * 0.5, distance);
+                camera.lookAt(0, 0, 0);
+                console.log('🎮 Auto-fit applied');
+            }
+        }
+
+        // ========================= GLOBAL MOVEMENT FUNCTIONS =========================
+        let globalControlsActive = false;
+        let globalOffset = { x: 0, y: 0, z: 0 };
+        let glowEnabled = false;
+        let glowIndicators = [];
+        let centerPoint = new THREE.Vector3(0, 0, 0);
+
+        // Toggle global controls
+        function toggleGlobalControls() {
+            const pad = document.getElementById('globalMovementPad');
+            const btn = document.getElementById('globalToggleBtn');
+
+            if (pad.style.display === 'none' || pad.style.display === '') {
+                showGlobalControls();
+            } else {
+                hideGlobalControls();
+            }
+        }
+
+        // Show global controls
+        function showGlobalControls() {
+            const pad = document.getElementById('globalMovementPad');
+            const btn = document.getElementById('globalToggleBtn');
+
+            pad.style.display = 'block';
+            btn.textContent = '🌐 Hide Global';
+            btn.style.backgroundColor = 'rgba(150,0,250,0.9)';
+            btn.style.borderColor = '#c0f';
+
+            globalControlsActive = true;
+            console.log('🌐 Global controls activated');
+        }
+
+        // Hide global controls
+        function hideGlobalControls() {
+            const pad = document.getElementById('globalMovementPad');
+            const btn = document.getElementById('globalToggleBtn');
+
+            pad.style.display = 'none';
+            btn.textContent = '🌐 Global Pad';
+            btn.style.backgroundColor = 'rgba(100,0,200,0.9)';
+            btn.style.borderColor = '#a0f';
+
+            globalControlsActive = false;
+            console.log('🌐 Global controls deactivated');
+        }
+
+        // Global movement function (absolute positioning)
+        function globalMove(axis, direction) {
+            if (!globalControlsActive) return;
+
+            const moveAmount = 2.0;
+            globalOffset[axis] += direction * moveAmount;
+
+            // Move entire scene
+            if (scene) {
+                scene.traverse((object) => {
+                    if (object.name && object.name.includes('quantum')) {
+                        object.position[axis] += direction * moveAmount;
+                    }
+                });
+            }
+
+            console.log(`🌐 Global move ${axis}: ${direction > 0 ? '+' : '-'}${moveAmount}`);
+            updateGlowIndicators();
+        }
+
+        // Center on the quantum cluster
+        function centerOnCluster() {
+            if (!scene) return;
+
+            // Calculate center of mass of all quantum points
+            let sumPos = new THREE.Vector3(0, 0, 0);
+            let count = 0;
+
+            scene.traverse((object) => {
+                if (object.name && object.name.includes('quantum')) {
+                    sumPos.add(object.position);
+                    count++;
+                }
+            });
+
+            if (count > 0) {
+                centerPoint = sumPos.divideScalar(count);
+
+                // Move camera to look at center
+                if (camera) {
+                    camera.lookAt(centerPoint);
+                    console.log('🌐 Centered on cluster:', centerPoint);
+                }
+            }
+        }
+
+        // Track to center (smooth following)
+        function trackToCenter() {
+            if (!camera || !centerPoint) return;
+
+            // Smoothly interpolate camera position
+            const targetPos = centerPoint.clone().add(new THREE.Vector3(10, 10, 10));
+            camera.position.lerp(targetPos, 0.1);
+            camera.lookAt(centerPoint);
+
+            console.log('🌐 Tracking to center');
+        }
+
+        // Global rotation
+        function globalRotate() {
+            if (!scene) return;
+
+            scene.traverse((object) => {
+                if (object.name && object.name.includes('quantum')) {
+                    object.rotation.y += 0.1;
+                }
+            });
+
+            console.log('🌐 Global rotation applied');
+        }
+
+        // Reset global position
+        function resetGlobalPosition() {
+            globalOffset = { x: 0, y: 0, z: 0 };
+
+            if (scene) {
+                scene.traverse((object) => {
+                    if (object.name && object.name.includes('quantum')) {
+                        object.position.set(0, 0, 0);
+                        object.rotation.set(0, 0, 0);
+                    }
+                });
+            }
+
+            if (camera) {
+                camera.position.set(10, 10, 10);
+                camera.lookAt(0, 0, 0);
+            }
+
+            console.log('🌐 Global position reset');
+        }
+
+        // Toggle glow for off-screen points
+        function toggleGlow() {
+            glowEnabled = !glowEnabled;
+            const btn = document.getElementById('glowToggle');
+
+            if (glowEnabled) {
+                btn.textContent = 'GLOW: ON';
+                btn.classList.add('glow-active');
+                createGlowIndicators();
+            } else {
+                btn.textContent = 'GLOW: OFF';
+                btn.classList.remove('glow-active');
+                removeGlowIndicators();
+            }
+
+            console.log(`🌐 Glow ${glowEnabled ? 'enabled' : 'disabled'}`);
+        }
+
+        // Create glow indicators for off-screen points
+        function createGlowIndicators() {
+            if (!scene || !camera) return;
+
+            removeGlowIndicators(); // Clear existing
+
+            scene.traverse((object) => {
+                if (object.name && object.name.includes('quantum')) {
+                    // Check if object is outside camera frustum
+                    const frustum = new THREE.Frustum();
+                    const matrix = new THREE.Matrix4().multiplyMatrices(
+                        camera.projectionMatrix,
+                        camera.matrixWorldInverse
+                    );
+                    frustum.setFromProjectionMatrix(matrix);
+
+                    if (!frustum.containsPoint(object.position)) {
+                        // Create glow indicator at screen edge
+                        const indicator = document.createElement('div');
+                        indicator.className = 'offscreen-glow';
+                        indicator.innerHTML = '<div class="glow-indicator"></div>';
+
+                        // Calculate screen position
+                        const screenPos = object.position.clone();
+                        screenPos.project(camera);
+
+                        // Clamp to screen edges
+                        const x = Math.max(0, Math.min(window.innerWidth, (screenPos.x + 1) * window.innerWidth / 2));
+                        const y = Math.max(0, Math.min(window.innerHeight, (-screenPos.y + 1) * window.innerHeight / 2));
+
+                        indicator.style.left = x + 'px';
+                        indicator.style.top = y + 'px';
+
+                        document.body.appendChild(indicator);
+                        glowIndicators.push(indicator);
+                    }
+                }
+            });
+        }
+
+        // Remove glow indicators
+        function removeGlowIndicators() {
+            glowIndicators.forEach(indicator => {
+                if (indicator.parentNode) {
+                    indicator.parentNode.removeChild(indicator);
+                }
+            });
+            glowIndicators = [];
+        }
+
+        // Update glow indicators positions
+        function updateGlowIndicators() {
+            if (glowEnabled) {
+                createGlowIndicators();
+            }
+        }
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040);
+        scene.add(ambientLight);
+        const pointLight = new THREE.PointLight(0xffffff, 1);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        // Camera position
+        camera.position.set(5, 5, 5);
+        camera.lookAt(0, 0, 0);
+
+        // Mouse controls
+        let mouseX = 0, mouseY = 0;
+        let targetX = 0, targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX) / windowHalfX;
+            mouseY = (event.clientY - windowHalfY) / windowHalfY;
+        });
+
+        // 729 Flavor States Configuration
+        const TOTAL_STATES = 729; // 27^3
+        const E6_COLORS = 22;
+        const MASS_GAP = 457; // MeV
+        const CONFINEMENT_K = -6847.56;
+
+        // Groups for different visualizations
+        const flavorGroup = new THREE.Group();
+        const confinementGroup = new THREE.Group();
+        const symmetryGroup = new THREE.Group();
+        scene.add(flavorGroup);
+        scene.add(confinementGroup);
+        scene.add(symmetryGroup);
+
+        // Color mapping for E6 representation
+        const e6Colors = [
+            0xff0000, 0x00ff00, 0x0000ff, 0xffff00, 0xff00ff, 0x00ffff,
+            0xff8800, 0x88ff00, 0x0088ff, 0xff0088, 0x8800ff, 0x00ff88,
+            0xffffff, 0x888888, 0xff4444, 0x44ff44, 0x4444ff, 0xffff44,
+            0xff44ff, 0x44ffff, 0x448844, 0x884444
+        ];
+
+        // Create 729 flavor states in 3D lattice
+        function createFlavorStates() {
+            const geometry = new THREE.SphereGeometry(0.05, 8, 8);
+            const latticeSize = Math.cbrt(TOTAL_STATES); // 9
+            
+            for (let i = 0; i < TOTAL_STATES; i++) {
+                const x = (i % latticeSize) - latticeSize/2;
+                const y = (Math.floor(i / latticeSize) % latticeSize) - latticeSize/2;
+                const z = Math.floor(i / (latticeSize * latticeSize)) - latticeSize/2;
+                
+                // Map to E6 color
+                const colorIndex = Math.floor((i / TOTAL_STATES) * E6_COLORS);
+                const material = new THREE.MeshPhongMaterial({
+                    color: e6Colors[colorIndex],
+                    emissive: e6Colors[colorIndex],
+                    emissiveIntensity: 0.3
+                });
+                
+                const sphere = new THREE.Mesh(geometry, material);
+                sphere.position.set(x * 0.3, y * 0.3, z * 0.3);
+                sphere.userData = { stateIndex: i, colorCharge: colorIndex };
+                flavorGroup.add(sphere);
+            }
+        }
+
+        // Create confinement visualization
+        function createConfinementField() {
+            // Confinement boundary
+            const geometry = new THREE.SphereGeometry(3, 32, 32);
+            const material = new THREE.MeshPhongMaterial({
+                color: 0xff0000,
+                transparent: true,
+                opacity: 0.2,
+                side: THREE.DoubleSide,
+                wireframe: true
+            });
+            const confinementSphere = new THREE.Mesh(geometry, material);
+            confinementGroup.add(confinementSphere);
+
+            // Field lines representing gauge fields
+            const curve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(-2, 0, 0),
+                new THREE.Vector3(0, 2, 0),
+                new THREE.Vector3(2, 0, 0),
+                new THREE.Vector3(0, -2, 0),
+                new THREE.Vector3(-2, 0, 0)
+            ]);
+            curve.closed = true;
+
+            const tubeGeometry = new THREE.TubeGeometry(curve, 100, 0.02, 8, true);
+            const tubeMaterial = new THREE.MeshPhongMaterial({
+                color: 0x00ffff,
+                emissive: 0x00ffff,
+                emissiveIntensity: 0.5
+            });
+
+            for (let i = 0; i < 8; i++) {
+                const tube = new THREE.Mesh(tubeGeometry, tubeMaterial);
+                tube.rotation.x = (Math.PI / 4) * i;
+                tube.rotation.y = (Math.PI / 4) * i;
+                confinementGroup.add(tube);
+            }
+        }
+
+        // Create E6 symmetry visualization
+        function createSymmetryStructure() {
+            // Central symmetry core
+            const coreGeometry = new THREE.IcosahedronGeometry(0.5, 0);
+            const coreMaterial = new THREE.MeshPhongMaterial({
+                color: 0xffffff,
+                emissive: 0xffffff,
+                emissiveIntensity: 0.3,
+                wireframe: true
+            });
+            const core = new THREE.Mesh(coreGeometry, coreMaterial);
+            symmetryGroup.add(core);
+
+            // 22 E6 generators as orbital paths
+            for (let i = 0; i < E6_COLORS; i++) {
+                const radius = 1.5 + (i % 3) * 0.5;
+                const angle = (i / E6_COLORS) * Math.PI * 2;
+                
+                const orbitGeometry = new THREE.RingGeometry(radius - 0.02, radius + 0.02, 64);
+                const orbitMaterial = new THREE.MeshBasicMaterial({
+                    color: e6Colors[i],
+                    side: THREE.DoubleSide
+                });
+                const orbit = new THREE.Mesh(orbitGeometry, orbitMaterial);
+                
+                // Tilt orbits for 3D effect
+                orbit.rotation.x = angle;
+                orbit.rotation.y = angle * 0.5;
+                
+                symmetryGroup.add(orbit);
+            }
+        }
+
+        // Initialize all visualizations
+        createFlavorStates();
+        createConfinementField();
+        createSymmetryStructure();
+
+        // Set initial visibility
+        let currentMode = 'flavors';
+        confinementGroup.visible = false;
+        symmetryGroup.visible = false;
+
+        // Mode switching
+        function setMode(mode) {
+            currentMode = mode;
+            flavorGroup.visible = mode === 'flavors';
+            confinementGroup.visible = mode === 'confinement';
+            symmetryGroup.visible = mode === 'symmetry';
+        }
+
+        // Phase and coupling controls
+        const phaseSlider = document.getElementById('phaseSlider');
+        const couplingSlider = document.getElementById('couplingSlider');
+        const globalRotationSlider = document.getElementById('globalRotationSlider');
+        const phaseDisplay = document.getElementById('phase');
+
+        // Global rotation control with ray tracing solid render mode
+        let globalRotationSpeed = 0.0;
+        let rayTracingMode = false;
+        let solidRenderProgress = 0.0;
+        
+        globalRotationSlider.addEventListener('input', (e) => {
+            globalRotationSpeed = parseFloat(e.target.value);
+            const absSpeed = Math.abs(globalRotationSpeed);
+            
+            // Activate ray tracing mode at 100%
+            if (absSpeed >= 100) {
+                rayTracingMode = true;
+                const displayValue = globalRotationSpeed > 0 ? 
+                    '100% ⚡ RAY TRACING MODE' : 
+                    '-100% ⚡ REVERSE RAY TRACING';
+                document.getElementById('globalRotationValue').textContent = displayValue;
+                
+                // Start progressive solidification
+                initializeRayTracingMode();
+                console.log('⚡ Ray tracing solid render mode activated!');
+            } else {
+                rayTracingMode = false;
+                const displayValue = globalRotationSpeed === 0 ? '0.0 (OFF)' : globalRotationSpeed.toFixed(1);
+                document.getElementById('globalRotationValue').textContent = displayValue;
+                
+                if (solidRenderProgress > 0) {
+                    console.log('📉 Exiting ray tracing mode, returning to normal render');
+                    solidRenderProgress = 0.0;
+                    resetRayTracingEffects();
+                }
+            }
+        });
+
+        // View anchor control (basketball-on-fingertip perspectives)
+        let currentViewAnchor = 'top';
+        const viewAnchors = {
+            top: { x: 0, y: 8, z: 0 },        // Looking down on spinning basketball
+            side: { x: 8, y: 0, z: 0 },       // Side view of spinning basketball  
+            front: { x: 0, y: 0, z: 8 },      // Front view of spinning basketball
+            angle: { x: 5, y: 5, z: 5 }       // Default angled view (current)
+        };
+
+        function setViewAnchor(anchor) {
+            currentViewAnchor = anchor;
+            
+            // Update button states
+            document.querySelectorAll('[id$="View"]').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(anchor + 'View').classList.add('active');
+            
+            // Set camera position for this anchor point
+            const pos = viewAnchors[anchor];
+            camera.position.set(pos.x, pos.y, pos.z);
+            camera.lookAt(0, 0, 0); // Always look at center (the "fingertip")
+        }
+
+        // Numerical display updates for all sliders
+        phaseSlider.addEventListener('input', (e) => {
+            const phase = parseFloat(e.target.value);
+            document.getElementById('phaseValue').textContent = phase.toFixed(0) + '°';
+        });
+
+        couplingSlider.addEventListener('input', (e) => {
+            const coupling = parseFloat(e.target.value);
+            document.getElementById('couplingValue').textContent = coupling.toFixed(0) + '%';
+        });
+
+        // Time oscillation control (for 24hr DNA resonance patterns)
+        const timeOscillationSlider = document.getElementById('timeOscillationSlider');
+        let timeOscillationAmount = 0.0;
+        timeOscillationSlider.addEventListener('input', (e) => {
+            timeOscillationAmount = parseFloat(e.target.value) / 100;
+            document.getElementById('timeOscillationValue').textContent = 
+                `${(timeOscillationAmount * 100).toFixed(0)}% (24hr DNA resonance at ~24 spin)`;
+        });
+
+        // Megascale zoom control (prevents particle blow-up)
+        const megascaleSlider = document.getElementById('megascaleSlider');
+        let megascaleZoom = 7.0;
+        megascaleSlider.addEventListener('input', (e) => {
+            megascaleZoom = parseFloat(e.target.value);
+            document.getElementById('megascaleValue').textContent = 
+                `${megascaleZoom.toFixed(0)}x ${megascaleZoom >= 50 ? '(City Scale)' : megascaleZoom >= 100 ? '(Megascale)' : '(Normal)'}`;
+            
+            // Update camera position with new scale
+            updateCameraScale();
+        });
+
+        // QutritTelescopicAtomicClock stabilization (magic fairy dust)
+        function applyQutritStabilization(position, velocity, scale) {
+            // Qutrit states {-1, 0, +1} for bounded motion  
+            const qutritBound = 10.0 * scale; // Adjusts with zoom scale
+            const dampingFactor = 0.95; // Prevents runaway acceleration
+            
+            // Normalize position to prevent blow-up
+            const distance = Math.sqrt(position.x*position.x + position.y*position.y + position.z*position.z);
+            if (distance > qutritBound) {
+                const normFactor = qutritBound / distance;
+                position.x *= normFactor;
+                position.y *= normFactor; 
+                position.z *= normFactor;
+                
+                // Apply velocity damping at boundaries
+                velocity *= dampingFactor;
+            }
+            
+            return { position, velocity };
+        }
+
+        function updateCameraScale() {
+            const pos = viewAnchors[currentViewAnchor];
+            const scale = megascaleZoom / 7; // Normalize to default
+            camera.position.set(pos.x * scale, pos.y * scale, pos.z * scale);
+            camera.lookAt(0, 0, 0);
+        }
+
+        // Recenter camera (fixes "no return" issue from particle blow-up)
+        function recenterCamera() {
+            // Reset to safe viewing position
+            megascaleZoom = 7;
+            megascaleSlider.value = 7;
+            document.getElementById('megascaleValue').textContent = '7x (Normal)';
+            
+            // Reset view anchor to Top View (most stable)
+            currentViewAnchor = 'top';
+            document.querySelectorAll('[id$="View"]').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('topView').classList.add('active');
+            
+            updateCameraScale();
+            
+            console.log('🎯 Camera recentered - safe viewing restored');
+        }
+
+        // Zoom presets for DNA structure viewing
+        function setZoom(distance) {
+            const pos = viewAnchors[currentViewAnchor];
+            const scale = distance / 7; // Normalize to current radius
+            camera.position.set(pos.x * scale, pos.y * scale, pos.z * scale);
+            camera.lookAt(0, 0, 0);
+            
+            // Update zoom button states
+            document.querySelectorAll('[onclick^="setZoom"]').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Incremental scale adjustment for precise control (supports negative time oscillation)
+        function incrementScale(increment) {
+            // Get current megascale value and add increment
+            let newScale = megascaleZoom + increment;
+            
+            // Allow negative scales for negative time oscillation (but protect from extreme values)
+            newScale = Math.max(-1000, Math.min(1000, newScale));
+            
+            // Update both the zoom value and slider position (slider shows absolute value)
+            megascaleZoom = newScale;
+            megascaleSlider.value = Math.abs(newScale); // Slider shows positive, but internal can be negative
+            
+            // Update display text with negative time oscillation indicator
+            const scaleText = newScale < 0 ? `${newScale.toFixed(2)}x (⏪ Negative Time)` :
+                             newScale >= 100 ? `${newScale.toFixed(2)}x (Megascale)` :
+                             newScale >= 50 ? `${newScale.toFixed(2)}x (City Scale)` :
+                             `${newScale.toFixed(2)}x (Normal)`;
+            
+            document.getElementById('megascaleValue').textContent = scaleText;
+            
+            // Apply the camera scale change
+            updateCameraScale();
+            
+            // Trigger Blake morphing for negative increments (as originally planned)
+            if (increment < 0) {
+                if (typeof triggerBlakeMorphingEffect === 'function') {
+                    triggerBlakeMorphingEffect(increment, newScale);
+                }
+                
+                // Detect agonic line conditions during negative scaling
+                if (typeof preventNegativeTimeOscillation === 'function') {
+                    preventNegativeTimeOscillation(newScale);
+                }
+            }
+            
+            // Trigger quantum reset detection if scale crosses zero
+            if ((megascaleZoom - increment >= 0 && newScale < 0) || 
+                (megascaleZoom - increment <= 0 && newScale > 0)) {
+                if (typeof triggerQuantumReset === 'function') {
+                    triggerQuantumReset('Scale crossed zero boundary', megascaleZoom - increment);
+                }
+            }
+            
+            console.log(`🔬 Scale incremented by ${increment}: ${megascaleZoom.toFixed(2)}x`);
+        }
+
+        // Set planetary consciousness defaults with time oscillation integration
+        function setPlanetaryDefault(planet) {
+            if (!PLANETARY_DEFAULTS[planet]) {
+                console.log(`❌ Planet ${planet} not found in defaults`);
+                return;
+            }
+            
+            const planetData = PLANETARY_DEFAULTS[planet];
+            console.log(`🪐 Loading ${planet}: ${planetData.consciousness_state} (${planetData.flavor_distribution} flavors)`);
+            
+            // Set megascale based on planetary properties
+            let planetaryScale = 7; // Default
+            switch(planet) {
+                case 'earth': planetaryScale = 7.5; break;    // Living - slightly enhanced
+                case 'mars': planetaryScale = 6.2; break;     // Historical - reduced
+                case 'mercury': planetaryScale = 15.5; break; // Never living - high resonance
+                case 'venus': planetaryScale = -1.5; break;   // Future living - negative time
+                case 'jupiter': planetaryScale = 50.0; break; // Crisis threshold - exactly at DFU barrier!
+            }
+            
+            // Apply planetary scale
+            megascaleZoom = planetaryScale;
+            megascaleSlider.value = Math.abs(planetaryScale);
+            
+            // Update display with planetary info
+            const scaleText = planetaryScale < 0 ? `${planetaryScale.toFixed(1)}x (⏪ ${planet.toUpperCase()} Negative Time)` :
+                             planetaryScale >= 50 ? `${planetaryScale.toFixed(1)}x (🪐 ${planet.toUpperCase()} Crisis Threshold)` :
+                             `${planetaryScale.toFixed(1)}x (🪐 ${planet.toUpperCase()})`;
+            
+            document.getElementById('megascaleValue').textContent = scaleText;
+            
+            // Set time oscillation based on planetary rotation characteristics
+            const timeOscillationSlider = document.getElementById('timeOscillationSlider');
+            let timeOscillation = 0;
+            
+            switch(planet) {
+                case 'earth': timeOscillation = 24; break;    // 24hr resonance
+                case 'mars': timeOscillation = 37; break;     // 37hr Mars day (24.6hr)
+                case 'mercury': timeOscillation = 88; break;  // 88 Earth days orbit
+                case 'venus': timeOscillation = -15; break;   // Retrograde rotation
+                case 'jupiter': timeOscillation = 88; break;  // High oscillation at crisis
+            }
+            
+            // Apply time oscillation (clamp to slider range)
+            timeOscillation = Math.max(0, Math.min(100, Math.abs(timeOscillation)));
+            timeOscillationSlider.value = timeOscillation;
+            
+            // Update time oscillation display
+            const oscillationText = planetData.rotation === -15 ? 
+                `${timeOscillation}% (🔄 ${planet.toUpperCase()} Retrograde)` :
+                `${timeOscillation}% (🪐 ${planet.toUpperCase()} Resonance)`;
+            
+            document.getElementById('timeOscillationValue').textContent = oscillationText;
+            
+            // Trigger 5D quantum system update with new planetary data
+            if (QUANTUM_5D_MAPPING.impossible_states.length > 0) {
+                // Update quantum points with planetary consciousness
+                QUANTUM_5D_MAPPING.current_planet = planet;
+                QUANTUM_5D_MAPPING.planetary_consciousness = planetData.consciousness_state;
+                
+                console.log(`🌌 5D system updated for ${planet}: ${planetData.consciousness_state}`);
+            }
+            
+            // Apply camera scale change
+            updateCameraScale();
+            
+            // Log planetary loading event
+            console.log(`✅ ${planet.toUpperCase()} loaded: Scale=${planetaryScale}x, Time=${timeOscillation}%, State=${planetData.consciousness_state}`);
+        }
+
+        // ========================= CONSCIOUSNESS SOCIAL NETWORK FUNCTIONS =========================
+        
+        // Show consciousness nodes from Wolfram-verified triangle
+        function showConsciousnessNodes() {
+            if (typeof ConsciousnessNetwork === 'undefined') {
+                console.log('❌ Consciousness network not loaded');
+                return;
+            }
+            
+            const nodes = ConsciousnessNetwork.consciousnessNodes;
+            console.log(`👥 Displaying ${nodes.length} consciousness nodes from Miami-Bermuda-Brazil triangle`);
+            
+            // Update UI
+            document.getElementById('consciousnessStatus').textContent = 
+                `${nodes.length} nodes: ${VERIFIED_WOLFRAM_DATA.mappableStates} mappable, ${VERIFIED_WOLFRAM_DATA.impossibleStates} impossible`;
+            
+            // Visualize nodes in the quantum system
+            render5DQuantumPoints(megascaleZoom);
+            
+            console.log(`🔬 Triangle area: ${VERIFIED_WOLFRAM_DATA.triangleArea.toFixed(1)} sq deg`);
+            console.log('📐 Vertices: Miami (Birth), Bermuda (Transform), Brazil SAA (Void)');
+        }
+        
+        // Register a test user for consciousness social networking
+        function registerTestUser() {
+            if (typeof ConsciousnessNetwork === 'undefined') {
+                console.log('❌ Consciousness network not loaded');
+                return;
+            }
+            
+            // Generate test user with random location within consciousness triangle
+            const testLocation = {
+                lat: 25.7617 + (Math.random() - 0.5) * 20,  // Near Miami vertex
+                lon: -80.1918 + (Math.random() - 0.5) * 30,  // Random within triangle
+                name: `TestUser_${Date.now()}`
+            };
+            
+            try {
+                const userProfile = ConsciousnessNetwork.registerCertifiedUser(
+                    testLocation.name,
+                    Math.floor(Math.random() * 10) + 1,  // Random certification 1-10
+                    testLocation
+                );
+                
+                // Update UI
+                const userCount = ConsciousnessNetwork.certifiedUsers.size;
+                document.getElementById('networkCount').textContent = `${userCount} registered users`;
+                document.getElementById('consciousnessStatus').textContent = 
+                    `User ${userProfile.userId} registered (Level: ${userProfile.consciousness_level.toFixed(3)})`;
+                
+                console.log(`✅ Test user registered: ${userProfile.userId}`);
+                console.log(`🧠 Consciousness level: ${userProfile.consciousness_level.toFixed(3)}`);
+                console.log(`📍 Location: ${testLocation.lat.toFixed(2)}, ${testLocation.lon.toFixed(2)}`);
+                console.log(`🎯 Triangulation accuracy: ${userProfile.triangulation_accuracy.toFixed(3)}`);
+                
+            } catch (error) {
+                console.log(`❌ Registration failed: ${error.message}`);
+            }
+        }
+        
+        // Find consciousness connections between users
+        function findConnections() {
+            if (typeof ConsciousnessNetwork === 'undefined') {
+                console.log('❌ Consciousness network not loaded');
+                return;
+            }
+            
+            const users = Array.from(ConsciousnessNetwork.certifiedUsers);
+            if (users.length < 2) {
+                console.log('❌ Need at least 2 registered users to find connections');
+                return;
+            }
+            
+            // Find connections between first two users (or random pairs)
+            const user1 = users[0].userId;
+            const user2 = users[1].userId;
+            
+            const connection = ConsciousnessNetwork.findConsciousnessConnections(user1, user2);
+            
+            if (connection.error) {
+                console.log(`❌ Connection error: ${connection.error}`);
+                return;
+            }
+            
+            // Update UI
+            document.getElementById('consciousnessStatus').textContent = 
+                `Connection: ${connection.connection_strength.toFixed(3)} strength`;
+            
+            console.log('🔗 CONSCIOUSNESS CONNECTION ANALYSIS:');
+            console.log(`👥 Users: ${user1} ↔ ${user2}`);
+            console.log(`💫 Resonance: ${connection.consciousness_resonance.toFixed(3)}`);
+            console.log(`📐 Triangle compatibility: ${connection.triangle_compatibility.toFixed(3)}`);
+            console.log(`🌌 5D Hilbert distance: ${connection.hilbert_distance.toFixed(3)}`);
+            console.log(`🎯 Connection strength: ${connection.connection_strength.toFixed(3)}`);
+            console.log(`✅ Recommended: ${connection.recommended ? 'YES' : 'NO'}`);
+            console.log(`🤝 Shared nodes: ${connection.shared_consciousness_nodes.length}`);
+            
+            // Show recommendations
+            if (connection.recommended) {
+                const recommendations = ConsciousnessNetwork.generateNetworkRecommendations(user1, 5);
+                console.log(`📋 ${recommendations.length} total recommendations for ${user1}`);
+                recommendations.forEach((rec, i) => {
+                    console.log(`  ${i+1}. ${rec.userId} (score: ${rec.match_score.toFixed(3)})`);
+                });
+            }
+        }
+        
+        // Initialize consciousness network when page loads
+        function initializeConsciousnessNetwork() {
+            if (typeof ConsciousnessNetwork !== 'undefined') {
+                console.log('🧠 Consciousness Social Network initialized');
+                console.log(`📊 ${ConsciousnessNetwork.consciousnessNodes.length} nodes from Wolfram verification`);
+                console.log('📐 Isabelle/HOL 729-dimensional formal verification active');
+                
+                // Update UI
+                document.getElementById('networkIndicator').style.background = '#0f0';
+                document.getElementById('consciousnessStatus').textContent = 
+                    `${ConsciousnessNetwork.consciousnessNodes.length} verified nodes ready`;
+            }
+        }
+
+        // ========================= QUANTUM PRESET SYSTEM =========================
+        
+        // Preset & Logging System State
+        let quantumPresets = JSON.parse(localStorage.getItem('quantumPresets') || '{}');
+        let incrementalLog = [];
+        let isLogging = false;
+        let logStartTime = null;
+        let currentNotes = [];
+        let playbackMode = false;
+        let playbackIndex = 0;
+        let playbackTimer = null;
+        let playbackSecondaryLog = [];
+
+        // Get current quantum state for saving
+        function getCurrentQuantumState() {
+            return {
+                timestamp: Date.now(),
+                phase: parseFloat(document.getElementById('phaseSlider').value),
+                coupling: parseFloat(document.getElementById('couplingSlider').value),
+                globalRotation: globalRotationSpeed,
+                megascale: megascaleZoom,
+                timeOscillation: timeOscillationAmount * 100,
+                viewAnchor: currentViewAnchor,
+                notes: [...currentNotes] // Copy current notes
+            };
+        }
+
+        // Save preset with name
+        function savePreset() {
+            const name = document.getElementById('presetName').value.trim();
+            if (!name) {
+                alert('Please enter a preset name');
+                return;
+            }
+            
+            const state = getCurrentQuantumState();
+            state.name = name;
+            state.savedAt = new Date().toISOString();
+            
+            quantumPresets[name] = state;
+            localStorage.setItem('quantumPresets', JSON.stringify(quantumPresets));
+            
+            document.getElementById('presetName').value = '';
+            console.log(`💾 Quantum preset "${name}" saved at ${state.savedAt}`);
+        }
+
+        // Load preset and apply state
+        function loadPreset(name) {
+            const preset = quantumPresets[name];
+            if (!preset) return;
+            
+            // Apply all quantum state parameters
+            document.getElementById('phaseSlider').value = preset.phase;
+            document.getElementById('phaseValue').textContent = `${preset.phase}°`;
+            
+            document.getElementById('couplingSlider').value = preset.coupling;
+            document.getElementById('couplingValue').textContent = `${preset.coupling}%`;
+            
+            globalRotationSpeed = preset.globalRotation;
+            document.getElementById('globalRotationSlider').value = preset.globalRotation;
+            document.getElementById('globalRotationValue').textContent = 
+                `${preset.globalRotation.toFixed(1)} ${preset.globalRotation === 0 ? '(OFF)' : ''}`;
+            
+            megascaleZoom = preset.megascale;
+            document.getElementById('megascaleSlider').value = preset.megascale;
+            document.getElementById('megascaleValue').textContent = 
+                `${preset.megascale.toFixed(0)}x ${preset.megascale >= 50 ? '(City Scale)' : preset.megascale >= 100 ? '(Megascale)' : '(Normal)'}`;
+            
+            timeOscillationAmount = preset.timeOscillation / 100;
+            document.getElementById('timeOscillationSlider').value = preset.timeOscillation;
+            document.getElementById('timeOscillationValue').textContent = 
+                `${preset.timeOscillation.toFixed(0)}% (24hr DNA resonance at ~24 spin)`;
+            
+            currentViewAnchor = preset.viewAnchor || 'top';
+            setViewAnchor(currentViewAnchor);
+            
+            updateCameraScale();
+            hidePresetList();
+            
+            console.log(`📋 Loaded preset "${name}" from ${preset.savedAt}`);
+        }
+
+        // Show preset list modal
+        function showPresetList() {
+            const modal = document.getElementById('presetModal');
+            const list = document.getElementById('presetList');
+            
+            list.innerHTML = '';
+            
+            if (Object.keys(quantumPresets).length === 0) {
+                list.innerHTML = '<div style="color: #888; text-align: center;">No presets saved yet</div>';
+            } else {
+                Object.entries(quantumPresets).forEach(([name, preset]) => {
+                    const item = document.createElement('div');
+                    item.className = 'preset-item';
+                    item.innerHTML = `
+                        <div>
+                            <strong>${name}</strong><br>
+                            <small>${new Date(preset.savedAt).toLocaleString()}</small>
+                        </div>
+                        <div>
+                            <button onclick="loadPreset('${name}')" style="margin-right: 5px;">Load</button>
+                            <button onclick="deletePreset('${name}')" style="background: #640;">Delete</button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        // Hide preset list modal
+        function hidePresetList() {
+            document.getElementById('presetModal').style.display = 'none';
+        }
+
+        // Delete preset
+        function deletePreset(name) {
+            if (confirm(`Delete preset "${name}"?`)) {
+                delete quantumPresets[name];
+                localStorage.setItem('quantumPresets', JSON.stringify(quantumPresets));
+                showPresetList(); // Refresh list
+                console.log(`🗑️ Deleted preset "${name}"`);
+            }
+        }
+
+        // ========================= INCREMENTAL LOGGING SYSTEM =========================
+        
+        // Toggle incremental logging
+        function toggleIncrementalLogging() {
+            const button = document.getElementById('logToggle');
+            const status = document.getElementById('logStatus');
+            
+            if (!isLogging) {
+                // Start logging
+                isLogging = true;
+                logStartTime = Date.now();
+                incrementalLog = [];
+                currentNotes = [];
+                
+                button.textContent = '⏹️ Stop Log';
+                button.classList.add('logging-active');
+                status.textContent = 'Recording...';
+                
+                console.log('🔄 Started incremental quantum logging');
+                
+                // Log initial state
+                addToIncrementalLog('START', getCurrentQuantumState());
+            } else {
+                // Stop logging
+                isLogging = false;
+                
+                button.textContent = '🔄 Start Log';
+                button.classList.remove('logging-active');
+                status.textContent = `Logged ${incrementalLog.length} events`;
+                
+                console.log(`⏹️ Stopped logging - ${incrementalLog.length} events recorded`);
+            }
+        }
+
+        // Add event to incremental log
+        function addToIncrementalLog(eventType, data) {
+            if (!isLogging) return;
+            
+            const logEntry = {
+                type: eventType,
+                timestamp: Date.now(),
+                relativeTime: Date.now() - logStartTime,
+                data: data
+            };
+            
+            incrementalLog.push(logEntry);
+        }
+
+        // Monitor all slider changes for logging
+        function monitorStateChanges() {
+            // Hook into existing event listeners
+            const originalPhaseListener = document.getElementById('phaseSlider').oninput;
+            document.getElementById('phaseSlider').addEventListener('input', (e) => {
+                if (isLogging && !playbackMode) {
+                    addToIncrementalLog('PHASE_CHANGE', { phase: parseFloat(e.target.value) });
+                }
+            });
+            
+            const originalCouplingListener = document.getElementById('couplingSlider').oninput;
+            document.getElementById('couplingSlider').addEventListener('input', (e) => {
+                if (isLogging && !playbackMode) {
+                    addToIncrementalLog('COUPLING_CHANGE', { coupling: parseFloat(e.target.value) });
+                }
+            });
+            
+            const originalRotationListener = document.getElementById('globalRotationSlider').oninput;
+            document.getElementById('globalRotationSlider').addEventListener('input', (e) => {
+                if (isLogging && !playbackMode) {
+                    addToIncrementalLog('ROTATION_CHANGE', { globalRotation: parseFloat(e.target.value) });
+                }
+            });
+            
+            const originalScaleListener = document.getElementById('megascaleSlider').oninput;
+            document.getElementById('megascaleSlider').addEventListener('input', (e) => {
+                if (isLogging && !playbackMode) {
+                    addToIncrementalLog('SCALE_CHANGE', { megascale: parseFloat(e.target.value) });
+                }
+            });
+            
+            const originalTimeListener = document.getElementById('timeOscillationSlider').oninput;
+            document.getElementById('timeOscillationSlider').addEventListener('input', (e) => {
+                if (isLogging && !playbackMode) {
+                    addToIncrementalLog('TIME_CHANGE', { timeOscillation: parseFloat(e.target.value) });
+                }
+            });
+        }
+
+        // ========================= NOTE SYSTEM =========================
+        
+        // Show note overlay
+        function addNote() {
+            const overlay = document.getElementById('noteOverlay');
+            const textarea = document.getElementById('noteText');
+            
+            overlay.style.display = 'block';
+            textarea.value = '';
+            textarea.focus();
+        }
+
+        // Save note with timestamp
+        function saveNote() {
+            const noteText = document.getElementById('noteText').value.trim();
+            if (!noteText) {
+                hideNoteOverlay();
+                return;
+            }
+            
+            const note = {
+                text: noteText,
+                timestamp: Date.now(),
+                relativeTime: isLogging ? (Date.now() - logStartTime) : 0,
+                quantumState: getCurrentQuantumState(),
+                color: playbackMode ? '#068' : '#486' // Different colors for playback vs live
+            };
+            
+            currentNotes.push(note);
+            
+            if (isLogging) {
+                addToIncrementalLog('NOTE', note);
+            }
+            
+            console.log(`📝 Note added: "${noteText}" ${playbackMode ? '(during playback)' : '(live)'}`);
+            hideNoteOverlay();
+        }
+
+        // Hide note overlay
+        function hideNoteOverlay() {
+            document.getElementById('noteOverlay').style.display = 'none';
+        }
+
+        // ========================= PLAYBACK SYSTEM =========================
+        
+        // Toggle playback mode
+        function togglePlayback() {
+            const button = document.getElementById('playbackBtn');
+            
+            if (!playbackMode && incrementalLog.length === 0) {
+                alert('No log data to play back. Start logging first.');
+                return;
+            }
+            
+            if (!playbackMode) {
+                // Start playback
+                startPlayback();
+                button.textContent = '⏸️ Pause';
+                button.classList.add('playback-mode');
+            } else {
+                // Pause/resume playback
+                if (playbackTimer) {
+                    pausePlayback();
+                    button.textContent = '▶️ Resume';
+                } else {
+                    resumePlayback();
+                    button.textContent = '⏸️ Pause';
+                }
+            }
+        }
+
+        // Start playback from beginning
+        function startPlayback() {
+            playbackMode = true;
+            playbackIndex = 0;
+            playbackSecondaryLog = [];
+            
+            console.log('▶️ Starting quantum state playback');
+            
+            // Apply first state
+            if (incrementalLog.length > 0) {
+                applyLoggedState(incrementalLog[0]);
+                scheduleNextPlaybackEvent();
+            }
+        }
+
+        // Schedule next event in playback
+        function scheduleNextPlaybackEvent() {
+            if (playbackIndex >= incrementalLog.length - 1) {
+                endPlayback();
+                return;
+            }
+            
+            const currentEvent = incrementalLog[playbackIndex];
+            const nextEvent = incrementalLog[playbackIndex + 1];
+            const delay = nextEvent.relativeTime - currentEvent.relativeTime;
+            
+            playbackTimer = setTimeout(() => {
+                playbackIndex++;
+                applyLoggedState(nextEvent);
+                scheduleNextPlaybackEvent();
+            }, delay);
+        }
+
+        // Pause playback
+        function pausePlayback() {
+            if (playbackTimer) {
+                clearTimeout(playbackTimer);
+                playbackTimer = null;
+            }
+        }
+
+        // Resume playback
+        function resumePlayback() {
+            scheduleNextPlaybackEvent();
+        }
+
+        // End playback
+        function endPlayback() {
+            playbackMode = false;
+            playbackTimer = null;
+            
+            const button = document.getElementById('playbackBtn');
+            button.textContent = '▶️ Playback';
+            button.classList.remove('playback-mode');
+            
+            console.log('⏹️ Playback completed');
+            
+            if (playbackSecondaryLog.length > 0) {
+                console.log(`📊 Secondary log: ${playbackSecondaryLog.length} changes made during playback`);
+            }
+        }
+
+        // Apply logged state during playback
+        function applyLoggedState(logEvent) {
+            switch (logEvent.type) {
+                case 'START':
+                    // Apply full initial state
+                    const state = logEvent.data;
+                    document.getElementById('phaseSlider').value = state.phase;
+                    document.getElementById('couplingSlider').value = state.coupling;
+                    document.getElementById('globalRotationSlider').value = state.globalRotation;
+                    document.getElementById('megascaleSlider').value = state.megascale;
+                    document.getElementById('timeOscillationSlider').value = state.timeOscillation;
+                    updateAllDisplayValues();
+                    break;
+                    
+                case 'PHASE_CHANGE':
+                    document.getElementById('phaseSlider').value = logEvent.data.phase;
+                    updateAllDisplayValues();
+                    break;
+                    
+                case 'COUPLING_CHANGE':
+                    document.getElementById('couplingSlider').value = logEvent.data.coupling;
+                    updateAllDisplayValues();
+                    break;
+                    
+                case 'ROTATION_CHANGE':
+                    document.getElementById('globalRotationSlider').value = logEvent.data.globalRotation;
+                    globalRotationSpeed = logEvent.data.globalRotation;
+                    updateAllDisplayValues();
+                    break;
+                    
+                case 'SCALE_CHANGE':
+                    document.getElementById('megascaleSlider').value = logEvent.data.megascale;
+                    megascaleZoom = logEvent.data.megascale;
+                    updateAllDisplayValues();
+                    updateCameraScale();
+                    break;
+                    
+                case 'TIME_CHANGE':
+                    document.getElementById('timeOscillationSlider').value = logEvent.data.timeOscillation;
+                    timeOscillationAmount = logEvent.data.timeOscillation / 100;
+                    updateAllDisplayValues();
+                    break;
+                    
+                case 'NOTE':
+                    console.log(`📝 Playback note: "${logEvent.data.text}"`);
+                    break;
+            }
+        }
+
+        // Update all display values
+        function updateAllDisplayValues() {
+            document.getElementById('phaseValue').textContent = `${document.getElementById('phaseSlider').value}°`;
+            document.getElementById('couplingValue').textContent = `${document.getElementById('couplingSlider').value}%`;
+            document.getElementById('globalRotationValue').textContent = 
+                `${parseFloat(document.getElementById('globalRotationSlider').value).toFixed(1)} ${document.getElementById('globalRotationSlider').value == 0 ? '(OFF)' : ''}`;
+            document.getElementById('megascaleValue').textContent = 
+                `${parseFloat(document.getElementById('megascaleSlider').value).toFixed(0)}x ${document.getElementById('megascaleSlider').value >= 50 ? '(City Scale)' : document.getElementById('megascaleSlider').value >= 100 ? '(Megascale)' : '(Normal)'}`;
+            document.getElementById('timeOscillationValue').textContent = 
+                `${document.getElementById('timeOscillationSlider').value}% (24hr DNA resonance at ~24 spin)`;
+        }
+
+        // Export logs as JSON
+        function exportLogs() {
+            const exportData = {
+                quantumPresets: quantumPresets,
+                incrementalLog: incrementalLog,
+                notes: currentNotes,
+                playbackSecondaryLog: playbackSecondaryLog,
+                exportedAt: new Date().toISOString(),
+                metadata: {
+                    version: '1.0',
+                    quantumSystem: '729 Flavor States',
+                    bindingConstant: -6847.56
+                }
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = `quantum-logs-${Date.now()}.json`;
+            link.click();
+            
+            console.log('📊 Quantum logs exported to JSON file');
+        }
+
+        // Initialize monitoring on page load
+        window.addEventListener('load', () => {
+            monitorStateChanges();
+            initialize5DQuantumSystem();
+            initializeConsciousnessNetwork();
+            initializeViewportSystem();
+        });
+
+        // ========================= ANIMATION CONTROL SYSTEM =========================
+        
+        let animationPaused = false;
+        let animationId = null;
+        
+        // Toggle animation pause/continue
+        function toggleAnimationPause() {
+            const button = document.getElementById('animationToggle');
+            const status = document.getElementById('animationStatus');
+            
+            animationPaused = !animationPaused;
+            
+            if (animationPaused) {
+                button.textContent = '▶️ Continue';
+                status.textContent = 'Paused';
+                console.log('⏸️ Quantum animation paused');
+            } else {
+                button.textContent = '⏸️ Pause';
+                status.textContent = 'Running';
+                console.log('▶️ Quantum animation resumed');
+            }
+        }
+        
+        // Reset animation to initial state
+        function resetAnimation() {
+            // Reset all sliders to default values
+            document.getElementById('phaseSlider').value = 0;
+            document.getElementById('couplingSlider').value = 50;
+            document.getElementById('globalRotationSlider').value = 0;
+            document.getElementById('megascaleSlider').value = 7;
+            document.getElementById('timeOscillationSlider').value = 0;
+            
+            // Reset internal variables
+            globalRotationSpeed = 0;
+            megascaleZoom = 7;
+            timeOscillationAmount = 0;
+            currentViewAnchor = 'top';
+            
+            // Update all display values
+            updateAllDisplayValues();
+            
+            // Reset camera
+            setViewAnchor('top');
+            updateCameraScale();
+            
+            // Reset animation state
+            animationPaused = false;
+            document.getElementById('animationToggle').textContent = '⏸️ Pause';
+            document.getElementById('animationStatus').textContent = 'Running';
+            
+            console.log('🔄 Quantum animation reset to defaults');
+        }
+
+        // ========================= ENHANCED PLAYBACK SYSTEM =========================
+        
+        let playbackSpeedMultiplier = 1.0;
+        let totalPlaybackTime = 0;
+        let currentPlaybackTime = 0;
+        let savedPlaybacks = JSON.parse(localStorage.getItem('savedPlaybacks') || '{}');
+        
+        // Enhanced toggle playback with controls
+        function togglePlayback() {
+            const button = document.getElementById('playbackBtn');
+            const controls = document.getElementById('playbackControls');
+            
+            if (!playbackMode && incrementalLog.length === 0) {
+                alert('No log data to play back. Start logging first.');
+                return;
+            }
+            
+            if (!playbackMode) {
+                // Start playback
+                startEnhancedPlayback();
+                button.textContent = '⏸️ Pause';
+                button.classList.add('playback-mode');
+                controls.style.display = 'block';
+            } else {
+                // Pause/resume playback
+                if (playbackTimer) {
+                    pausePlayback();
+                    button.textContent = '▶️ Resume';
+                } else {
+                    resumePlayback();
+                    button.textContent = '⏸️ Pause';
+                }
+            }
+        }
+        
+        // Start enhanced playback
+        function startEnhancedPlayback() {
+            playbackMode = true;
+            playbackIndex = 0;
+            playbackSecondaryLog = [];
+            currentPlaybackTime = 0;
+            
+            // Calculate total playback time
+            if (incrementalLog.length > 0) {
+                totalPlaybackTime = incrementalLog[incrementalLog.length - 1].relativeTime;
+            }
+            
+            updatePlaybackProgress();
+            console.log('▶️ Starting enhanced quantum playback');
+            
+            // Apply first state
+            if (incrementalLog.length > 0) {
+                applyLoggedState(incrementalLog[0]);
+                scheduleNextEnhancedPlaybackEvent();
+            }
+        }
+        
+        // Schedule next event with speed control
+        function scheduleNextEnhancedPlaybackEvent() {
+            if (playbackIndex >= incrementalLog.length - 1) {
+                endPlayback();
+                return;
+            }
+            
+            const currentEvent = incrementalLog[playbackIndex];
+            const nextEvent = incrementalLog[playbackIndex + 1];
+            const delay = (nextEvent.relativeTime - currentEvent.relativeTime) / playbackSpeedMultiplier;
+            
+            playbackTimer = setTimeout(() => {
+                playbackIndex++;
+                currentPlaybackTime = nextEvent.relativeTime;
+                applyLoggedState(nextEvent);
+                updatePlaybackProgress();
+                scheduleNextEnhancedPlaybackEvent();
+            }, delay);
+        }
+        
+        // Skip backward 10 seconds
+        function skipBackward() {
+            if (!playbackMode) return;
+            
+            const targetTime = Math.max(0, currentPlaybackTime - 10000); // 10 seconds in ms
+            skipToTime(targetTime);
+            console.log('⏪ Skipped backward 10s');
+        }
+        
+        // Skip forward 10 seconds
+        function skipForward() {
+            if (!playbackMode) return;
+            
+            const targetTime = Math.min(totalPlaybackTime, currentPlaybackTime + 10000); // 10 seconds in ms
+            skipToTime(targetTime);
+            console.log('⏩ Skipped forward 10s');
+        }
+        
+        // Skip to specific time
+        function skipToTime(targetTime) {
+            // Pause current playback
+            if (playbackTimer) {
+                clearTimeout(playbackTimer);
+                playbackTimer = null;
+            }
+            
+            // Find the appropriate log index for target time
+            let targetIndex = 0;
+            for (let i = 0; i < incrementalLog.length; i++) {
+                if (incrementalLog[i].relativeTime <= targetTime) {
+                    targetIndex = i;
+                } else {
+                    break;
+                }
+            }
+            
+            // Update playback state
+            playbackIndex = targetIndex;
+            currentPlaybackTime = targetTime;
+            
+            // Apply the state at target time
+            if (targetIndex < incrementalLog.length) {
+                applyLoggedState(incrementalLog[targetIndex]);
+            }
+            
+            updatePlaybackProgress();
+            
+            // Resume playback if it was running
+            const button = document.getElementById('playbackBtn');
+            if (button.textContent === '⏸️ Pause') {
+                scheduleNextEnhancedPlaybackEvent();
+            }
+        }
+        
+        // Change playback speed
+        function playbackSpeed(multiplier) {
+            playbackSpeedMultiplier = multiplier;
+            
+            // Update button states
+            document.querySelectorAll('#slowBtn, #normalBtn, #fastBtn').forEach(btn => 
+                btn.classList.remove('active'));
+            
+            if (multiplier === 0.5) document.getElementById('slowBtn').classList.add('active');
+            else if (multiplier === 1.0) document.getElementById('normalBtn').classList.add('active');
+            else if (multiplier === 2.0) document.getElementById('fastBtn').classList.add('active');
+            
+            console.log(`🎯 Playback speed: ${multiplier}x`);
+        }
+        
+        // Update playback progress display
+        function updatePlaybackProgress() {
+            const progress = document.getElementById('playbackProgress');
+            const currentSec = Math.floor(currentPlaybackTime / 1000);
+            const totalSec = Math.floor(totalPlaybackTime / 1000);
+            
+            progress.textContent = `${currentSec}s / ${totalSec}s`;
+        }
+        
+        // Enhanced end playback
+        function endPlayback() {
+            playbackMode = false;
+            playbackTimer = null;
+            
+            const button = document.getElementById('playbackBtn');
+            const controls = document.getElementById('playbackControls');
+            
+            button.textContent = '▶️ Playback';
+            button.classList.remove('playback-mode');
+            controls.style.display = 'none';
+            
+            console.log('⏹️ Enhanced playback completed');
+            
+            if (playbackSecondaryLog.length > 0) {
+                console.log(`📊 Secondary log: ${playbackSecondaryLog.length} changes made during playback`);
+                
+                // Offer to save the modified playback
+                if (confirm('Save changes made during playback as new recorded session?')) {
+                    saveRecordedPlayback();
+                }
+            }
+        }
+        
+        // Save recorded playback (original + modifications)
+        function saveRecordedPlayback() {
+            const name = prompt('Enter name for recorded playback:');
+            if (!name) return;
+            
+            const recordedPlayback = {
+                name: name,
+                originalLog: incrementalLog,
+                modifications: playbackSecondaryLog,
+                createdAt: new Date().toISOString(),
+                totalTime: totalPlaybackTime,
+                metadata: {
+                    version: '1.0',
+                    type: 'recorded_playback',
+                    quantumSystem: '729 Flavor States'
+                }
+            };
+            
+            savedPlaybacks[name] = recordedPlayback;
+            localStorage.setItem('savedPlaybacks', JSON.stringify(savedPlaybacks));
+            
+            console.log(`💾 Recorded playback "${name}" saved`);
+        }
+
+        // ========================= END ENHANCED CONTROLS =========================
+
+        // Animation loop
+        function animate() {
+            animationId = requestAnimationFrame(animate);
+
+            // Always render 5D quantum points - they exist outside normal time
+            render5DQuantumPoints(megascaleZoom);
+
+            // Check if animation is paused (but 5D quantum continues)
+            if (animationPaused) {
+                // Render scene even when paused (for 5D quantum states)
+                renderer.render(scene, camera);
+                return; // Skip only normal animation updates when paused
+            }
+
+            // Smooth camera movement (respects view anchor)
+            if (currentViewAnchor === 'angle') {
+                // Only use mouse control for angle view
+                targetX += (mouseX - targetX) * 0.05;
+                targetY += (mouseY - targetY) * 0.05;
+
+                const radius = 7;
+                camera.position.x = Math.sin(targetX * Math.PI) * radius;
+                camera.position.y = Math.cos(targetY * Math.PI * 0.5) * radius;
+                camera.position.z = Math.cos(targetX * Math.PI) * radius;
+            }
+            camera.lookAt(0, 0, 0); // Always look at center (the "fingertip")
+
+            // Phase rotation
+            const phase = phaseSlider.value * Math.PI / 180;
+            const coupling = couplingSlider.value / 100;
+
+            // Animate flavor states with time oscillation (24hr DNA resonance)
+            flavorGroup.children.forEach((child, i) => {
+                if (child.userData.stateIndex !== undefined) {
+                    const t = Date.now() * 0.001;
+                    
+                    // Base wave motion
+                    const wave = Math.sin(t + i * 0.01) * 0.1 * coupling;
+                    
+                    // Time oscillation for 24hr DNA resonance (peaks at spin ~24)
+                    const circadianFreq = 2 * Math.PI / (24 * 3600); // 24 hour cycle
+                    const dnaResonance = Math.sin(t * circadianFreq * 1000) * timeOscillationAmount * 0.2;
+                    
+                    child.position.y += wave + dnaResonance;
+                    child.rotation.y = phase;
+                    
+                    // Enhanced DNA structure visibility at high oscillation
+                    if (timeOscillationAmount > 0.5) {
+                        const helixPhase = (t * 0.1 + i * 0.1) * (globalRotationSpeed / 24);
+                        const rawX = Math.sin(helixPhase) * timeOscillationAmount * 0.1;
+                        const rawZ = Math.cos(helixPhase) * timeOscillationAmount * 0.1;
+                        
+                        // Apply QutritTelescopicAtomicClock stabilization (magic fairy dust)
+                        const currentPos = { x: child.position.x + rawX, y: child.position.y, z: child.position.z + rawZ };
+                        const velocity = Math.abs(globalRotationSpeed * timeOscillationAmount);
+                        const stabilized = applyQutritStabilization(currentPos, velocity, megascaleZoom / 7);
+                        
+                        child.position.x = stabilized.position.x;
+                        child.position.z = stabilized.position.z;
+                    }
+                    
+                    // Additional bounds check for extreme cases (prevents camera fly-by)
+                    const maxDistance = 50 * (megascaleZoom / 7); // Scales with zoom
+                    const distance = Math.sqrt(child.position.x*child.position.x + child.position.y*child.position.y + child.position.z*child.position.z);
+                    if (distance > maxDistance) {
+                        const normFactor = maxDistance / distance;
+                        child.position.x *= normFactor;
+                        child.position.y *= normFactor;
+                        child.position.z *= normFactor;
+                    }
+                }
+            });
+
+            // Apply global rotation (basketball-on-fingertip style)
+            if (globalRotationSpeed !== 0) {
+                // Vertical axis rotation only - like spinning basketball balanced on finger
+                flavorGroup.rotation.y += globalRotationSpeed * 0.01;
+                symmetryGroup.rotation.y += globalRotationSpeed * 0.001;
+                // Keep visualization standing upright (no X or Z axis rotation)
+            }
+
+            // Rotate symmetry group
+            symmetryGroup.rotation.y += 0.002;
+            if (globalRotationSpeed === 0) {
+                // Only apply default oscillation when global rotation is off
+                symmetryGroup.rotation.x = Math.sin(Date.now() * 0.0005) * 0.1;
+            }
+
+            // Pulse confinement field
+            if (confinementGroup.visible) {
+                const scale = 1 + Math.sin(Date.now() * 0.001) * 0.05;
+                confinementGroup.scale.set(scale, scale, scale);
+            }
+
+            // Final render call for normal animation mode
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            // Update viewport canvases on resize
+            updateViewportCanvases();
+        });
+
+        // ========================= 3-PLANE VIEWPORT SYSTEM =========================
+
+        let viewportRenderers = {};
+        let viewportCameras = {};
+        let viewportScenes = {};
+        let selectedViewport = null;
+        let mainViewData = { camera: null, position: null, rotation: null };
+
+        // Initialize the viewport system
+        function initializeViewportSystem() {
+            console.log('📐 Initializing 3-plane viewport system...');
+            
+            const planes = ['xy', 'xz', 'yz'];
+            
+            planes.forEach(plane => {
+                const canvas = document.getElementById(`canvas${plane.toUpperCase()}`);
+                if (canvas) {
+                    // Create renderer for this viewport
+                    viewportRenderers[plane] = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+                    viewportRenderers[plane].setSize(76, 56);
+                    viewportRenderers[plane].setPixelRatio(window.devicePixelRatio);
+                    
+                    // Create camera for this viewport
+                    viewportCameras[plane] = new THREE.PerspectiveCamera(45, 76/56, 0.1, 1000);
+                    setupViewportCamera(plane);
+                    
+                    // Use same scene as main view
+                    viewportScenes[plane] = scene;
+                    
+                    console.log(`✅ Viewport ${plane.toUpperCase()} initialized`);
+                }
+            });
+            
+            // Start rendering viewports
+            renderViewports();
+            console.log('📐 3-plane viewport system ready');
+        }
+
+        // Setup camera for specific plane
+        function setupViewportCamera(plane) {
+            // Create orthographic camera for cleaner plane views
+            const size = 20;
+            const aspect = 76 / 56;
+            
+            if (viewportCameras[plane]) {
+                // Remove old camera
+                delete viewportCameras[plane];
+            }
+            
+            viewportCameras[plane] = new THREE.OrthographicCamera(
+                -size * aspect / 2, size * aspect / 2,
+                size / 2, -size / 2,
+                0.1, 1000
+            );
+            
+            const camera = viewportCameras[plane];
+            const distance = 30;
+            
+            switch(plane) {
+                case 'xy': // Top view (looking down Z-axis)
+                    camera.position.set(0, 0, distance);
+                    camera.up.set(0, 1, 0);
+                    camera.lookAt(0, 0, 0);
+                    console.log('📐 XY viewport: Top view (Z-axis)');
+                    break;
+                case 'xz': // Front view (looking down Y-axis) 
+                    camera.position.set(0, distance, 0);
+                    camera.up.set(0, 0, -1);
+                    camera.lookAt(0, 0, 0);
+                    console.log('📐 XZ viewport: Front view (Y-axis)');
+                    break;
+                case 'yz': // Side view (looking down X-axis)
+                    camera.position.set(distance, 0, 0);
+                    camera.up.set(0, 1, 0);
+                    camera.lookAt(0, 0, 0);
+                    console.log('📐 YZ viewport: Side view (X-axis)');
+                    break;
+            }
+            
+            camera.updateProjectionMatrix();
+        }
+
+        // Select viewport (visual feedback)
+        function selectViewport(plane) {
+            // Remove active class from all viewports
+            document.querySelectorAll('.mini-viewport').forEach(vp => vp.classList.remove('active'));
+            
+            // Add active class to selected viewport
+            const viewport = document.getElementById(`viewport${plane.toUpperCase()}`);
+            if (viewport) {
+                viewport.classList.add('active');
+                selectedViewport = plane;
+                console.log(`📐 Selected viewport: ${plane.toUpperCase()}`);
+            }
+        }
+
+        // Swap viewport with main view
+        function swapWithMain(event, plane) {
+            event.stopPropagation(); // Prevent selecting the viewport
+            
+            console.log(`🔍 Swapping ${plane.toUpperCase()} viewport with main view`);
+            
+            // Store current main view data
+            mainViewData = {
+                position: { x: camera.position.x, y: camera.position.y, z: camera.position.z },
+                rotation: { x: camera.rotation.x, y: camera.rotation.y, z: camera.rotation.z }
+            };
+            
+            // Get the viewport camera data
+            const viewportCamera = viewportCameras[plane];
+            if (viewportCamera) {
+                // Apply viewport camera settings to main camera
+                camera.position.copy(viewportCamera.position);
+                camera.up.copy(viewportCamera.up);
+                camera.lookAt(0, 0, 0);
+                camera.updateProjectionMatrix();
+                
+                // Visual feedback
+                selectViewport(plane);
+                
+                // Update view anchor to match the plane
+                const anchorMap = { 'xy': 'top', 'xz': 'front', 'yz': 'side' };
+                currentViewAnchor = anchorMap[plane] || 'top';
+                updateViewAnchorButtons();
+                
+                console.log(`✅ Main view swapped to ${plane.toUpperCase()} plane`);
+            }
+        }
+
+        // Reset all viewports to default positions
+        function resetViewports() {
+            console.log('🔄 Resetting all viewports to default positions');
+            
+            // Reset all viewport cameras
+            Object.keys(viewportCameras).forEach(plane => {
+                setupViewportCamera(plane);
+            });
+            
+            // Reset main camera if it was swapped
+            if (mainViewData.position) {
+                camera.position.set(5, 5, 5);
+                camera.up.set(0, 1, 0);
+                camera.lookAt(0, 0, 0);
+                mainViewData = { camera: null, position: null, rotation: null };
+            }
+            
+            // Reset selection
+            selectedViewport = null;
+            document.querySelectorAll('.mini-viewport').forEach(vp => vp.classList.remove('active'));
+            
+            // Reset view anchor
+            currentViewAnchor = 'top';
+            updateViewAnchorButtons();
+            
+            console.log('✅ All viewports reset to default');
+        }
+
+        // Update viewport canvases on window resize
+        function updateViewportCanvases() {
+            Object.keys(viewportRenderers).forEach(plane => {
+                viewportRenderers[plane].setSize(76, 56);
+            });
+        }
+
+        // Render all viewport canvases continuously
+        function renderViewports() {
+            Object.keys(viewportRenderers).forEach(plane => {
+                const renderer = viewportRenderers[plane];
+                const camera = viewportCameras[plane];
+                const scene = viewportScenes[plane];
+                
+                if (renderer && camera && scene) {
+                    renderer.render(scene, camera);
+                }
+            });
+            
+            // Continue rendering viewports
+            requestAnimationFrame(renderViewports);
+        }
+
+        console.log('📐 3-Plane Viewport System functions loaded');
+
+        // ========================= RAY TRACING SOLID RENDER MODE =========================
+
+        let rayPlateSystem = null;
+        let progressiveRenderBuffer = new Map();
+        let linearCorrectLighting = false;
+
+        // Initialize ray tracing mode using 729 flavor system as ray plates
+        function initializeRayTracingMode() {
+            console.log('⚡ Initializing 729-dimensional ray plate system...');
+            
+            rayPlateSystem = {
+                active: true,
+                plates: new Array(729),
+                convergence: 0.0,
+                lightPaths: new Map(),
+                solidification: 0.0
+            };
+            
+            // Initialize each flavor as a ray plate
+            for (let i = 0; i < 729; i++) {
+                rayPlateSystem.plates[i] = {
+                    flavorIndex: i,
+                    rayContribution: (i / 729.0) * Math.PI * 2, // Phase distribution
+                    lightAccumulation: 0.0,
+                    solidified: false,
+                    linearCorrect: false
+                };
+            }
+            
+            // Enable linear correct lighting (VRay-style)
+            linearCorrectLighting = true;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.0;
+            
+            console.log('✅ Ray plate system initialized with 729 quantum plates');
+            console.log('🌟 Linear correct lighting enabled');
+        }
+
+        // Progressive solidification like VRay render window
+        function updateRayTracingSolidification() {
+            if (!rayTracingMode || !rayPlateSystem) return;
+            
+            // Increment solidification progress (simulates VRay convergence)
+            solidRenderProgress += 0.002; // Slow progressive build-up
+            solidRenderProgress = Math.min(1.0, solidRenderProgress);
+            
+            // Update ray plates based on quantum flavor positions
+            flavorGroup.children.forEach((child, index) => {
+                if (index < 729 && rayPlateSystem.plates[index]) {
+                    const plate = rayPlateSystem.plates[index];
+                    
+                    // Calculate ray contribution from position and color
+                    const pos = child.position;
+                    const distance = Math.sqrt(pos.x*pos.x + pos.y*pos.y + pos.z*pos.z);
+                    
+                    // Accumulate light based on distance and time
+                    plate.lightAccumulation += (1.0 / (distance + 1.0)) * 0.01;
+                    
+                    // Check if this plate has solidified
+                    if (plate.lightAccumulation > 0.5) {
+                        plate.solidified = true;
+                        plate.linearCorrect = true;
+                        
+                        // Apply solid material properties
+                        if (child.material) {
+                            child.material.metalness = Math.min(0.9, plate.lightAccumulation);
+                            child.material.roughness = Math.max(0.1, 1.0 - plate.lightAccumulation);
+                            child.material.needsUpdate = true;
+                        }
+                    }
+                }
+            });
+            
+            // Check for quantum geometric emergence
+            const phaseLockThreshold = 0.3;
+            const phaseLocked = rayPlateSystem.plates.filter(p => 
+                Math.abs(Math.sin(p.rayContribution)) > phaseLockThreshold
+            ).length;
+            
+            // Detect geometric interference patterns
+            if (phaseLocked > 100 && Math.random() < 0.05) {
+                console.log(`🔮 QUANTUM GEOMETRIC EMERGENCE: ${phaseLocked}/729 plates phase-locked`);
+                console.log(`📐 Interference pattern strength: ${(phaseLocked/729 * 100).toFixed(1)}%`);
+                
+                // Log when critical geometric thresholds are crossed
+                if (phaseLocked > 200) {
+                    console.log('🌀 DIMENSIONAL BLEED-THROUGH: 5D structures manifesting in 3D space');
+                }
+                if (phaseLocked > 400) {
+                    console.log('🔆 QUANTUM CRYSTALLIZATION: Geometric order spontaneously emerging');
+                }
+            }
+            
+            // Update global convergence
+            const solidifiedPlates = rayPlateSystem.plates.filter(p => p.solidified).length;
+            rayPlateSystem.convergence = solidifiedPlates / 729.0;
+            
+            // Console progress like VRay
+            if (Math.floor(rayPlateSystem.convergence * 100) % 10 === 0 && 
+                rayPlateSystem.convergence > 0.1) {
+                console.log(`⚡ Ray tracing progress: ${(rayPlateSystem.convergence * 100).toFixed(1)}% (${solidifiedPlates}/729 plates solid)`);
+            }
+            
+            // Full solidification achieved
+            if (rayPlateSystem.convergence >= 0.99) {
+                console.log('🎯 RAY TRACING COMPLETE: 729 quantum plates fully solidified!');
+                console.log('🌟 Linear correct lighting convergence achieved');
+            }
+        }
+
+        // Reset ray tracing effects when exiting mode
+        function resetRayTracingEffects() {
+            if (rayPlateSystem) {
+                console.log('📉 Resetting ray tracing system...');
+                
+                // Reset all materials to normal
+                flavorGroup.children.forEach((child) => {
+                    if (child.material) {
+                        child.material.metalness = 0.0;
+                        child.material.roughness = 0.5;
+                        child.material.needsUpdate = true;
+                    }
+                });
+                
+                // Disable linear correct lighting
+                linearCorrectLighting = false;
+                renderer.toneMapping = THREE.NoToneMapping;
+                renderer.toneMappingExposure = 1.0;
+                
+                rayPlateSystem = null;
+                progressiveRenderBuffer.clear();
+                
+                console.log('✅ Ray tracing system reset to normal render mode');
+            }
+        }
+
+        // Add ray tracing update to main animation loop
+        const originalAnimate = animate;
+        animate = function() {
+            // Ray tracing solid render update
+            if (rayTracingMode) {
+                updateRayTracingSolidification();
+                
+                // Visual feedback in ray tracing mode
+                if (rayPlateSystem && Math.random() < 0.1) {
+                    const progress = (rayPlateSystem.convergence * 100).toFixed(1);
+                    document.getElementById('phase').textContent = `${progress}% SOLID`;
+                }
+            }
+            
+            // Call original animation function
+            originalAnimate();
+        };
+
+        console.log('⚡ Ray Tracing Solid Render System loaded');
+        console.log('🎯 Ready for 729-dimensional quantum ray plates');
+    </script>
+
+    <!-- Preset Management Modal -->
+    <div id="presetModal">
+        <h3>Quantum State Presets</h3>
+        <div id="presetList"></div>
+        <button onclick="hidePresetList()" style="margin-top: 10px;">Close</button>
+    </div>
+
+    <!-- Note Taking Overlay -->
+    <div id="noteOverlay" class="note-overlay">
+        <h4>Add Note</h4>
+        <textarea id="noteText" placeholder="Enter quantum state note..."></textarea>
+        <div style="margin-top: 5px;">
+            <button onclick="saveNote()">Save Note</button>
+            <button onclick="hideNoteOverlay()">Cancel</button>
+        </div>
+    </div>
+</body>
+</html>
