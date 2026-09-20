@@ -70,10 +70,19 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
                        leak_lambda: float | None = None,
                        input_gain: float | None = None,
                        norm_mode: str | None = None,
-                       bridge_seed: int | None = None):
+                       bridge_seed: int | None = None,
+                       num_steps: int | None = None,
+                       perturb_at: int | None = None,
+                       perturb_stream: str | None = None):
     """Main entry. Params via function args for sweep compatibility (no sidecar).
 
     bridge_seed: 729-bridge init seed (default 42, the R.3 record seed).
+    num_steps:   long-horizon override (11.5 stress runs); rebuilds the streams.
+    perturb_at / perturb_stream: A.2-style perturbation — at step index
+                 perturb_at of stream perturb_stream ("A"/"B"), inject
+                 eps = randn * (0.15 * rms) into the reservoir state
+                 (post-update, pre-telemetry).
+
     Higher math (pole, spectral radius bounds, MC theory) is in RESERVOIR_SYMBOLIC.wl.
     """
     import torch
@@ -84,6 +93,12 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
     global BRIDGE_SEED
     if bridge_seed is not None:
         BRIDGE_SEED = int(bridge_seed)
+
+    global NUM_STEPS, STREAM_A, STREAM_B
+    if num_steps is not None:
+        NUM_STEPS = int(num_steps)
+        STREAM_A = [0x55, 0xAA] * (NUM_STEPS // 2)
+        STREAM_B = [0x55, 0xAA, 0xFF, 0x00] * (NUM_STEPS // 4)
 
     device = torch.device("cpu")
     t_start = time.monotonic()
@@ -338,6 +353,10 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
             inp  = encode_byte(byte)
             mesh = mesh_forward(inp)
             x    = reservoir_update(x, mesh, inp)
+            if perturb_at is not None and label == perturb_stream and tau == int(perturb_at):
+                # A.2-style perturbation (11.5 recovery probes)
+                eps = torch.randn_like(x) * (0.15 * float(x.square().mean().sqrt().item()))
+                x = x + eps
             recs.append({"tau": tau, "stream": label, "byte": byte, "telemetry": _telemetry(x)})
         return x, recs
 
@@ -487,6 +506,22 @@ def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lam
         input_gain=input_gain,
         norm_mode=norm_mode,
         bridge_seed=bridge_seed,
+    )
+
+
+def run_probe_stress(carry_beta=None, input_gain=None, leak_lambda=None,
+                     norm_mode=None, num_steps=None, perturb_at=None,
+                     perturb_stream=None, bridge_seed=42):
+    """11.5 stress entry: long horizon + A.2-style perturbation (in-process, no RPC)."""
+    return _epoch2_brain_impl(
+        carry_beta=carry_beta,
+        leak_lambda=leak_lambda,
+        input_gain=input_gain,
+        norm_mode=norm_mode,
+        bridge_seed=bridge_seed,
+        num_steps=num_steps,
+        perturb_at=perturb_at,
+        perturb_stream=perturb_stream,
     )
 
 

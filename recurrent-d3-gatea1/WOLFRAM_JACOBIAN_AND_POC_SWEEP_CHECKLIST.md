@@ -252,6 +252,36 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
       until an explicit pin step. No implementation until the security model is
       written down and reviewed; nothing here touches the public IPFS network.
 
+  - [ ] 11.10 VLIW stagger analysis (AFTER 11.5, BEFORE 11.6)
+    Composing arms with different latency profiles (d3's 1.3625 drive norm vs
+    epoch2_brain/tph) in a binaural readout must be checked for pipeline
+    hazards / ordering dependencies that the stress test cannot catch. Input:
+    11.5's empirical long-horizon trajectories (timing characterization).
+    Goal post: a written hazard analysis (data hazards, ordering deps,
+    stagger schedule) consumed by the 11.6 interface design.
+
+  - [ ] 11.11 Orphan framework analysis (runs in PARALLEL with 11.5; read-only)
+    Track computational nodes unreachable from any downstream consumer;
+    formally document which components are orphaned-BY-DESIGN (deferred: the
+    dead-zone ladders, gate_b2 legacy, d3 variant) vs ACCIDENTALLY
+    disconnected. Prevents the 11.9 branches from accumulating silent dead
+    code. Deliverable: research/ORPHAN_ANALYSIS_*.md, committed + versioned.
+
+  - [ ] 11.12 Lean 4 formalization capstone (draft statements NOW, proofs after 11.5)
+    Theorems worth machine-checking via Mathlib (ContractingWith, lipschitzWith,
+    inner_product_geometry; PhysLean/TorchLean for the physics-adjacent parts):
+    (T1) Contraction -> fading memory: rho(J) = |p| < 1 implies the leaky
+         reservoir's state influence decays geometrically (Banach fixed point
+         on the state map).
+    (T2) Seed-stability: measured spread < 0.2% across bridge seeds implies
+         the memory excess over the linear ceiling is architectural rather
+         than stochastic.
+    (T3) Drive-state separation lemma: when mesh_in has NO state dependency,
+         ||W||_op acts on the drive only and the state Jacobian is
+         ((1-lambda) + lambda*beta) I — the R.3b derivation, machine-checked.
+    The proofs constitute the 11.8 research-note capstone required before any
+    irreversible interface step. Draft: research/LEAN4_THEOREM_STATEMENTS_DRAFT.md.
+
 ## Quick Reference – Report Keys That Must Be Present
 
 ```
