@@ -289,8 +289,8 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
     land together with their corridor target wiring (orphan class stays empty
     by construction).
 
-  - [ ] 11.12 Lean 4 formalization capstone (draft statements NOW, proofs after 11.5)
-    Theorems worth machine-checking via Mathlib (ContractingWith, lipschitzWith,
+  - [ ] 11.12 Lean 4 formalization capstone (statements SCAFFOLDED, proofs pending)
+    Theorems machine-checked via Mathlib (ContractingWith, lipschitzWith,
     inner_product_geometry; PhysLean/TorchLean for the physics-adjacent parts):
     (T1) Contraction -> fading memory: rho(J) = |p| < 1 implies the leaky
          reservoir's state influence decays geometrically (Banach fixed point
@@ -303,6 +303,15 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
          ((1-lambda) + lambda*beta) I — the R.3b derivation, machine-checked.
     The proofs constitute the 11.8 research-note capstone required before any
     irreversible interface step. Draft: research/LEAN4_THEOREM_STATEMENTS_DRAFT.md.
+    STATUS 2026-09-20: T3 scaffolded in vessel-production/SoftwareSystemModel/
+    SoftwareSystemModel/Reservoir/T3DriveStateSeparation.lean (statement-level
+    with sorry: reservoirStep_dist, meshNorm_invisible_to_stateMap,
+    reservoirStep_contracting, fading_memory, separation_preserved + concrete
+    Arm=EuclideanSpace ℝ (Fin 729), tphFloor=0.158, epoch2BrainFloor=0.001).
+    STRUCTURAL DECISION: separation statements carry a PER-ARM floor
+    parameter δ (never a global floor — vacuous for tph, unnaturally tight
+    for epoch2_brain). Build requires the pinned toolchain + Mathlib v4.33.1;
+    statement-elaboration build attempted from the local olean cache.
 
 ## Quick Reference – Report Keys That Must Be Present
 

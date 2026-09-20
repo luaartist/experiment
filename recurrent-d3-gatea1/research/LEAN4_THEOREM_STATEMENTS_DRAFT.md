@@ -69,6 +69,16 @@ T3 (pure algebra + operator norm facts) → T1a (direct from T3's contraction)
 bridge-Lipschitz lemma; do last, or state it as a hypothesis with the
 empirical evidence attached).
 
+## Structural decision (2026-09-20): T3 carries a PER-ARM floor parameter
+T3's separation statements are parameterized by δ_arm, NOT a global floor:
+the abstract theorem holds for all δ > 0, with per-arm instantiations
+(epoch2_brain δ ≈ 1e-4-scale separation; tph δ = 0.158 perturbation trough).
+A uniform floor would be vacuous for tph and unnaturally tight for
+epoch2_brain. The Lean scaffold (SoftwareSystemModel/Reservoir/
+T3DriveStateSeparation.lean) takes δ as an explicit hypothesis of the
+separation statements; concrete instantiations land as `sorry`-free lemmas
+once the abstract proofs are done.
+
 ## Evidence cross-references
 - R.3b derivation + verdicts: `RESERVOIR_SYMBOLIC.wl` (R.3/R.3b blocks),
   `springboard/runs/reservoir_sweeps/R3B_WOLFRAM_DERIVATION_20260920.txt`.
