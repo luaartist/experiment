@@ -36,13 +36,23 @@ After run, inspect:
 - `gate_a1` must be PASS.
 
 ## Sweep Runner
+
+Corridor sweeps use explicit function args (no sidecar) and land per-run (`result_<run_id>.json`) + CSV in `springboard/runs/reservoir_sweeps/`:
+
 ```bash
-python3 experiment/recurrent-d3-gatea1/sweep_reservoir_gate_b2.py
+cd /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1
+
+# 19-point |p| corridor (same grid for d3 / epoch2_brain / tph / qstep targets)
+python3 -m modal run sweep_reservoir_corridor.py
+python3 -m modal run sweep_reservoir_corridor.py --target epoch2_brain
+python3 -m modal run sweep_reservoir_corridor.py --target tph
+python3 -m modal run sweep_reservoir_corridor.py --target qstep
+
+# Single-cell verification
+python3 -m modal run sweep_reservoir_corridor.py --smoke
 ```
 
-- Edits the grid in the script.
-- It writes `active_reservoir_params.json` for each combo, launches Modal, collects results into `springboard/runs/reservoir_sweeps/sweep_matrix_*.json`.
-- Keep the grid small on first passes (H100 time).
+Every row carries `mesh_w_op_norm`; feed (β, λ, g, w_op) per cell into `RESERVOIR_SYMBOLIC.wl` for the true ρ and safe-region check per arm.
 
 ## Wolfram Symbolic Verification (both tracks)
 
@@ -82,7 +92,18 @@ Stability: |p| < 1
 DC gain: H(1) = g_in / (1 - β)
 Decay time constant ≈ 1 / (1 - |p|)
 
-Active baseline (β=0.35, λ=0.35, g_in=0.60) → |p| = 0.7725 (inside the recommended 0.75-0.92 corridor).
+Active baseline (β=0.35, λ=0.35, g_in=0.60) → carry-only |p| = 0.7725 (inside the recommended 0.75-0.92 corridor).
+
+### Jacobian Bound (Wolfram-owned; Python measures the inputs)
+
+The corridor sweep measures `mesh_w_op_norm` (||W||_op) per run; the bound, safe region, and hyperbolic boundary live in `RESERVOIR_SYMBOLIC.wl`:
+
+```
+ρ ≤ β(1-λ) + (1-β)·g·||W||_op
+```
+
+With the baseline cell (β=0.35, λ=0.35, g=0.60, ||W||=1): ρ ≤ 0.7725 + 0.65·0.35·0.60·1 = 0.7725 + 0.1365 = 0.9090 (still under 1).
+With ||W||_op > 1 the drive term grows and the safe region shrinks hyperbolically; the boundary `λ > 0.4 - 0.4/β` (for ||W||_op=1) is evaluated in Wolfram, not Python.
 
 ### Bifurcation / Topology Results (from user-provided analysis)
 Topology | ρ | Terminal RMS (t=200) | Regime
@@ -106,6 +127,18 @@ Poles in Corridor (excerpt):
 
 Recommended operating band: |p| ∈ [0.75, 0.92] while keeping Gate A.1 (finite + 0.5 ≤ RMS ≤ 3.0 + entropy < 0.9 log(729)).
 
+Example cells at g=0.60 with the drive term (1-β)·g·||W|| included (Wolfram-computed; carrying the old carry-only |p| for reference):
+
+| cell (β, λ) | carry-only |p| | ρ ≤ (β(1-λ))+((1-β)·g·‖W‖), ‖W‖=1 | ‖W‖=2 |
+|---|---|---|---|
+| (0.35, 0.35) baseline | 0.7725 | 0.9090 | 1.0455 → OUT |
+| (0.65, 0.65) | 0.7725 | 0.8455 | 0.9185 |
+| (0.75, 0.65) | 0.8375 | 0.8775 | 0.9175 |
+| (0.65, 0.35) | 0.8775 | 0.9235 | 0.9695 |
+| (0.15, 0.10) | 0.9150 | 0.9660 | 1.0170 → OUT |
+
+Read the table correctly: with ‖W‖_op=1 the baseline is in-corridor by the measured bound (0.9090 < 1), and once the arm's measured norm exceeds 1 the same cell can leave the corridor — which is why `w_op_norm` must be measured per arm (Epoch 2, TPH, trees, qstep drive the mesh differently). This table is computed in Wolfram (`RESERVOIR_SYMBOLIC.wl`), repeated here for convenience.
+
 The file `recovery/epoch2-identity-and-spectral-provenance/VERIFY_PORTER_THOMAS.wl` is for the separate Epoch2 PT verification.
 
 ## Next Technically Possible Steps (while preserving read-only on Epoch2)
@@ -115,8 +148,19 @@ The file `recovery/epoch2-identity-and-spectral-provenance/VERIFY_PORTER_THOMAS.
 4. Add a small local (CPU) harness that replays the reservoir equations on synthetic trajectories to quickly iterate gains before Modal runs.
 5. When a good (carry, leak, norm) triple is found, freeze it with a SHA of the sidecar + result and reference it from the main recovery ledger.
 
+## Epoch 2 as the Wide Arm (current architecture)
+As of the pivot, `modal_d3_recurrent_loop.py` loads the **real Epoch 2 master** (`quantum_epoch2_master.pt` / `quantum_epoch_2.pt` from the `Epoch_2` volume) as the core wide representation:
+
+- 20 QuantumBlocks (1536d, 12 heads, quantum_proj 7d per block)
+- consciousness_dims / f_switch_controller present in the checkpoint (used for fidelity even if side-tapped)
+- Documented coordination adapter: Linear(1536, 729) with small-normal init — this is an explicit, auditable bridge to the 729-state Quantum Mesh / reservoir. It is **NOT** the old stitched/BitLinear arithmetic head and is not claimed to be trained Epoch 2 output math.
+
+The old TPH + `stitched_native_head` path is retained only for diagnostics / legacy comparisons.
+
+This means the recurrent experiment now owns a real forward pass through the 733M-scale Epoch 2 blocks inside the brain loop (trees → Epoch2 → mesh → leaky reservoir → B.1 separation).
+
 ## Relation to Epoch2 Forensic Track
-This recurrent/reservoir work is completely separate from the Epoch2 binding audit (recovery/epoch2-identity-and-spectral-provenance/). The latter remains strictly read-only; no weights from quantum_epoch2_master.pt are used here.
+Forensics (Porter-Thomas, spectral, key manifest) live in `springboard/recovery/epoch2-identity-and-spectral-provenance/`. The D3 loop now consumes the same master weights for live forward passes while the forensic notebooks remain the source of truth for identity and statistical properties.
 
 ## Quick Local Sanity (no Modal)
 ```python

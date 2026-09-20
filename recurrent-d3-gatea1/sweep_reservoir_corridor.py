@@ -29,6 +29,10 @@ Corrections vs. the original draft (kept for auditability):
   - @modal.concurrent intentionally NOT used: one input per container;
     Modal container pooling + the launcher's per-container component cache
     give warm reuse without GIL contention on the Python tree loops.
+
+  mesh_w_op_norm is REQUIRED on every row: it is the measured ||W||_op input
+  to the Jacobian bound  ρ ≤ β(1-λ) + (1-β)·g·||W||_op  derived and evaluated
+  in RESERVOIR_SYMBOLIC.wl. Python measures; Wolfram owns the bound.
 """
 import csv
 import json
@@ -60,6 +64,9 @@ image = (modal.Image.debian_slim(python_version="3.11")
          .pip_install("torch==2.4.1", "numpy==1.26.4", "safetensors==0.4.5",
                       "transformers==4.44.2", "requests==2.32.0")
          .add_local_file("modal_d3_recurrent_loop.py", "/root/modal_d3_recurrent_loop.py", copy=True)
+         .add_local_file("modal_epoch2_brain_forward.py", "/root/modal_epoch2_brain_forward.py", copy=True)
+         .add_local_file("poc_tph_forward.py", "/root/poc_tph_forward.py", copy=True)
+         .add_local_file("poc_quantum_step_forward.py", "/root/poc_quantum_step_forward.py", copy=True)
          .add_local_file("stitched_native_head.py", "/root/stitched_native_head.py", copy=True)
          .add_local_file("active_reservoir_params.json", "/root/active_reservoir_params.json", copy=True)
          .add_local_dir("Grok_Research_Tool/typesafe_addons", "/root/typesafe_addons", copy=True)
@@ -107,32 +114,70 @@ def _sf(v):
 )
 def run_point(params: dict) -> dict:
     """
-    One corridor point. CPU + RAM only. Failure-tolerant: an exception is
-    returned as an error row, never raised through .map() — a broken point
-    is data, not a crashed sweep.
+    One corridor point. CPU + RAM only. Failure-tolerant.
+    Supports 'target' in params: 'd3' (default, Epoch2 via main harness) or 'epoch2_brain' (POC-1 standalone).
     """
     base = {
         "carry_beta": params["carry_beta"],
         "leak_lambda": params["leak_lambda"],
         "input_gain": params["input_gain"],
         "pole": round((1 - params["leak_lambda"]) + params["leak_lambda"] * params["carry_beta"], 4),
+        "target": params.get("target", "d3"),
     }
     try:
         import sys
         sys.path.insert(0, "/root")
-        import modal_d3_recurrent_loop as d3
-
-        result = d3.run_b1_probe_with_explicit_params(
-            carry_beta=params["carry_beta"],
-            input_gain=params["input_gain"],
-            leak_lambda=params["leak_lambda"],
-            norm_mode="rms_only",
-            injection_point="mesh_direct",
-        )
+        target = params.get("target", "d3")
+        if target == "epoch2_brain":
+            import modal_epoch2_brain_forward as poc
+            result = poc.run_b1_probe_with_explicit_params(
+                carry_beta=params["carry_beta"],
+                input_gain=params["input_gain"],
+                leak_lambda=params["leak_lambda"],
+                norm_mode="rms_only",
+            )
+        elif target == "tph":
+            import poc_tph_forward as poc
+            result = poc.run_b1_probe_with_explicit_params(
+                carry_beta=params["carry_beta"],
+                input_gain=params["input_gain"],
+                leak_lambda=params["leak_lambda"],
+                norm_mode="rms_only",
+            )
+        elif target == "qstep":
+            import poc_quantum_step_forward as poc
+            result = poc.run_b1_probe_with_explicit_params(
+                carry_beta=params["carry_beta"],
+                input_gain=params["input_gain"],
+                leak_lambda=params["leak_lambda"],
+                norm_mode="rms_only",
+            )
+        else:
+            import modal_d3_recurrent_loop as d3
+            result = d3.run_b1_probe_with_explicit_params(
+                carry_beta=params["carry_beta"],
+                input_gain=params["input_gain"],
+                leak_lambda=params["leak_lambda"],
+                norm_mode="rms_only",
+                injection_point="mesh_direct",
+            )
         steps = result.get("steps", [])
-        last_tel = steps[-1].get("telemetry", {}) if steps else {}
+        last_step = steps[-1] if steps and isinstance(steps[-1], dict) else {}
+        last_tel = last_step.get("telemetry") or {}
+        # Robust extraction (checklist 5.1): D3/POC shape is
+        # steps[-1]["telemetry"]["rms"]; legacy flat fallbacks keep old
+        # reports loadable by the same code path.
+        last_rms = last_tel.get("rms")
+        if last_rms is None:
+            last_rms = last_step.get("rms", result.get("last_rms"))
         fmd = result.get("fading_memory_diagnostics", {})
         b1 = result.get("b1", {})
+        # w_op_norm: measured spectral norm of the mesh transform seen by this arm.
+        # Required for the correct Jacobian bound ρ ≤ β(1-λ) + (1-β)·g·w_op  (RESERVOIR_SYMBOLIC.wl).
+        # Python measures only; the bound and hyperbolic region are computed in Wolfram.
+        w_op = result.get("mesh_w_op_norm", 1.0)
+        if not isinstance(w_op, (int, float)):
+            w_op = 1.0
         return {
             **base,
             "run_id": result.get("run_id"),
@@ -143,10 +188,11 @@ def run_point(params: dict) -> dict:
             "lag1_cosine_mean": _sf(fmd.get("lag1_cosine_mean")),
             "mc_lag1": _sf(fmd.get("memory_capacity_lag_1")),
             "mc_lag4": _sf(fmd.get("memory_capacity_lag_4")),
-            "last_rms": _sf(last_tel.get("rms")),
+            "last_rms": _sf(last_rms),
             "elapsed_s": _sf(result.get("elapsed_s")),
             "gpu": result.get("gpu"),
             "params_source": result.get("params_source"),
+            "mesh_w_op_norm": _sf(w_op),
             "error": "",
         }
     except Exception:
@@ -155,56 +201,61 @@ def run_point(params: dict) -> dict:
                 "final_separation": None, "mean_separation": None,
                 "lag1_cosine_mean": None, "mc_lag1": None, "mc_lag4": None,
                 "last_rms": None, "elapsed_s": None, "gpu": None,
-                "params_source": None, "error": traceback.format_exc()[-1200:]}
+                "params_source": None, "mesh_w_op_norm": None,
+                "error": traceback.format_exc()[-1200:]}
 
 
 @app.local_entrypoint()
-def main(smoke: bool = False):
+def main(smoke: bool = False, target: str = "d3"):
+    """
+    target:
+      "d3"          - main harness (Epoch 2 wide arm via modal_d3_recurrent_loop)
+      "epoch2_brain" - POC-1 standalone (modal_epoch2_brain_forward.py)
+      "tph"          - POC-2 (poc_tph_forward.py)
+      "qstep"        - POC-3 (poc_quantum_step_forward.py)
+    """
     if smoke or os.environ.get("CORRIDOR_SMOKE") == "1":
-        # Verification point: CARRY_BETA=0.50 (the demanded spot-check value),
-        # run through the function-args path on CPU.
         grid = [(0.50, 0.35, 0.60)]
         print("SMOKE MODE: single verification point at carry_beta=0.50")
     else:
         grid = CORRIDOR_GRID
 
     param_list = [
-        {"carry_beta": c, "leak_lambda": l, "input_gain": g}
+        {"carry_beta": c, "leak_lambda": l, "input_gain": g, "target": target}
         for (c, l, g) in grid
     ]
 
-    print(f"Launching {len(param_list)} corridor point(s) on Modal CPU containers...")
+    print(f"Launching {len(param_list)} corridor point(s) on Modal CPU (target={target})...")
 
-    # Parallel map — Modal provisions up to max_containers=10 simultaneously
     results = list(run_point.map(param_list))
 
-    # Sort by pole magnitude for readability
     results.sort(key=lambda r: (r["pole"], r["carry_beta"]))
 
-    # Write CSV + JSON matrix (absolute paths under springboard)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    tag = "corridor_smoke" if len(param_list) == 1 else "corridor_19pt"
+    tag = f"corridor_{target}_smoke" if len(param_list) == 1 else f"corridor_{target}_19pt"
     out_csv = OUT_DIR / f"{tag}_{ts}.csv"
     out_json = OUT_DIR / f"{tag}_{ts}.json"
-    fields = ["run_id", "pole", "carry_beta", "leak_lambda", "input_gain", "norm_mode",
+    fields = ["run_id", "pole", "carry_beta", "leak_lambda", "input_gain", "norm_mode", "target",
               "gate_a1", "final_separation", "mean_separation", "lag1_cosine_mean",
-              "mc_lag1", "mc_lag4", "last_rms", "elapsed_s", "gpu", "params_source", "error"]
+              "mc_lag1", "mc_lag4", "last_rms", "mesh_w_op_norm", "elapsed_s", "gpu", "params_source", "error"]
     with open(out_csv, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(results)
     with open(out_json, "w") as f:
         json.dump({"sweep": tag, "generated_at": datetime.now(timezone.utc).isoformat(),
-                   "grid": [list(t) for t in grid], "results": results}, f, indent=2)
+                   "target": target, "grid": [list(t) for t in grid], "results": results}, f, indent=2)
 
     print(f"\nResults written to {out_csv}\n")
-    print(f"{'|p|':>6} | {'carry':>6} | {'leak':>5} | {'sep_final':>10} | {'mc_lag1':>8} | {'gate_a1'}")
-    print("-" * 78)
+    print(f"{'|p|':>6} | {'carry':>6} | {'leak':>5} | {'w_op':>6} | {'sep_final':>10} | {'mc_lag1':>8} | {'gate_a1'}")
+    print("-" * 88)
     for r in results:
         sep = r.get("final_separation")
         mcl = r.get("mc_lag1")
+        wop = r.get("mesh_w_op_norm")
         sep_s = f"{sep:.5f}" if isinstance(sep, float) else str(sep)
         mcl_s = f"{mcl:.4f}" if isinstance(mcl, float) else str(mcl)
+        wop_s = f"{wop:.4f}" if isinstance(wop, float) else str(wop)
         print(f"{r['pole']:>6.4f} | {r['carry_beta']:>6.2f} | {r['leak_lambda']:>5.2f} | "
-              f"{sep_s:>10} | {mcl_s:>8} | {r['gate_a1']}")
+              f"{wop_s:>6} | {sep_s:>10} | {mcl_s:>8} | {r['gate_a1']}")
 

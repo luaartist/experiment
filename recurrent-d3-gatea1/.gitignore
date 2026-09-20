@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.backup
+*.backup.*
+run.log
+tmp/
+springboard/runs/
+*.pt
+*.safetensors
+.DS_Store

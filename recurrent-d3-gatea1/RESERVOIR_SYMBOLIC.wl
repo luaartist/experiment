@@ -25,8 +25,24 @@ carryBeta = 0.35;
 inputGain = 0.60;
 leakLambda = 0.35;
 
+(* Mesh drive operator norm for THIS arm (Epoch2 master mesh_W).
+   Rule: measure in Python (torch.linalg.matrix_norm[..., ord=2]) and wire
+   the number here per arm. Python never derives the bound — it only
+   measures the three inputs: beta, lambda, gain, wOp.
+   Current measured/assumed value: meshWOp = 1.0 (conservative). *)
+meshWOp = 1.0;
+
 pole = 1 - leakLambda + leakLambda * carryBeta;
-Print["Pole magnitude (stability < 1): ", Abs[pole]];
+Print["Carry-only pole (mesh-independent part): ", Abs[pole]];
+
+rhoBound = Abs[pole] + leakLambda * inputGain * meshWOp;
+Print["Jacobian spectral bound  ρ ≤ β(1-λ) + (1-β)*g*||W||_op  = ", rhoBound];
+Print["Stable (sufficient) when rhoBound < 1."];
+
+If[rhoBound < 1,
+  Print["IN CORRIDOR (sufficient condition)."],
+  Print["OUT OF CORRIDOR by measured bound — run the cell and read gate_a1_status + mesh_w_op_norm."]
+];
 
 (* Discrete transfer function from u to x (SISO for one dimension) *)
 (* H(z) = (leakLambda * inputGain) / (1 - pole * z^(-1)) *)

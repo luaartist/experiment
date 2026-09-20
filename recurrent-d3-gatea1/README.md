@@ -1,6 +1,14 @@
 # Experiment: recurrent-d3-gatea1
 
-This directory contains the `modal_d3_recurrent_loop.py` script (D3 multi-step recurrent execution on Modal with TPH + Stitched 729-Head + Quantum Mesh) plus Gate A.1 tests and the new **reservoir fading-memory tuning layer** (Gate A.4 / B.2).
+This directory contains the `modal_d3_recurrent_loop.py` script (D3 multi-step recurrent execution on Modal with **real Epoch 2 (Model_5 / quantum_epoch2_master.pt) as the wide arm** + Quantum Mesh + leaky reservoir) plus Gate A.1 tests and the reservoir fading-memory tuning layer (Gate A.4 / B.2).
+
+**Core architecture (as of this pivot):**
+- Tree/Bridge (400-tree ensemble → 729 drive)
+- Epoch2WideArm: real 20-block 1536d QuantumEnhancedTransformer forward (blocks, ln_f, quantum_proj side taps) + documented 1536→729 coordination adapter (small-normal bridge, **NOT** the old stitched/BitLinear arithmetic head)
+- Quantum Mesh (instance.0.variant.0.layer.0.*) for 729-state coordination
+- Leaky reservoir (Gate A.4/B.2) with rms_only norm, lag-k diagnostics, B.1 byte-stream separation probe
+
+The old TPH + stitched_native_head path is now diagnostic/legacy only. Real Epoch 2 math is the owned wide arm for the brain concept.
 
 ## Reservoir Fading-Memory Upgrade (current focus)
 
@@ -28,10 +36,8 @@ Core functions added:
 - `apply_reservoir_norm(x, mode, target_rms)` — `rms_only` (or `unnormalized`) to preserve variance.
 - `compute_fading_memory_diagnostics(trajectory_history, input_history)` — lag-1 cosine + proxy memory capacity (lags 1-4).
 
-**Symbolic (Wolfram) view** (from `RESERVOIR_SYMBOLIC.wl`, run 2026-09-19):
-Pole p = (1-λ) + λ·β
-H(z) = λ·g_in / (1 - p z^{-1})
-Target corridor: |p| ≈ 0.75–0.92 (long memory without violating Gate A.1 RMS/entropy).
+**Symbolic (Wolfram) view** (from `RESERVOIR_SYMBOLIC.wl` — higher math lives there, not in Python):
+Jacobian bound  ρ ≤ β(1-λ) + (1-β)·g·||W||_op, measured per arm via `mesh_w_op_norm` reported on every run. The old carry-only pole p = (1-λ) + λ·β is the mesh-independent part of the full bound.
 
 Current baseline (0.35, 0.35) → |p| = 0.7725 (inside corridor).
 Example poles from the run:
@@ -78,20 +84,24 @@ Key fields to watch:
 
 ## Sweeps
 
-Edit `active_reservoir_params.json` (or the four constants at the top of the script) then re-run.
+Corridor sweep (explicit function args, no sidecar): `sweep_reservoir_corridor.py`.
 
-Recommended first grid (from symbolic analysis, |p| corridor 0.75-0.92):
-CARRY_BETA ∈ {0.06, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75}
-LEAK_LAMBDA ∈ {0.10, 0.20, 0.35, 0.50, 0.65, 0.80}
-INPUT_GAIN ∈ {0.15, 0.40, 0.60, 0.80}
-NORM_MODE ∈ {"rms_only", "standard_norm"}
+```bash
+cd /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1
 
-Example sidecar for a point:
-```json
-{"CARRY_BETA": 0.55, "LEAK_LAMBDA": 0.35, "INPUT_GAIN": 0.60, "NORM_MODE": "rms_only", "INJECTION_POINT": "mesh_direct"}
+# 19-point |p| corridor on the D3 harness (RMS/devices as configured)
+python3 -m modal run sweep_reservoir_corridor.py
+
+# One-point verification at CARRY_BETA=0.50
+python3 -m modal run sweep_reservoir_corridor.py --smoke
+
+# Other targets (same grid + schema: POC-1 epoch2_brain, POC-2 tph, POC-3 qstep)
+python3 -m modal run sweep_reservoir_corridor.py --target epoch2_brain
+python3 -m modal run sweep_reservoir_corridor.py --target tph
+python3 -m modal run sweep_reservoir_corridor.py --target qstep
 ```
 
-A simple sweep runner skeleton lives in the Perplexity-style directive in the chat history (writes the sidecar then calls modal run in a loop and collects metrics).
+Results: `springboard/runs/reservoir_sweeps/corridor_<target>_*.csv` — every row carries `mesh_w_op_norm`, which is the per-arm input the Jacobian bound in `RESERVOIR_SYMBOLIC.wl` consumes.
 
 ## Jev / TypeSafe addons integration
 

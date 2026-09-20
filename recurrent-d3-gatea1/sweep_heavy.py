@@ -9,6 +9,10 @@ Usage:  python3 sweep_heavy.py [--dry-run] [--concurrency N] [--timeout S]
 CONCURRENCY NOTE — keep --concurrency 1: parallel points race on the shared
 sidecar (baked into the Modal image at build time) and run_experiment is
 deployed with max_containers=1.
+
+Reference pattern for new work (checklist 6.3): sweep_reservoir_corridor.py
+passes params as function args on CPU containers — no sidecar, no bake race.
+This script is retained for the sidecar-driven D3 harness path only.
 """
 import argparse, csv, json, re, subprocess, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -37,7 +41,7 @@ for c in CARRY_VALS:
 
 CSV_FIELDS = ["run_id","CARRY_BETA","INPUT_GAIN","LEAK_LAMBDA","NORM_MODE",
               "gate_a1_status","final_separation","mean_separation",
-              "lag1_cosine_mean","max_rms","max_entropy","any_nonfinite",
+              "lag1_cosine_mean","mesh_w_op_norm","max_rms","max_entropy","any_nonfinite",
               "elapsed_s","error"]
 
 def _init_csv():
@@ -78,6 +82,7 @@ def _parse(report_path, params):
         "final_separation": b1.get("final_separation",""),
         "mean_separation":  b1.get("mean_separation",""),
         "lag1_cosine_mean": fmd.get("lag1_cosine_mean",""),
+        "mesh_w_op_norm":   d.get("mesh_w_op_norm",""),
         "max_rms":          max(rms_v) if rms_v else "",
         "max_entropy":      max(ent_v) if ent_v else "",
         "any_nonfinite":    not all(fin_v),

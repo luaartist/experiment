@@ -16,6 +16,10 @@ CONCURRENCY NOTE — two things gate parallel points:
      image at build time (add_local_file copy=True). Parallel writers race on it.
   2. run_experiment is deployed with max_containers=1.
   Keep --concurrency 1 until the launcher accepts per-call params.
+
+  Reference pattern for new work (checklist 6.3): sweep_reservoir_corridor.py
+  passes params as function args on CPU containers — no sidecar, no bake race.
+  This script is retained for the sidecar-driven D3 harness path only.
 """
 import argparse, csv, json, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -75,6 +79,7 @@ CSV_FIELDS = [
     "final_separation", "mean_separation",
     "lag1_cosine_mean",
     "mc_lag1", "mc_lag2", "mc_lag3", "mc_lag4",
+    "mesh_w_op_norm",
     "max_rms", "max_entropy", "any_nonfinite",
     "elapsed_s", "error",
 ]
@@ -138,6 +143,7 @@ def _parse_report(report_path: Path, axis: str, axis_val, params: dict) -> dict:
         "mc_lag2":          fmd.get("memory_capacity_lag_2", ""),
         "mc_lag3":          fmd.get("memory_capacity_lag_3", ""),
         "mc_lag4":          fmd.get("memory_capacity_lag_4", ""),
+        "mesh_w_op_norm":   d.get("mesh_w_op_norm", ""),
         "max_rms":          max(rms_vals)     if rms_vals     else "",
         "max_entropy":      max(entropy_vals) if entropy_vals else "",
         "any_nonfinite":    not all(finite_vals),

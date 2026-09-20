@@ -187,3 +187,19 @@ High lag1 + finite + RMS in band is the target before full Modal runs.
 - All symbolic + numeric evidence captured.
 - Patch + sweep tooling + docs complete.
 - Ready for user to launch the Modal baseline and sweep.
+
+## Update 2026-09-20 — Jacobian bound & model-line POC sweep checklist
+
+The Wolfram Jacobian analysis showed the corridor was tracking only the linear
+carry term. The full sufficient bound is
+
+```
+ρ ≤ β(1-λ) + (1-β)·g·||W||_op
+```
+
+and is owned by `RESERVOIR_SYMBOLIC.wl`; Python measures
+(β, λ, g, mesh_w_op_norm) per arm and never derives bounds. The integration
+plan (POC-1/2/3 schema unification, corridor sweep with explicit function
+args, per-arm `mesh_w_op_norm` on every report/CSV row, docs) is tracked in
+`WOLFRAM_JACOBIAN_AND_POC_SWEEP_CHECKLIST.md` — that file is the single
+source of truth for this pass.

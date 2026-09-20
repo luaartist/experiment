@@ -16,6 +16,10 @@ It reads back from the consolidated result files written by main():
   (and the per-run directory report)
 
 This is intentionally simple and auditable; it does not mutate source except the sidecar json.
+
+Reference pattern for new work (checklist 6.3): sweep_reservoir_corridor.py passes
+params as function args on CPU containers — no sidecar, no bake race. This legacy
+sidecar-driven script is retained for the D3 harness path only.
 """
 
 import itertools
@@ -99,6 +103,7 @@ def run_one_config(cfg: dict, idx: int, total: int):
             "mean_separation": b1.get("mean_separation"),
             "gate_a1": gate,
             "fading_memory": fading,
+            "mesh_w_op_norm": result.get("mesh_w_op_norm", 1.0),
             "last_rms": None
         }
         # Try to pull a last RMS from steps if present

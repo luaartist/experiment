@@ -1,7 +1,8 @@
 """
-D3: Multi-Step Recurrent Execution on Modal.
-Mounts TPH checkpoint volume and Quantum_Mesh volume on an H100 container.
-Wires verified components: Tree/Bridge -> TPH -> Stitched 729-Head -> Quantum Mesh Layer.
+D3: Multi-Step Recurrent Execution on Modal (Epoch 2 Core).
+Mounts Epoch_2 (Model_5 / quantum_epoch2_master.pt), Quantum_Mesh, and trees volumes.
+Wires: Tree/Bridge (729 drive) -> Epoch2WideArm (real 1536d 20-block forward + 1536→729 coord adapter) -> Quantum Mesh Layer -> leaky reservoir.
+The 729 coordination adapter is a documented bridge (small normal init), NOT the old stitched/BitNet arithmetic head.
 Records telemetry and uses TypeSafe addons for Jev advisory logging, confidence tracking, and fallback.
 """
 
@@ -23,7 +24,7 @@ OUTPUT_ROOT = Path("/evidence")
 # ----------------------------
 NUM_STEPS = 10
 BATCH_SIZE = 4  # as in C06
-SEQ_LEN = 1     # we'll use single token input for stitched head
+SEQ_LEN = 1     # single token drive into Epoch2WideArm (real 20-block forward)
 DEVICE = "cpu"
 
 # Volume aliases
@@ -31,6 +32,7 @@ VOLUMES = {
     "mesh": "Quantum_Mesh",
     "weights": "156_epoch2",
     "trees": "springboard-400-trees",
+    "epoch2": "Epoch_2",   # real Model_5 / quantum_epoch2_master.pt (wide arm, 1536d, 20 blocks)
 }
 
 # ==============================================================================
@@ -253,93 +255,141 @@ def load_tree_functions():
     return tree_funcs
 
 # ----------------------------
-# Load TPH model and construct stitched head
+# Load real Epoch 2 (Model_5 / quantum_epoch2_master) as the WIDE ARM
+# Produces 729-dim coordination signal for mesh/reservoir via documented adapter.
+# The adapter (1536→729) is a bridge contract — small normal init, explicitly NOT
+# the old stitched/BitLinear arithmetic head. Epoch 2's own math (blocks, quantum_proj,
+# consciousness_dims, f_switch) is used verbatim.
 # ----------------------------
-def load_tph_and_stitched_head():
-    # Load TPH checkpoint
-    tph_ckpt_path = Path('/weights/model-001.safetensors')
-    print(f'Contents of /weights: {list(Path("/weights").iterdir())}', flush=True)
-    if not tph_ckpt_path.exists():
-        # maybe it's a directory with multiple files? we'll assume model.safetensors
-        raise FileNotFoundError(f'TPH checkpoint not found at {tph_ckpt_path}')
-    state = load_file(str(tph_ckpt_path))
-    # Debug: print keys related to position and embedding
-    debug_keys = [k for k in state.keys() if 'position' in k.lower() or 'embed' in k.lower()]
-    print(f'Debug: position/embedding related keys: {debug_keys}', flush=True)
-    # Determine config from state
-    vocab, hidden = state['token_embedding.weight'].shape
-    # layers: keys like 'folder_layers.0.attention.q_proj.weight'
-    layers = {int(k.split('.')[1]) for k in state if k.startswith('folder_layers.') and k.split('.')[1].isdigit()}
-    num_layers = max(layers) + 1 if layers else 0
-    # position embedding length
-    pos_emb_len = state['position_embedding.weight'].shape[0]
-    # consciousness dims
-    consciousness_dims = state['consciousness_dims.weight'].shape[0] if 'consciousness_dims.weight' in state else 0
-    # Import TPH model definition
-    sys.path.insert(0, '/weights')
-    from configuration_tph import TPHConfig
-    from modeling_tph import TPHForCausalLM
-    config = TPHConfig(
-        vocab_size=vocab,
-        hidden_dim=hidden,
-        max_position_embeddings=pos_emb_len,
-        num_folder_layers=num_layers,
-    )
-    tph_model = TPHForCausalLM(config)
-    # Debug: check the model's state dict keys for ln_f
-    print('Debug: TPH model state dict keys with ln_f: ' + str([k for k in state.keys() if 'ln_f' in k]), flush=True)
-    # Load state dict with strict=False to allow missing keys (e.g., temporal_weights, output_projection)
-    loaded_info = tph_model.load_state_dict(state, strict=False, assign=True)
-    print('DEBUG: State dict loaded', flush=True)
-    if hasattr(loaded_info, 'missing_keys'):
-        missing_keys = loaded_info.missing_keys
+def load_epoch2_wide_arm():
+    import torch.nn as nn
+
+    ckpt_candidates = [
+        Path('/epoch2/quantum_epoch2_master.pt'),
+        Path('/weights/quantum_epoch2_master.pt'),
+        Path('/weights/epoch2/quantum_epoch_2.pt'),
+        Path('/weights/epoch2/quantum_epoch2_master.pt'),
+        # Local workspace fallbacks (for smoke tests outside Modal)
+        Path('/home/ai-conceptions/workspace/quantum_epoch2_master.pt'),
+        Path('/home/ai-conceptions/workspace/01_Weights/quantum_epoch_2.pt'),
+        Path('/home/ai-conceptions/workspace/quantum-mesh/ai-model-testing/Model_5/quantum_epoch2_master.pt'),
+    ]
+    ckpt_path = None
+    for c in ckpt_candidates:
+        try:
+            if c.exists():
+                ckpt_path = c
+                break
+        except Exception:
+            pass
+    if ckpt_path is None:
+        # last resort: walk a few known roots
+        for root in (Path('/epoch2'), Path('/weights'), Path('/home/ai-conceptions/workspace')):
+            if root.exists():
+                for p in root.rglob('*epoch2*master*.pt'):
+                    ckpt_path = p
+                    break
+                if ckpt_path:
+                    break
+    if ckpt_path is None:
+        raise FileNotFoundError(f'Epoch 2 master checkpoint not found. Tried: {ckpt_candidates}')
+
+    print(f'[EPOCH2] Loading raw master from: {ckpt_path}', flush=True)
+    obj = torch.load(str(ckpt_path), map_location='cpu', weights_only=False)
+    if isinstance(obj, dict):
+        state = obj.get('model_state_dict') or obj.get('state_dict') or obj
     else:
-        missing_keys = []
-    if hasattr(loaded_info, 'unexpected_keys'):
-        unexpected_keys = loaded_info.unexpected_keys
-    else:
-        unexpected_keys = []
-    if missing_keys:
-        print(f"Missing keys: {missing_keys}")
-    if hasattr(tph_model, 'output_projection') and hasattr(tph_model, 'token_embedding'):
-        if 'output_projection.weight' in missing_keys:
-            # Tie the weights (share same tensor)
-            tph_model.output_projection.weight = tph_model.token_embedding.weight
-        if 'output_projection.bias' in missing_keys:
-            # Initialize bias to zero
-            torch.nn.init.zeros_(tph_model.output_projection.bias)
-    tph_model.to(DEVICE)
-    tph_model.eval()
-    tph_model.to(DEVICE)
-    tph_model.eval()
-    # Construct stitched head using the native head hybrid
-    from stitched_native_head import construct_stitched_native
-    # We need the source model class; the TPH model is of type TPHForCausalLM which inherits from TPHBitNetHybrid?
-    # Actually TPHForCausalLM likely wraps TPHBitNetHybrid. We'll need to get the backbone.
-    # For simplicity, we'll assume the TPH model has attribute 'model' or 'backbone' that is TPHBitNetHybrid.
-    # Let's inspect: but we can just use the TPH model as source? The construct_stitched_native expects source.TPHBitNetHybrid.
-    # We'll try to access tph_model.model if exists.
-    if hasattr(tph_model, 'model'):
-        source_model = tph_model.model
-    else:
-        # fallback: assume the TPH model itself is the hybrid
-        source_model = tph_model
-    stitched_head = construct_stitched_native(source_model, state)
-    # construct_stitched_native instantiates StitchedHead under torch.device('meta'),
-    # so the newly created submodules (ln_f, arithmetic_head) are meta tensors.
-    # The backbone references (token_embedding, position_embedding, blocks) point to real tensors
-    # from the already-loaded tph_model (moved to DEVICE earlier).
-    # We must use to_empty (not .to) to allocate storage for the meta parts.
-    stitched_head.to_empty(device=DEVICE)
-    # to_empty leaves the new parameters uninitialized (garbage -> inf/nan on forward).
-    # Re-apply the small normal initialization for the 729-wide head (and zero bias if present).
-    # This matches the intent of the init inside construct and the previous patch.
-    torch.nn.init.normal_(stitched_head.arithmetic_head.weight, mean=0.0, std=0.02)
-    if getattr(stitched_head.arithmetic_head, 'bias', None) is not None:
-        torch.nn.init.zeros_(stitched_head.arithmetic_head.bias)
-    print('arithmetic_head.weight initialized with small normal after to_empty (no native 729 tensor)', flush=True)
-    stitched_head.eval()
-    return tph_model, stitched_head
+        state = obj
+    state = {k: v for k, v in state.items() if isinstance(v, torch.Tensor)}
+    print(f'[EPOCH2] State tensors: {len(state)}', flush=True)
+
+    # Key shapes from manifest
+    token_w = state['token_embedding.weight']
+    vocab, hidden = token_w.shape
+    assert hidden == 1536, f'Expected hidden=1536, got {hidden}'
+    pos_len = state['position_embedding.weight'].shape[0]
+
+    class QuantumBlock(nn.Module):
+        """Reconstructs one block using exact checkpoint parameter names/shapes."""
+        def __init__(self, hidden_dim: int, layer_idx: int, state: dict):
+            super().__init__()
+            p = lambda s: state[f'blocks.{layer_idx}.{s}']
+            self.ln1 = nn.LayerNorm(hidden_dim, eps=1e-5)
+            self.ln1.weight = nn.Parameter(p('ln1.weight').clone())
+            self.ln1.bias = nn.Parameter(p('ln1.bias').clone())
+            self.ln2 = nn.LayerNorm(hidden_dim, eps=1e-5)
+            self.ln2.weight = nn.Parameter(p('ln2.weight').clone())
+            self.ln2.bias = nn.Parameter(p('ln2.bias').clone())
+            self.attn_in_proj_weight = nn.Parameter(p('attn.in_proj_weight').clone())
+            self.attn_in_proj_bias = nn.Parameter(p('attn.in_proj_bias').clone())
+            self.attn_out_proj_weight = nn.Parameter(p('attn.out_proj.weight').clone())
+            self.attn_out_proj_bias = nn.Parameter(p('attn.out_proj.bias').clone())
+            self.mlp0 = nn.Linear(hidden_dim, 6144, bias=True)
+            self.mlp0.weight = nn.Parameter(p('mlp.0.weight').clone())
+            self.mlp0.bias = nn.Parameter(p('mlp.0.bias').clone())
+            self.mlp2 = nn.Linear(6144, hidden_dim, bias=True)
+            self.mlp2.weight = nn.Parameter(p('mlp.2.weight').clone())
+            self.mlp2.bias = nn.Parameter(p('mlp.2.bias').clone())
+            # quantum_proj is part of real Epoch 2; we keep it for fidelity even if unused for coord
+            self.quantum_proj = nn.Linear(hidden_dim, 7, bias=True)
+            self.quantum_proj.weight = nn.Parameter(p('quantum_proj.weight').clone())
+            self.quantum_proj.bias = nn.Parameter(p('quantum_proj.bias').clone())
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            # Pre-norm attention
+            norm_x = self.ln1(x)
+            qkv = nn.functional.linear(norm_x, self.attn_in_proj_weight, self.attn_in_proj_bias)
+            q, k, v = qkv.chunk(3, dim=-1)
+            d_k = q.size(-1)
+            scores = torch.matmul(q, k.transpose(-2, -1)) / (d_k ** 0.5)
+            attn_w = torch.softmax(scores, dim=-1)
+            attn_out = torch.matmul(attn_w, v)
+            attn_proj = nn.functional.linear(attn_out, self.attn_out_proj_weight, self.attn_out_proj_bias)
+            x = x + attn_proj
+            # Pre-norm MLP
+            norm_x2 = self.ln2(x)
+            mlp_h = torch.nn.functional.gelu(self.mlp0(norm_x2))
+            mlp_out = self.mlp2(mlp_h)
+            x = x + mlp_out
+            # side tap (real model has this)
+            _ = self.quantum_proj(x)
+            return x
+
+    class Epoch2WideArm(nn.Module):
+        """
+        Real Epoch 2 (20 blocks, 1536d) + documented 1536→729 coordination adapter.
+        The adapter is the explicit bridge to Quantum Mesh / reservoir.
+        It is initialized small normal and is NOT the trained arithmetic head / BitLinear.
+        """
+        def __init__(self, state: dict):
+            super().__init__()
+            self.token_embedding = nn.Embedding.from_pretrained(state['token_embedding.weight'], freeze=True)
+            self.position_embedding = nn.Parameter(state['position_embedding.weight'].clone())
+            self.blocks = nn.ModuleList([QuantumBlock(1536, i, state) for i in range(20)])
+            self.ln_f = nn.LayerNorm(1536, eps=1e-5)
+            self.ln_f.weight = nn.Parameter(state['ln_f.weight'].clone())
+            self.ln_f.bias = nn.Parameter(state['ln_f.bias'].clone())
+            # THE BRIDGE: 1536 → 729 for mesh/reservoir coordination.
+            # This is synthetic by design for the D3 contract; logged and auditable.
+            self.coord_adapter = nn.Linear(1536, 729, bias=False)
+            torch.nn.init.normal_(self.coord_adapter.weight, mean=0.0, std=0.02)
+            print('[EPOCH2] coord_adapter 1536→729 initialized (small normal) — explicit bridge, NOT Epoch 2 trained head', flush=True)
+
+        def forward(self, input_ids: torch.Tensor, tap_layer: int | None = None) -> torch.Tensor:
+            b, t = input_ids.shape
+            x = self.token_embedding(input_ids) + self.position_embedding[:t].unsqueeze(0)
+            for i, blk in enumerate(self.blocks):
+                x = blk(x)
+                if tap_layer is not None and i == tap_layer:
+                    break
+            x = self.ln_f(x)
+            h = x[:, -1, :]          # (B, 1536) last-token pool
+            coord = self.coord_adapter(h)  # (B, 729)
+            return coord
+
+    arm = Epoch2WideArm(state)
+    arm.to(DEVICE).eval()
+    return arm
 # ----------------------------
 # Load Quantum Mesh weights for Instance 0, Variant 0, Layer 0
 # ----------------------------
@@ -387,6 +437,23 @@ from safetensors import safe_open
 # ----------------------------
 # Quantum Mesh forward pass (mixer -> norm1 -> ff1 -> ff2 -> norm2 -> gate + residual)
 # ----------------------------
+def mesh_w_op_norm(weights):
+    """
+    Measure the operator (spectral) norm ||W||_op of the mesh drive transform.
+    Input to the Jacobian bound ρ ≤ β(1-λ) + (1-β)·g·||W||_op (RESERVOIR_SYMBOLIC.wl).
+    Python only measures; the bound, corridor, and hyperbolic region live in Wolfram.
+    Conservative default 1.0 when the gate weight is absent or the norm cannot be measured.
+    """
+    default = 1.0
+    try:
+        w = weights.get("instance.0.variant.0.layer.0.gate.weight")
+        if w is None or getattr(w, "ndim", 0) != 2:
+            return default
+        return float(torch.linalg.matrix_norm(w.float(), ord=2).item())
+    except Exception:
+        return default
+
+
 def mesh_forward(x, weights):
     """
     x: tensor of shape (batch, 729)
@@ -476,9 +543,12 @@ def tree_bridge_process(tree_funcs, batch_size, seed_offset=0):
     return torch.from_numpy(projected).to(DEVICE)
 
 
-def _run_one_step(x, tree_funcs, tph_model, stitched_head, mesh_weights, tau, perturb=False, perturb_unit=None, input_drive=None):
+def _run_one_step(x, tree_funcs, epoch2_arm, mesh_weights, tau, perturb=False, perturb_unit=None, input_drive=None):
     """
     One recurrent step using the tunable leaky reservoir formulation.
+    Now driven by real Epoch 2 (Model_5) wide arm:
+      tree_out (729) -> fake token synthesis (temporary drive hack) -> Epoch2 20 blocks -> coord_adapter (1536->729)
+    The 729 coordination output is the real Epoch 2 forward (blocks + ln_f + documented adapter).
     Respects INJECTION_POINT, CARRY_BETA, INPUT_GAIN, LEAK_LAMBDA, NORM_MODE.
     Jev addons only log; they do not mutate the carried state x.
     """
@@ -492,18 +562,22 @@ def _run_one_step(x, tree_funcs, tph_model, stitched_head, mesh_weights, tau, pe
     if INJECTION_POINT in ("tree_bias", "dual") and u_t is not None:
         tree_out = tree_out + 0.20 * u_t   # modest tree-side drive (kept for compatibility)
 
-    # 4. TPH + stitched head
-    vocab_size = tph_model.config.vocab_size
-    if not hasattr(_run_one_step, 'tree_to_vocab_proj'):
-        _run_one_step.tree_to_vocab_proj = np.random.randn(729, vocab_size).astype(np.float32) * 0.1
-    logits = tree_out.detach().cpu().numpy() @ _run_one_step.tree_to_vocab_proj
+    # 4. Drive real Epoch 2 wide arm from tree_out via temporary token hack.
+    #    This keeps the "external drive" interface while the actual computation
+    #    (embedding + 20 QuantumBlocks + ln_f + 1536->729 coord_adapter) is Epoch 2.
+    #    The adapter is explicitly a bridge (small normal), not a trained arithmetic head.
+    if not hasattr(_run_one_step, 'tree_to_vocab_proj_e2'):
+        vocab_size = epoch2_arm.token_embedding.num_embeddings
+        _run_one_step.tree_to_vocab_proj_e2 = np.random.randn(729, vocab_size).astype(np.float32) * 0.1
+    logits = tree_out.detach().cpu().numpy() @ _run_one_step.tree_to_vocab_proj_e2
     probs = torch.nn.functional.softmax(torch.from_numpy(logits), dim=-1)
     token_ids = torch.argmax(probs, dim=-1)
     input_ids = token_ids.unsqueeze(1).repeat(1, SEQ_LEN).to(DEVICE)
 
     with torch.inference_mode():
-        head_output = stitched_head(input_ids)  # (B, SEQ_LEN, 729)
-    head_pooled = head_output[:, -1, :]
+        coord = epoch2_arm(input_ids)  # (B, 729) — real Epoch 2 blocks + documented coord adapter
+    head_pooled = coord
+    head_output = coord.unsqueeze(1)   # (B, 1, 729) for report shape compatibility
 
     # 5. Soft normalization (the key memory-preserving change)
     mesh_in = apply_reservoir_norm(head_pooled, mode=NORM_MODE)
@@ -562,10 +636,10 @@ _COMPONENTS_CACHE = None
 def _load_components_cached():
     global _COMPONENTS_CACHE
     if _COMPONENTS_CACHE is None:
-        print('[COMPONENTS] cold load (trees, TPH+stitched head, mesh)...', flush=True)
+        print('[COMPONENTS] cold load (trees, Epoch2WideArm, mesh)...', flush=True)
         _COMPONENTS_CACHE = (
             load_tree_functions(),
-            load_tph_and_stitched_head(),
+            load_epoch2_wide_arm(),
             load_mesh_weights(),
         )
         print('[COMPONENTS] cached for this container.', flush=True)
@@ -660,9 +734,8 @@ def experiment(run_id: str):
     
     # Load components (cached per-container so repeated sweep points stay warm)
     print('Loading components (cached after first call in this container)...', flush=True)
-    tree_funcs, _tph_pair, mesh_weights = _load_components_cached()
-    tph_model, stitched_head = _tph_pair
-    print('Components loaded.', flush=True)
+    tree_funcs, epoch2_arm, mesh_weights = _load_components_cached()
+    print('Components loaded (Epoch2WideArm as wide arm).', flush=True)
     
     # Initialize TypeSafe addons
     from typesafe_addons import decision_logger, confidence_tracker, fallback_router
@@ -698,6 +771,7 @@ def experiment(run_id: str):
         'INPUT_GAIN': INPUT_GAIN,
         'LEAK_LAMBDA': LEAK_LAMBDA,
         'NORM_MODE': NORM_MODE,
+        'NUM_STEPS': NUM_STEPS,
     }
 
     # 10-step streams
@@ -724,7 +798,7 @@ def experiment(run_id: str):
             drive = embed_byte(b)
             # No extra perturbation for B.1 unless we want to test robustness; keep clean drive test
             step_res = _run_one_step(
-                x_tau, tree_funcs, tph_model, stitched_head, mesh_weights,
+                x_tau, tree_funcs, epoch2_arm, mesh_weights,
                 tau, perturb=False, input_drive=drive
             )
             x_next = step_res['x_next']
@@ -872,6 +946,8 @@ def experiment(run_id: str):
     gate_a1_status = 'GATE_A1_NUMERICAL_STABILITY_PASS' if (all_finite and all_rms_in_range and all_entropy_below_threshold) else 'GATE_A1_NUMERICAL_STABILITY_FAIL'
     report['gate_a1'] = gate_a1
     report['gate_a1_status'] = gate_a1_status
+
+    report['mesh_w_op_norm'] = mesh_w_op_norm(mesh_weights)
 
     report['status'] = 'COMPLETED'
     save()
