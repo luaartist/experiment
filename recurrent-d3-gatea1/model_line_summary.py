@@ -22,6 +22,11 @@ in "w_op_applied" and "w_op_source" so downstream Wolfram re-evaluation can
 distinguish measured from defaulted rows.
 
 Usage:  python3 model_line_summary.py
+
+ARTIFACT POLICY: this script never deletes or overwrites inputs. It reads
+every corridor_*.csv at the top of runs/reservoir_sweeps/ (superseded sets
+live in archive/superseded/, excluded from this glob by design) and rewrites
+only its own model_line_summary.json output.
 """
 import csv
 import json

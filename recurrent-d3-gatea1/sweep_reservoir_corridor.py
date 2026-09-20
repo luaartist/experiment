@@ -33,6 +33,10 @@ Corrections vs. the original draft (kept for auditability):
   mesh_w_op_norm is REQUIRED on every row: it is the measured ||W||_op input
   to the Jacobian bound  ρ ≤ β(1-λ) + (1-β)·g·||W||_op  derived and evaluated
   in RESERVOIR_SYMBOLIC.wl. Python measures; Wolfram owns the bound.
+
+  ARTIFACT POLICY: nothing is ever deleted. When a newer run supersedes an
+  artifact set, move it to runs/reservoir_sweeps/archive/superseded/ (it
+  stays in git and the working tree); raw logs go to archive/logs_*/.
 """
 import csv
 import json
