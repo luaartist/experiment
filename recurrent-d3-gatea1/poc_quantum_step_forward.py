@@ -217,8 +217,9 @@ def run_poc_quantum_step(carry_beta=None, leak_lambda=None, input_gain=None, nor
 def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lambda=None,
                                        norm_mode=None, injection_point=None, run_id=None):
     # injection_point/run_id accepted for sweep-driver parity; qstep arm is mesh_direct + container run_id.
-    return run_poc_quantum_step(carry_beta=carry_beta, leak_lambda=leak_lambda,
-                                input_gain=input_gain, norm_mode=norm_mode)
+    # .fn executes the body in-process inside the sweep container (no RPC back to Modal).
+    return run_poc_quantum_step.fn(carry_beta=carry_beta, leak_lambda=leak_lambda,
+                                   input_gain=input_gain, norm_mode=norm_mode)
 
 
 @app.local_entrypoint()

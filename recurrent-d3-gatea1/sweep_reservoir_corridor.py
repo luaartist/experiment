@@ -49,15 +49,25 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 app = modal.App("reservoir-corridor-sweep")
 
-# Real volume names (verified via `modal volume list`)
-VOLUMES = {
-    "mesh": "Quantum_Mesh",
-    "weights": "156_epoch2",
-    "trees": "springboard-400-trees",
+# Real volume names (verified via `modal volume list`). Mounts are PER-TARGET:
+# the arms read different paths and they conflict if merged (tph wants /weights
+# = 156_epoch2 while epoch2_brain wants /weights/epoch2 = Epoch_2; /springboard
+# is Quantum_PT for tph/qstep; qstep reads /pt = Quantum_PT).
+VOL_EPOCH2 = modal.Volume.from_name("Epoch_2", create_if_missing=False)
+VOL_MESH   = modal.Volume.from_name("Quantum_Mesh", create_if_missing=False)
+VOL_PT     = modal.Volume.from_name("Quantum_PT", create_if_missing=False)
+VOL_TREES  = modal.Volume.from_name("springboard-400-trees", create_if_missing=False)
+VOL_156    = modal.Volume.from_name("156_epoch2", create_if_missing=False)
+
+TARGET_VOLUMES = {
+    "d3":           {"/mesh": VOL_MESH, "/weights": VOL_156,
+                     "/trees": VOL_TREES, "/evidence": VOL_PT},
+    "epoch2_brain": {"/weights/epoch2": VOL_EPOCH2, "/weights/mesh": VOL_MESH,
+                     "/weights/pt": VOL_PT, "/weights/trees": VOL_TREES,
+                     "/springboard": VOL_PT},
+    "tph":          {"/weights": VOL_156, "/mesh": VOL_MESH, "/springboard": VOL_PT},
+    "qstep":        {"/pt": VOL_PT, "/springboard": VOL_PT},
 }
-volumes = {f"/{alias}": modal.Volume.from_name(name, create_if_missing=False)
-           for alias, name in VOLUMES.items()}
-volumes["/evidence"] = modal.Volume.from_name("Quantum_PT", create_if_missing=False)
 
 # Same pins as the verified launcher image (no einops — launcher never needed it)
 image = (modal.Image.debian_slim(python_version="3.11")
@@ -103,19 +113,10 @@ def _sf(v):
     return v
 
 
-@app.function(
-    image=image,
-    cpu=4.0,
-    memory=16384,
-    timeout=900,
-    max_containers=10,
-    retries=0,
-    volumes=volumes,
-)
-def run_point(params: dict) -> dict:
+def _run_point_body(params: dict) -> dict:
     """
     One corridor point. CPU + RAM only. Failure-tolerant.
-    Supports 'target' in params: 'd3' (default, Epoch2 via main harness) or 'epoch2_brain' (POC-1 standalone).
+    Executed in-process inside a per-target container (see wrappers below).
     """
     base = {
         "carry_beta": params["carry_beta"],
@@ -205,6 +206,48 @@ def run_point(params: dict) -> dict:
                 "error": traceback.format_exc()[-1200:]}
 
 
+# Per-target Modal functions: mounts must match what each arm's body reads
+# (see TARGET_VOLUMES). All share the same image and the failure-tolerant body.
+@app.function(
+    image=image, cpu=4.0, memory=16384, timeout=900, max_containers=10, retries=0,
+    volumes=TARGET_VOLUMES["d3"],
+)
+def run_point_d3(params: dict) -> dict:
+    return _run_point_body(params)
+
+
+@app.function(
+    image=image, cpu=4.0, memory=16384, timeout=900, max_containers=10, retries=0,
+    volumes=TARGET_VOLUMES["epoch2_brain"],
+)
+def run_point_epoch2_brain(params: dict) -> dict:
+    return _run_point_body(params)
+
+
+@app.function(
+    image=image, cpu=4.0, memory=16384, timeout=900, max_containers=10, retries=0,
+    volumes=TARGET_VOLUMES["tph"],
+)
+def run_point_tph(params: dict) -> dict:
+    return _run_point_body(params)
+
+
+@app.function(
+    image=image, cpu=2.0, memory=8192, timeout=600, max_containers=10, retries=0,
+    volumes=TARGET_VOLUMES["qstep"],
+)
+def run_point_qstep(params: dict) -> dict:
+    return _run_point_body(params)
+
+
+TARGET_FNS = {
+    "d3": run_point_d3,
+    "epoch2_brain": run_point_epoch2_brain,
+    "tph": run_point_tph,
+    "qstep": run_point_qstep,
+}
+
+
 @app.local_entrypoint()
 def main(smoke: bool = False, target: str = "d3"):
     """
@@ -227,7 +270,7 @@ def main(smoke: bool = False, target: str = "d3"):
 
     print(f"Launching {len(param_list)} corridor point(s) on Modal CPU (target={target})...")
 
-    results = list(run_point.map(param_list))
+    results = list(TARGET_FNS[target].map(param_list))
 
     results.sort(key=lambda r: (r["pole"], r["carry_beta"]))
 

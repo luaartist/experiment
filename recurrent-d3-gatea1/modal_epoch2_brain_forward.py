@@ -29,7 +29,9 @@ VOL_EPOCH2   = modal.Volume.from_name("Epoch_2")
 VOL_MESH     = modal.Volume.from_name("Quantum_Mesh")
 VOL_PT       = modal.Volume.from_name("Quantum_PT")
 VOL_TREES    = modal.Volume.from_name("springboard-400-trees")
-VOL_SPRING   = modal.Volume.from_name("springboard-vol")
+# Account has no "springboard-vol"; report artifacts land in the Quantum_PT
+# evidence volume — same policy as the tph/qstep POCs.
+VOL_SPRING   = modal.Volume.from_name("Quantum_PT")
 
 # CPU tier: this arm is Python + CPU torch end to end (tree/embedding math,
 # identical reservoir harness). No GPU requirement — keep cost near zero.
@@ -465,10 +467,12 @@ def run_b1_probe_with_explicit_params(carry_beta=None, input_gain=None, leak_lam
     Sets params from args (bypasses sidecar) and runs the probe.
     Returns the report dict.
     """
-    # The decorated function accepts the params directly.
-    # When this module is imported inside a Modal container (CPU sweep), calling the function
-    # will execute the body with the overrides.
-    return run_epoch2_brain(
+    # .fn bypasses the Modal Function proxy: inside a container (CPU sweep)
+    # this executes the function body in-process against the mounted volumes
+    # instead of attempting an RPC back to Modal (which raises
+    # TypeError: 'Function' object is not callable). The local entrypoint
+    # keeps using run_epoch2_brain.remote().
+    return run_epoch2_brain.fn(
         carry_beta=carry_beta,
         leak_lambda=leak_lambda,
         input_gain=input_gain,
