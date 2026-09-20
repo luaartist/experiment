@@ -60,7 +60,10 @@ VOL_TREES  = modal.Volume.from_name("springboard-400-trees", create_if_missing=F
 VOL_156    = modal.Volume.from_name("156_epoch2", create_if_missing=False)
 
 TARGET_VOLUMES = {
-    "d3":           {"/mesh": VOL_MESH, "/weights": VOL_156,
+    # d3 harness (post-pivot: Epoch 2 wide arm) reads /epoch2/quantum_epoch2_master.pt,
+    # /mesh (Quantum Mesh), /trees (400-tree module); /weights kept for the rglob
+    # fallback root, /evidence for durable outputs.
+    "d3":           {"/epoch2": VOL_EPOCH2, "/mesh": VOL_MESH, "/weights": VOL_156,
                      "/trees": VOL_TREES, "/evidence": VOL_PT},
     "epoch2_brain": {"/weights/epoch2": VOL_EPOCH2, "/weights/mesh": VOL_MESH,
                      "/weights/trees": VOL_TREES, "/springboard": VOL_PT},

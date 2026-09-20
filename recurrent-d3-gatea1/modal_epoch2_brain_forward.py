@@ -176,6 +176,8 @@ def _epoch2_brain_impl(carry_beta: float | None = None,
                 self.ln_f = nn.LayerNorm(1536, eps=1e-5)
                 self.ln_f.weight = nn.Parameter(st["ln_f.weight"].clone())
                 self.ln_f.bias = nn.Parameter(st["ln_f.bias"].clone())
+                # Fixed-seed bridge init for reproducibility (R.3 formal record).
+                torch.manual_seed(42)
                 self.coord_adapter = nn.Linear(1536, 729, bias=False)
                 torch.nn.init.normal_(self.coord_adapter.weight, mean=0.0, std=0.02)
 

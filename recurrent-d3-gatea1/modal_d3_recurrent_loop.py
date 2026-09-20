@@ -371,6 +371,8 @@ def load_epoch2_wide_arm():
             self.ln_f.bias = nn.Parameter(state['ln_f.bias'].clone())
             # THE BRIDGE: 1536 → 729 for mesh/reservoir coordination.
             # This is synthetic by design for the D3 contract; logged and auditable.
+            # Fixed-seed bridge init for reproducibility (R.3 formal record).
+            torch.manual_seed(42)
             self.coord_adapter = nn.Linear(1536, 729, bias=False)
             torch.nn.init.normal_(self.coord_adapter.weight, mean=0.0, std=0.02)
             print('[EPOCH2] coord_adapter 1536→729 initialized (small normal) — explicit bridge, NOT Epoch 2 trained head', flush=True)
@@ -637,6 +639,15 @@ def _load_components_cached():
     global _COMPONENTS_CACHE
     if _COMPONENTS_CACHE is None:
         print('[COMPONENTS] cold load (trees, Epoch2WideArm, mesh)...', flush=True)
+        # Deterministic component loading (R.3 formal record): trees, adapter,
+        # and byte-drive draw from RNG at load time; seed all generators before
+        # the cold load so re-runs are bit-identical.
+        import random as _random
+        import numpy as _np
+        import torch as _torch
+        _random.seed(42)
+        _np.random.seed(42)
+        _torch.manual_seed(42)
         _COMPONENTS_CACHE = (
             load_tree_functions(),
             load_epoch2_wide_arm(),

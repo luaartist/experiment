@@ -91,7 +91,8 @@ def _poc_tph_impl(carry_beta: float | None = None,
     report["tph_hidden"] = hidden
     report["tph_keys"] = len(tph_model.state_dict())
 
-    # 729 bridge (documented, small init)
+    # 729 bridge (documented, small init; fixed seed for reproducibility — R.3)
+    torch.manual_seed(42)
     proj = nn.Linear(hidden, 729, bias=False).to(device)
     torch.nn.init.normal_(proj.weight, 0.0, 0.02)
     proj.eval()

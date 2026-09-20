@@ -79,6 +79,8 @@ def _poc_quantum_step_impl(carry_beta=None, leak_lambda=None, input_gain=None, n
             hidden_guess = v.shape[1]
             break
 
+    # Fixed-seed bridge init for reproducibility (R.3 formal record).
+    torch.manual_seed(42)
     proj = nn.Linear(hidden_guess, 729, bias=False).to(device)
     torch.nn.init.normal_(proj.weight, 0.0, 0.02)
     proj.eval()
