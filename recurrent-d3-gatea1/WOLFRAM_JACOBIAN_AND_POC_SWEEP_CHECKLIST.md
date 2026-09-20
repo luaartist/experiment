@@ -303,21 +303,26 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
          ((1-lambda) + lambda*beta) I — the R.3b derivation, machine-checked.
     The proofs constitute the 11.8 research-note capstone required before any
     irreversible interface step. Draft: research/LEAN4_THEOREM_STATEMENTS_DRAFT.md.
-    STATUS 2026-09-20 (updated): T3 scaffold ELABORATED — `lake build
-    SoftwareSystemModel.Reservoir.T3DriveStateSeparation` completed
-    successfully (8931 jobs) on toolchain v4.35.0-rc2 + Mathlib v4.35.0-rc2,
-    with only the five expected `sorry` warnings. All statements type-check:
-    reservoirStep_dist, meshNorm_invisible_to_stateMap,
-    reservoirStep_contracting, fading_memory, separation_preserved, plus
-    Arm/tphFloor/epoch2BrainFloor. CORRECTION on the record: the earlier
-    build failures were NOT a v4.35 parser change — the original scaffold
-    used the math lambda symbol as a binder name, which is a reserved Lean
-    keyword in every Lean 4 version (my bug; that committed version never
-    compiled). Fixed by the lam rename + reservoirIterate zero-case fix
-    (vessel-production 6266939). Proof work (replacing the sorries) is the
-    remaining 11.12 work, in the order T3a → T3b → T1a → T1-MC → T2.
-    STRUCTURAL DECISION stands: separation statements carry a PER-ARM floor
-    parameter δ.
+    STATUS 2026-09-20 (final, proofs): FOUR OF FIVE THEOREMS PROVED, machine-
+    checked on Lean v4.35.0-rc2 + Mathlib v4.35.0-rc2 (vessel-production
+    c8d96c8 + 1acde25; build green with exactly one sorry):
+    - reservoirStep_dist (T3a): PROVED — pole-scaling identity, drive-free.
+    - meshNorm_invisible_to_stateMap: PROVED — two-line rw from T3a.
+    - reservoirStep_contracting (T3b): PROVED — Mathlib ground truth:
+      ContractingWith K f := K < 1 ∧ LipschitzWith K f (conjunction, that
+      order); restated with K := Real.toNNReal |pole|; hlam₁ : lam < 1 now
+      explicit in the signature (leak ∈ (0,1) was the implicit assumption).
+    - fading_memory (T1a): PROVED — induction on t; the 17 ≈ ln(0.25)/ln(0.92)
+      empirical anchor is now backed by a machine-checked geometric bound.
+    - separation_preserved: SORRY RETAINED DELIBERATELY — the named open
+      obligation pending the 11.8(c) task-floor confirmation (0.158 must be
+      shown to discriminate the binaural classes before the per-arm δ
+      instantiation is promoted to a proof obligation).
+    CORRECTION on the record (from the statement phase): the original build
+    failures were my bug — the scaffold used the lambda symbol as a binder
+    name (a reserved Lean keyword); not a v4.35 parser change.
+    Proof order remaining: T1-MC (ceiling contrapositive) → T2 (bridge-
+    Lipschitz) → separation_preserved once 11.8(c) lands.
 
 ## Quick Reference – Report Keys That Must Be Present
 
