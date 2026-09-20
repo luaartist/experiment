@@ -1,0 +1,153 @@
+✓ Initialized. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-VRLbIkKIxwqxSdIJ6I9HNe
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/modal_d3_recur
+│   rent_loop.py
+├── 🔨 Created mount stitched_native_head.py
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/Grok_Research_
+│   Tool/typesafe_addons
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/models
+└── 🔨 Created function run_experiment.
+DURABLE_RUN_DIRECTORY=/home/ai-conceptions/workspace/springboard/runs/recurrent_d3/20260919T002204Z_30d13f1c
+Loading tree functions...
+Checking if path exists: True
+Path size: 97054705
+Found 400 tree functions
+Loading TPH model and stitched head...
+Contents of /weights: [PosixPath('/weights/01_base_checkpoints'), PosixPath('/weights/02_frozen_head_small_curriculum'), PosixPath('/weights/03_unfrozen_blocks_small_curriculum'), PosixPath('/weights/04_frozen_head_large_curriculum'), PosixPath('/weights/05_training_scripts'), PosixPath('/weights/06_evaluation_framework'), PosixPath('/weights/README.md'), PosixPath('/weights/__pycache__'), PosixPath('/weights/configuration_tph.py'), PosixPath('/weights/hybrid_model.py'), PosixPath('/weights/manifest.json'), PosixPath('/weights/model-001.safetensors'), PosixPath('/weights/model.py'), PosixPath('/weights/model.safetensors'), PosixPath('/weights/modeling_tph.py'), PosixPath('/weights/stitched_model.safetensors'), PosixPath('/weights/submission.py'), PosixPath('/weights/swarm_adapters.pt'), PosixPath('/weights/swarm_adapters_52digits.pt')]
+Debug: position/embedding related keys: ['position_embedding.weight', 'token_embedding.weight']
+Debug: TPH model state dict keys with ln_f: ['ln_f.bias', 'ln_f.weight']
+DEBUG: State dict loaded
+Missing keys: ['position_embedding', 'temporal_weights', 'output_projection.weight', 'output_projection.bias']
+Loading Quantum Mesh weights...
+Components loaded.
+START step 0
+Traceback (most recent call last):
+Stopping app - uncaught exception raised locally: RuntimeError('mat1 and mat2 shapes cannot be multiplied (4x1536 and 50000x1536)').
+  File "/pkg/modal/_runtime/container_io_manager.py", line 945, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 225, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_d3_recurrent_loop.py", line 550, in run_experiment
+    return experiment(run_id)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/modal_d3_recurrent_loop.py", line 398, in experiment
+    head_output = stitched_head(input_ids)  # (B, SEQ_LEN, 729)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/stitched_native_head.py", line 53, in forward
+    return self.arithmetic_head(self.ln_f(x))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1553, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1562, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 117, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (4x1536 and 50000x1536)
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/modal_d3_recur │
+│ rent_loop.py:567 in main                                                     │
+│                                                                              │
+│   566 │   print(f'DURABLE_RUN_DIRECTORY={directory}', flush=True)            │
+│ ❱ 567 │   result = run_experiment.remote(run_id)                             │
+│   568 │   (directory / 'report.json').write_text(json.dumps(result, indent=2 │
+│                                                                              │
+│ /home/ai-conceptions/.local/lib/python3.12/site-packages/modal/_object.py:46 │
+│ in wrapped                                                                   │
+│                                                                              │
+│    45 │   │   await self.hydrate()                                           │
+│ ❱  46 │   │   return await method(self, *args, **kwargs)                     │
+│    47                                                                        │
+│                                                                              │
+│ /home/ai-conceptions/.local/lib/python3.12/site-packages/modal/_functions.py │
+│ :1696 in remote                                                              │
+│                                                                              │
+│   1695 │   │                                                                 │
+│ ❱ 1696 │   │   return await self._call_function(args, kwargs)                │
+│   1697                                                                       │
+│                                                                              │
+│ /home/ai-conceptions/.local/lib/python3.12/site-packages/modal/_functions.py │
+│ :1640 in _call_function                                                      │
+│                                                                              │
+│   1639 │   │                                                                 │
+│ ❱ 1640 │   │   return await invocation.run_function()                        │
+│   1641                                                                       │
+│                                                                              │
+│ /home/ai-conceptions/.local/lib/python3.12/site-packages/modal/_functions.py │
+│ :493 in run_function                                                         │
+│                                                                              │
+│    492 │   │   │   # No more retries left.                                   │
+│ ❱  493 │   │   │   return await _process_result(                             │
+│    494 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /home/ai-conceptions/.local/lib/python3.12/site-packages/modal/_utils/functi │
+│ on_utils.py:548 in _process_result                                           │
+│                                                                              │
+│   547 │   │   │                                                              │
+│ ❱ 548 │   │   │   raise exc_with_hints(exc)                                  │
+│   549                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M2VGNB52JREXRMA860DJP0ZR)...      │
+│                                                                              │
+│ /root/modal_d3_recurrent_loop.py:550 in run_experiment                       │
+│                                                                              │
+│ ❱ 550 return experiment(run_id)                                              │
+│                                                                              │
+│                                                                              │
+│ /root/modal_d3_recurrent_loop.py:398 in experiment                           │
+│                                                                              │
+│ ❱ 398 head_output = stitched_head(input_ids)  # (B, SEQ_LEN, 729)            │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py:1553 in   │
+│ _wrapped_call_impl                                                           │
+│                                                                              │
+│ ❱ 1553 return self._call_impl(*args, **kwargs)                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py:1562 in   │
+│ _call_impl                                                                   │
+│                                                                              │
+│ ❱ 1562 return forward_call(*args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /root/stitched_native_head.py:53 in forward                                  │
+│                                                                              │
+│ ❱ 53 return self.arithmetic_head(self.ln_f(x))                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py:1553 in   │
+│ _wrapped_call_impl                                                           │
+│                                                                              │
+│ ❱ 1553 return self._call_impl(*args, **kwargs)                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.11/site-packages/torch/nn/modules/module.py:1562 in   │
+│ _call_impl                                                                   │
+│                                                                              │
+│ ❱ 1562 return forward_call(*args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.11/site-packages/torch/nn/modules/linear.py:117 in    │
+│ forward                                                                      │
+│                                                                              │
+│ ❱ 117 return F.linear(input, self.weight, self.bias)                         │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (4x1536 and 50000x1536)

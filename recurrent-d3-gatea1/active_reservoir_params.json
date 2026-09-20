@@ -1,0 +1,8 @@
+{
+  "INJECTION_POINT": "mesh_direct",
+  "CARRY_BETA": 0.50,
+  "INPUT_GAIN": 0.60,
+  "LEAK_LAMBDA": 0.35,
+  "NORM_MODE": "rms_only",
+  "note": "Sidecar-path spot-check at CARRY_BETA=0.50 — closes the verification gate."
+}

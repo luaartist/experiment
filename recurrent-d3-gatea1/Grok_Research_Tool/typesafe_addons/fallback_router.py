@@ -25,8 +25,11 @@ class FallbackRouter:
             ("divergent", None, "safe_ground"),
             # If evaluation is 'collapsed_null', fallback to 'safe_ground'
             ("collapsed_null", None, "safe_ground"),
-            # If advance is below a threshold, consider it low confidence and fallback
-            (None, 0.5, "low_confidence_fallback"),
+            # If advance is below a threshold, consider it low confidence and fallback.
+            # Lowered to 0.15 for Track A.2 autonomous recurrence probe so that
+            # nominal advance ~0.25 allows the model to continue evolving naturally
+            # without coordinator resets overwriting the latent state.
+            (None, 0.15, "low_confidence_fallback"),
         ]
         # Default fallback if no rule matches
         self.default_fallback = "proceed_as_advised"
