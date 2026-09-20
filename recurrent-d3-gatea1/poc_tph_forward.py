@@ -100,10 +100,12 @@ def _poc_tph_impl(carry_beta: float | None = None,
         # Minimal drive: use token id as input to TPH, take last hidden, project
         ids = torch.full((BATCH_SIZE, 1), int(b) % 50000, dtype=torch.long, device=device)
         with torch.inference_mode():
-            # TPHForCausalLM forward returns logits; we need hidden. Use internal if available.
-            # Fallback: run embedding + folder_layers manually for last token.
-            x = tph_model.model.token_embedding(ids) + tph_model.model.position_embedding[:1]
-            for layer in tph_model.model.folder_layers:
+            # The 156_epoch2 modeling_tph.py exposes token_embedding /
+            # position_embedding / folder_layers directly on TPHForCausalLM
+            # (no inner .model); support both layouts.
+            core = getattr(tph_model, "model", tph_model)
+            x = core.token_embedding(ids) + core.position_embedding[:1]
+            for layer in core.folder_layers:
                 x = layer(x)
             h = x[:, -1, :]
             return proj(h)
