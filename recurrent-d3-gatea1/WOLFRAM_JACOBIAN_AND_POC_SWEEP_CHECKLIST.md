@@ -94,10 +94,16 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
   - [x] 10.2 After runs, user (or agent) aggregates CSVs and feeds `mesh_w_op_norm` + (β, λ, g) into `RESERVOIR_SYMBOLIC.wl` for the true ρ and safe-region check per arm. (`model_line_summary.py` emits the per-cell `wolfram_inputs` tuples.)
   - [x] 10.3 Produce `model_line_summary.json` (or updated aggregate) that includes the measured w_op_norm per target. (`model_line_summary.py` writes `springboard/runs/reservoir_sweeps/model_line_summary.json`.)
 
-- [ ] REMAINING EXECUTION (code complete; runs pending)
-  - [ ] R.1 Run the corridor on each target: d3 (already run 2026-09-20, 19/19 PASS), epoch2_brain, tph, qstep.
-  - [ ] R.2 `python3 model_line_summary.py` after the runs.
-  - [ ] R.3 Feed the per-target (β, λ, g, w_op) tuples into `RESERVOIR_SYMBOLIC.wl` for the true ρ per arm.
+- [x] REMAINING EXECUTION (completed 2026-09-20)
+  - [x] R.1 Run the corridor on each target: d3 (19/19 PASS), epoch2_brain (19/19 PASS),
+        tph (19/19 PASS after the TPHForCausalLM layout fix), qstep (19/19 PASS).
+        All runs CPU-only on Modal; every row carries measured mesh_w_op_norm=1.0000.
+  - [x] R.2 `python3 model_line_summary.py` — model_line_summary.json written with
+        per-target w_op stats, lambda_boundary + is_contractive per cell, and
+        best / best-contractive cells per arm.
+  - [ ] R.3 Feed the per-target (β, λ, g, w_op) tuples into `RESERVOIR_SYMBOLIC.wl`
+        for the confirmed ρ per arm (all four arms measured ||W||_op = 1.0000;
+        the boundary column already flags contractive cells in the summary).
 
 
 - [ ] 11. Future (when stable)
