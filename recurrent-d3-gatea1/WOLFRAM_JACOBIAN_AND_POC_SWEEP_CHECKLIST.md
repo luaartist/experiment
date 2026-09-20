@@ -303,15 +303,21 @@ Higher-order math (bounds, hyperbolic safe region in (β, λ) space) lives in `R
          ((1-lambda) + lambda*beta) I — the R.3b derivation, machine-checked.
     The proofs constitute the 11.8 research-note capstone required before any
     irreversible interface step. Draft: research/LEAN4_THEOREM_STATEMENTS_DRAFT.md.
-    STATUS 2026-09-20: T3 scaffolded in vessel-production/SoftwareSystemModel/
-    SoftwareSystemModel/Reservoir/T3DriveStateSeparation.lean (statement-level
-    with sorry: reservoirStep_dist, meshNorm_invisible_to_stateMap,
-    reservoirStep_contracting, fading_memory, separation_preserved + concrete
-    Arm=EuclideanSpace ℝ (Fin 729), tphFloor=0.158, epoch2BrainFloor=0.001).
-    STRUCTURAL DECISION: separation statements carry a PER-ARM floor
-    parameter δ (never a global floor — vacuous for tph, unnaturally tight
-    for epoch2_brain). Build requires the pinned toolchain + Mathlib v4.33.1;
-    statement-elaboration build attempted from the local olean cache.
+    STATUS 2026-09-20 (updated): T3 scaffold ELABORATED — `lake build
+    SoftwareSystemModel.Reservoir.T3DriveStateSeparation` completed
+    successfully (8931 jobs) on toolchain v4.35.0-rc2 + Mathlib v4.35.0-rc2,
+    with only the five expected `sorry` warnings. All statements type-check:
+    reservoirStep_dist, meshNorm_invisible_to_stateMap,
+    reservoirStep_contracting, fading_memory, separation_preserved, plus
+    Arm/tphFloor/epoch2BrainFloor. CORRECTION on the record: the earlier
+    build failures were NOT a v4.35 parser change — the original scaffold
+    used the math lambda symbol as a binder name, which is a reserved Lean
+    keyword in every Lean 4 version (my bug; that committed version never
+    compiled). Fixed by the lam rename + reservoirIterate zero-case fix
+    (vessel-production 6266939). Proof work (replacing the sorries) is the
+    remaining 11.12 work, in the order T3a → T3b → T1a → T1-MC → T2.
+    STRUCTURAL DECISION stands: separation statements carry a PER-ARM floor
+    parameter δ.
 
 ## Quick Reference – Report Keys That Must Be Present
 
