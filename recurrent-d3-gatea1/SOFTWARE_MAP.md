@@ -144,6 +144,33 @@ Every deliberation is now a **full transcript** in `trial_log.json` -> `hypothes
   `--hold 3` gives ~4x more decisions; adaptive early-release adds more when
   clicks land on dead tiles.
 
+## 10. Run phases: preflight -> GPU warm-up -> scored run -> QoS
+
+`modal run` now has four phases, all optional after the first:
+
+```
+modal run modal_qwen_harness.py \
+  --game cd82 --steps 100 --hold 3 \
+  --warmup 20 --feedback \
+  --out brain_integration_trials/<ts>_cd82_full_board/trial.json
+```
+
+1. **CPU preflight** (always on unless `--skip-preflight`): scripted forebrain
+   validates the exact container loop; aborts before GPU cost if broken.
+2. **GPU warm-up pass** (`--warmup N`, optional `--warmup-game G`): Qwen plays
+   N steps with live deliberations *before the scored run* -- a prepass of the
+   game to come. Warms both the model's understanding and the vLLM container
+   (same runner, no re-init). Stored in the ledger under `warmup` (boards
+   dropped, transcripts kept).
+3. **Scored run**: the real `--steps` run.
+4. **QoS pass** (`--feedback`): after warm-up and again after the scored run,
+   Qwen critiques the interface it was given:
+   `{"clarity_1_10", "confusing", "helpful", "suggestions",
+   "request_extra_warmup_steps", "ready"}` -> printed live and stored in the
+   ledger under `qos_feedback`. `request_extra_warmup_steps` is the groundwork
+   for later letting the forebrain *ask* for more warm-ups.
+
+
    - `candidate_probes = top_probes(obs, visited)` — brightest unvisited cells
 4. Card (`build_somatic_card`) = game/step/phase/available_actions/levels + **board** + recommended_orphan_click + peripheral_cues + somatic_feedback + candidate_probes.
 5. `build_prompt(card)` -> ChatML; sent to vLLM (`QwenServe.generate` from notebook, or in-process in the harness).

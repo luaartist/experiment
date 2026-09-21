@@ -504,6 +504,27 @@ def resolve_action(
   return action, data, max(1, min(hold, max_hold))
 
 
+def summarize_deliberations(result: dict, max_entries: int = 40) -> str:
+  """Compact text digest of a run's deliberations for the QoS feedback call.
+
+  Thoughts + choices + outcomes, no boards (keeps the feedback prompt small).
+  Pure function, safe for preflight import.
+  """
+  lines = [
+      f"game={result.get('game')} steps={result.get('steps_taken')} "
+      f"levels={result.get('levels_completed')}/{result.get('win_levels')} "
+      f"deliberations={result.get('deliberations')} "
+      f"parse_failures={result.get('parse_failures')}",
+  ]
+  for h in result.get("hypotheses", [])[:max_entries]:
+    lines.append(
+        f"step {h.get('step')}: chose {h.get('chosen')} | "
+        f"board_changed={h.get('board_changed_after')} | "
+        f"thoughts: {str(h.get('reasoning', ''))[:220]}"
+    )
+  return "\n".join(lines)
+
+
 @app.cls(
     image=image,
     gpu=GPU_KIND,  # A10G (default) for 7B/8B bf16; set MODAL_GPU=A100 (or L40S/H100) for larger
@@ -754,6 +775,40 @@ class ArcQwenRunner:
         "trial_log": trial_log,
     }
 
+  @modal.method()
+  def get_feedback(self, transcript: str) -> dict:
+    """QoS pass: Qwen critiques the interface it was just given.
+
+    Returns JSON with clarity score, what confused/helped, suggestions, and
+    how many extra warm-up steps it would request (groundwork for letting the
+    forebrain ask for more warm-ups before the scored run).
+    """
+    system = (
+        "You are the forebrain of an embodied ARC-AGI-3 agent. You just played "
+        "a session through a somatic card (board, phases, orphan targets, "
+        "peripheral cues, candidate probes). Give honest engineering feedback "
+        "on that interface so it can be improved.\n"
+        "Respond ONLY with a JSON object:\n"
+        '{"clarity_1_10": <int>, "confusing": ["..."], "helpful": ["..."], '
+        '"suggestions": ["..."], "request_extra_warmup_steps": <int>, '
+        '"ready": <bool>}'
+    )
+    prompt = (
+        f"<|im_start|>system\n{system}\n<|im_end|>\n"
+        f"<|im_start|>user\n{transcript}\n<|im_end|>\n"
+        "<|im_start|>assistant\n"
+    )
+    raw = self.llm.generate([prompt], self.sampling_params)[0].outputs[0].text.strip()
+    clean = raw.replace("```json", "").replace("```", "").strip()
+    start, end = clean.find("{"), clean.rfind("}")
+    try:
+      parsed = json.loads(clean[start : end + 1]) if end > start else {}
+      parsed["parse_ok"] = True
+    except Exception:
+      parsed = {"parse_ok": False, "raw_response": raw[:800]}
+    print(f"\n  📋 QoS feedback: {json.dumps(parsed, indent=2)[:1200]}")
+    return parsed
+
 
 @app.local_entrypoint()
 def main(
@@ -761,16 +816,25 @@ def main(
     steps: int = 20,
     model: str = DEFAULT_MODEL,
     hold: int = DEFAULT_HOLD,
+    warmup: int = 0,
+    warmup_game: str = "",
+    feedback: bool = False,
     skip_preflight: bool = False,
     out: str = "",
 ):
   """Dispatch one game to the Modal GPU and persist the full trial ledger.
 
-  `--hold N` caps the commitment hold: lower N = more deliberations
-  (hold 17 -> ~1 decision / 18 steps; hold 3 -> ~1 / 4 steps).
-  A CPU-only preflight of the exact container loop (scripted forebrain) runs
-  first and aborts before any GPU time is spent if the loop is broken;
-  pass `--skip-preflight` to bypass it.
+  Phases, in order:
+  1. CPU preflight (scripted forebrain) -- aborts before GPU cost if the loop
+     is broken; `--skip-preflight` bypasses.
+  2. `--warmup N`: a *GPU pre-pass* -- Qwen plays N steps (default: same game;
+     `--warmup-game G` for a different one) with live deliberations. A warm-up
+     for both the model and the vLLM container; not the scored run.
+  3. The scored run.
+  4. `--feedback`: QoS pass -- Qwen critiques the interface it was given and
+     says how many extra warm-up steps it would request.
+
+  `--hold N` caps the commitment hold: lower N = more deliberations.
   """
   if not skip_preflight:
     # Lazy import: preflight imports from this module (avoids circular import).
@@ -786,13 +850,42 @@ def main(
   print(f"🧠 Forebrain: {model} | max hold: {hold} "
         f"(~{max(1, steps // (hold + 1))}+ deliberations)")
   runner = ArcQwenRunner(model_id=model)
+
+  warmup_result = None
+  qos: dict = {}
+  if warmup > 0:
+    wg = warmup_game or game
+    print(f"\n🔥 GPU WARM-UP PASS: {wg} for {warmup} steps "
+          f"(live deliberations, not the scored run)...")
+    warmup_result = runner.run_game.remote(wg, warmup, hold_len=hold)
+    wsum = {k: v for k, v in warmup_result.items() if k != "hypotheses"}
+    wsum["hypotheses"] = [
+        {k: v for k, v in h.items() if k != "card_seen"}
+        for h in warmup_result.get("hypotheses", [])
+    ]
+    warmup_result = wsum  # keep transcripts, drop duplicate boards
+    print(f"🔥 warm-up done: {json.dumps({k: v for k, v in wsum.items() if k != 'hypotheses' and k != 'trial_log'}, indent=2)}")
+    if feedback:
+      print("\n📋 QoS feedback on warm-up pass:")
+      qos["warmup"] = runner.get_feedback.remote(
+          summarize_deliberations(warmup_result)
+      )
+    print()
+
   result = runner.run_game.remote(game, steps, hold_len=hold)
+
+  if feedback:
+    print("\n📋 QoS feedback on scored run:")
+    qos["main"] = runner.get_feedback.remote(summarize_deliberations(result))
+    result["qos_feedback"] = qos
 
   print("\n=== MODAL EXECUTION RESULT ===")
   summary = {k: v for k, v in result.items() if k not in ("hypotheses", "trial_log")}
   print(json.dumps(summary, indent=2))
 
   if out:
+    if warmup_result is not None:
+      result["warmup"] = warmup_result
     out_path = Path(out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
