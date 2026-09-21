@@ -53,6 +53,23 @@ class QwenServe:
     out = self.llm.generate([prompt], self.sampling_params)
     return out[0].outputs[0].text.strip()
 
+  @modal.method()
+  def get_feedback(self, transcript: str) -> dict:
+    """QoS parity with ArcQwenRunner.get_feedback, for notebook callers."""
+    from modal_qwen_harness import _FEEDBACK_SYSTEM, _feedback_prompt
+
+    raw = self.llm.generate(
+        [_feedback_prompt(transcript)], self.sampling_params
+    )[0].outputs[0].text.strip()
+    clean = raw.replace("```json", "").replace("```", "").strip()
+    start, end = clean.find("{"), clean.rfind("}")
+    try:
+      parsed = json.loads(clean[start : end + 1]) if end > start else {}
+      parsed["parse_ok"] = True
+    except Exception:
+      parsed = {"parse_ok": False, "raw_response": raw[:800]}
+    return parsed
+
 
 @app.local_entrypoint()
 def smoke(prompt: str = "Say hello in exactly one word."):

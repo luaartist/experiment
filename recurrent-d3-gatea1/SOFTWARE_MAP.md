@@ -170,6 +170,29 @@ modal run modal_qwen_harness.py \
    ledger under `qos_feedback`. `request_extra_warmup_steps` is the groundwork
    for later letting the forebrain *ask* for more warm-ups.
 
+## 11. Wiring audit (what is and is NOT wired)
+
+| Component | Status |
+| --- | --- |
+| Offline game env (cd82/tn36/ls20/su15/...) | **wired** (image mounts `/root/games`) |
+| Full 64x64 board in card | **wired** (`board_as_text`, A100 8192 ctx) |
+| Orphan detector + 360-degree peripherals | **wired** (`arc_spatial_orphans`) |
+| Candidate probes (unvisited salient cells) | **wired** (`top_probes`) |
+| Adaptive hold + early release | **wired** (`--hold`, unreactive counter) |
+| Deliberation transcripts (thoughts/card/outcome) | **wired** (live + ledger) |
+| CPU preflight gate inside `modal run` | **wired** |
+| GPU warm-up pre-pass + QoS feedback | **wired** (`--warmup`, `--feedback`) |
+| **BandTuner (real 31-tone consonance + affordance)** | **NOW wired** (was a phase proxy; falls back to proxy if module missing) |
+| **AgencySpectralScanner (efference self-model)** | **NOW wired** (adds `somatic_feedback.spectral_agency`; frame-delta `board_changed` remains the hold/agency signal) |
+| **QwenServe.get_feedback** | **NOW wired** (notebook QoS parity; shares `_FEEDBACK_SYSTEM` with the harness) |
+| Persistent volumes | **wired** (`arc-qwen-hf-cache` weights; `arc-project-code` full corpus at `/root/lib`) |
+| `arc_cognitive_bridge` (should_deliberate/deliberate) | **intentionally NOT wired**: its heuristic brain is replaced by the LLM forebrain + hold cadence |
+| `arc_reservoir_agent.py` full agent loop | **not wired into the Modal harness** (superseded by `modal_qwen_harness`; its helpers ARE the production-aligned source) |
+| `arc_batch_runner.py` | **not yet wired** to `--hold/--warmup/--feedback` (runs the old flag set) |
+| `modal_d3_recurrent_loop.py`, `modal_epoch2_brain_forward.py` | standalone experiments, not wired |
+| `binaural_interface.py`, `brain_layer.py` | not wired (research sidecars) |
+| Kaggle `submission.jsonl` writer for Qwen runs | **not wired** (only reservoir-agent trials emit it today) |
+
 
    - `candidate_probes = top_probes(obs, visited)` — brightest unvisited cells
 4. Card (`build_somatic_card`) = game/step/phase/available_actions/levels + **board** + recommended_orphan_click + peripheral_cues + somatic_feedback + candidate_probes.

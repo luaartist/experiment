@@ -357,6 +357,8 @@ def build_somatic_card(
     board_changed: bool = False,
     candidate_probes: list | None = None,
     unreactive_steps: int = 0,
+    affordance: str = "hold",
+    spectral_agency: float = 0.0,
 ) -> dict:
   """Somatic card: interoceptive + *spatial* snapshot handed to the forebrain.
 
@@ -401,6 +403,8 @@ def build_somatic_card(
           "is_stuck": bool(step > 10 and phase_velocity < STUCK_THRESHOLD),
           "board_changed": bool(board_changed),
           "unreactive_steps": int(unreactive_steps),
+          "affordance": affordance,
+          "spectral_agency": round(float(spectral_agency), 4),
       },
       "candidate_probes": list(candidate_probes or []),
       "last_action": dict(last_action or {}),
@@ -538,6 +542,28 @@ def summarize_deliberations(result: dict, max_entries: int = 40) -> str:
   return "\n".join(lines)
 
 
+# Shared QoS feedback contract (used by both ArcQwenRunner and QwenServe so
+# the notebook and the harness get identical feedback behavior).
+_FEEDBACK_SYSTEM = (
+    "You are the forebrain of an embodied ARC-AGI-3 agent. You just played "
+    "a session through a somatic card (board, phases, orphan targets, "
+    "peripheral cues, candidate probes). Give honest engineering feedback "
+    "on that interface so it can be improved.\n"
+    "Respond ONLY with a JSON object:\n"
+    '{"clarity_1_10": <int>, "confusing": ["..."], "helpful": ["..."], '
+    '"suggestions": ["..."], "request_extra_warmup_steps": <int>, '
+    '"ready": <bool>}'
+)
+
+
+def _feedback_prompt(transcript: str) -> str:
+  return (
+      f"<|im_start|>system\n{_FEEDBACK_SYSTEM}\n<|im_end|>\n"
+      f"<|im_start|>user\n{transcript}\n<|im_end|>\n"
+      "<|im_start|>assistant\n"
+  )
+
+
 @app.cls(
     image=image,
     gpu=GPU_KIND,  # A10G (default) for 7B/8B bf16; set MODAL_GPU=A100 (or L40S/H100) for larger
@@ -618,6 +644,25 @@ class ArcQwenRunner:
     visited: set[tuple[int, int]] = set()
     unreactive_steps = 0
 
+    # Richer reservoir-computing stack (modules live on the arc-project-code
+    # volume / repo dir; graceful fallback if unavailable):
+    # - BandTuner: real 31-tone consonance + affordance (vs phase proxy)
+    # - AgencySpectralScanner: efference-copy self-model agency (vs frame delta)
+    try:
+      from arc_band import BandTuner
+      tuner = BandTuner(tones=ATMR_TONES)
+    except Exception as exc:  # noqa: BLE001 - fallback must never kill a run
+      print(f"  (BandTuner unavailable -> phase proxy; {type(exc).__name__})")
+      tuner = None
+    try:
+      from arc_spectral_agency import AgencySpectralScanner
+      scanner = AgencySpectralScanner(
+          state_dim=RES_DIM, action_dim=8, p_pole=0.92, seed=42
+      )
+    except Exception as exc:  # noqa: BLE001
+      print(f"  (AgencySpectralScanner unavailable -> 0.0; {type(exc).__name__})")
+      scanner = None
+
     for t in range(steps):
       # 1. Physical body update (frame drive + efference copy)
       # Richer path: INPUT_GAIN on frame drive term; reservoir_update does carry/tanh/leak.
@@ -660,7 +705,19 @@ class ArcQwenRunner:
         print(f"    ↳ outcome: board_changed={bool(board_changed)} "
               f"agency={round(float(agency_surprise), 4)} "
               f"levels={int(obs.levels_completed)}/{int(obs.win_levels)}")
-      consonance = phase_consonance(phase)
+      if tuner is not None:
+        tune_out = tuner.tune(theta)
+        consonance = float(tune_out["consonance"])
+        affordance = str(tune_out.get("affordance", "hold"))
+      else:
+        consonance = phase_consonance(phase)
+        affordance = "hold"
+      if scanner is not None:
+        spectral_agency = float(
+            scanner.record_transition_and_evaluate(state, last_action_id)[0]
+        )
+      else:
+        spectral_agency = 0.0
       peripheral = peripheral_energy(
           extract_360_peripherals(
               image, brightest_cell(image), heading_dir, PERIPHERAL_RADIUS
@@ -683,6 +740,8 @@ class ArcQwenRunner:
             board_changed=board_changed,
             candidate_probes=top_probes(obs, visited),
             unreactive_steps=unreactive_steps,
+            affordance=affordance,
+            spectral_agency=spectral_agency,
         )
         outputs = self.llm.generate([build_prompt(card)], self.sampling_params)
         raw_resp = outputs[0].outputs[0].text.strip()
@@ -796,22 +855,9 @@ class ArcQwenRunner:
     how many extra warm-up steps it would request (groundwork for letting the
     forebrain ask for more warm-ups before the scored run).
     """
-    system = (
-        "You are the forebrain of an embodied ARC-AGI-3 agent. You just played "
-        "a session through a somatic card (board, phases, orphan targets, "
-        "peripheral cues, candidate probes). Give honest engineering feedback "
-        "on that interface so it can be improved.\n"
-        "Respond ONLY with a JSON object:\n"
-        '{"clarity_1_10": <int>, "confusing": ["..."], "helpful": ["..."], '
-        '"suggestions": ["..."], "request_extra_warmup_steps": <int>, '
-        '"ready": <bool>}'
-    )
-    prompt = (
-        f"<|im_start|>system\n{system}\n<|im_end|>\n"
-        f"<|im_start|>user\n{transcript}\n<|im_end|>\n"
-        "<|im_start|>assistant\n"
-    )
-    raw = self.llm.generate([prompt], self.sampling_params)[0].outputs[0].text.strip()
+    raw = self.llm.generate(
+        [_feedback_prompt(transcript)], self.sampling_params
+    )[0].outputs[0].text.strip()
     clean = raw.replace("```json", "").replace("```", "").strip()
     start, end = clean.find("{"), clean.rfind("}")
     try:
