@@ -45,6 +45,10 @@ def build_tarball() -> Path:
     # 2. core scripts
     for name in [
         "arc_reservoir_agent.py",
+        "arc_cognitive_bridge.py",
+
+        "cognitive_bridge_smoke.py",
+
         "binaural_interface.py",
         "brain_layer.py",
         "arc_jepa_poc.py",

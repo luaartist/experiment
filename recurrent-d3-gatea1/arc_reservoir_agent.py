@@ -17,12 +17,13 @@ import argparse
 import json
 import time
 from datetime import datetime, timezone
-from pathlib import Path
-
 import numpy as np
 
+from pathlib import Path
 from arc_agi import Arcade, OperationMode
 from arcengine import GameAction, GameState
+from arc_cognitive_bridge import ArcCognitiveBridge
+
 from arc_spatial_orphans import OrphanTarget, find_spatial_orphans, frame_to_image
 
 ENV_DIR = Path("/home/ai-conceptions/workspace/kaggle_arc_agi3/environment_files")
@@ -183,11 +184,15 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     prev_phase = None
     phase_velocities: list[float] = []
     last_actions: list[GameAction] = []
+    bridge = ArcCognitiveBridge(mode="combinatorial_tree")
+    hypothesis_history: list[dict] = []
+    semantic_cards: list[dict] = []
+    pending_level_delta = 0
     escape_count = 0
+    previous_state_vec: np.ndarray | None = None
     STUCK_THRESHOLD = 0.005
-
-    start = time.time()
     for t in range(steps):
+
         drive = frame_to_drive(fd.frame)
         state_vec = res.step(drive)
 
@@ -211,10 +216,51 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         orphan_target: OrphanTarget | None = find_spatial_orphans(frame_history, state_history)
         if orphan_target is not None:
             orphan_count += 1
-
-        # Limit-cycle escape reflex: direct ACTION6 to the highest-scoring orphan.
         stuck = bool(t > 10 and phase_velocity < STUCK_THRESHOLD)
-        if stuck and orphan_target is not None and 6 in fd.available_actions:
+
+
+        state_perturbation = (
+            float(np.linalg.norm(state_vec - previous_state_vec))
+            if previous_state_vec is not None else 0.0
+        )
+        previous_state_vec = state_vec.copy()
+        orphan_score = orphan_target.score if orphan_target is not None else 0.0
+        should_deliberate, trigger = bridge.should_deliberate(
+            t, phase_velocity, orphan_score, pending_level_delta, state_perturbation
+        )
+        if should_deliberate:
+            hypothesis = bridge.deliberate(
+                game_name=game_id,
+                step=t,
+                available_actions=list(fd.available_actions),
+                blocked_actions=sorted(fatal_signatures, key=str),
+                orphan_coords=(orphan_target.x, orphan_target.y) if orphan_target else (32, 32),
+                orphan_score=orphan_score,
+                phase_velocity=phase_velocity,
+                recent_actions=[int(action.value) for action in last_actions[-5:]],
+                trigger=trigger,
+            )
+            hypothesis_history.append(hypothesis.as_dict())
+            semantic_cards.append({
+                "game": game_id,
+                "step": t,
+                "somatic_state": "LIMIT_CYCLE_STUCK" if stuck else "STATE_TRANSITION",
+                "phase_velocity": phase_velocity,
+                "recent_actions": [int(action.value) for action in last_actions[-5:]],
+                "fatal_signatures_blocked": [list(sig) for sig in sorted(fatal_signatures, key=str)],
+                "high_variance_orphan": orphan_target.as_dict() if orphan_target else None,
+                "available_actions": list(fd.available_actions),
+                "trigger": trigger,
+            })
+            action = GameAction.from_id(hypothesis.action)
+            data = hypothesis.data
+            escape_mode = f"forebrain_{trigger}"
+        elif bridge.current_plan is not None and bridge.active_hold > 0:
+            hypothesis = bridge.current_plan
+            action = GameAction.from_id(hypothesis.action)
+            data = hypothesis.data
+            escape_mode = "forebrain_hold"
+        elif stuck and orphan_target is not None and 6 in fd.available_actions:
             action = GameAction.ACTION6
             data = {"x": orphan_target.x, "y": orphan_target.y}
             escape_count += 1
@@ -233,6 +279,14 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         )
         if sieve_changed:
             sieve_count += 1
+
+        if action.is_complex():
+            if not isinstance(data, dict) or "x" not in data or "y" not in data:
+                data = _complex_data(state_vec, res)
+            data = {"x": int(data["x"]) % 64, "y": int(data["y"]) % 64}
+        else:
+            data = None
+
         last_actions.append(action)
         total_actions += 1
         nxt = env.step(action, data=data, reasoning={
@@ -255,6 +309,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         reward = float(nxt.levels_completed - last_score)
         last_score = nxt.levels_completed
         gov_rewards.append(reward)
+        pending_level_delta = int(reward)
         win_levels = nxt.win_levels
         success_proxy = float(nxt.levels_completed) / max(float(win_levels), 1.0)
 
@@ -278,8 +333,13 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "vliw_speculative_probe": speculative_probe_name(action, fd.available_actions),
             "vliw_orphan_target": f"{orphan_target.x},{orphan_target.y}" if orphan_target else "NONE",
             "vliw_recovery_phase": "HOLD" if stuck else "ACTIVE",
+            "forebrain_trigger": trigger if should_deliberate else "hold" if bridge.active_hold > 0 else "none",
+            "hypothesis_action": hypothesis.action if 'hypothesis' in locals() and (should_deliberate or bridge.active_hold > 0) else "",
+            "hypothesis_hold_remaining": bridge.active_hold,
             "sieve_changed": 1 if sieve_changed else 0,
             "frame_layers": len(nxt.frame),
+
+
 
 
         })
@@ -303,6 +363,9 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         "escape_count": escape_count,
         "orphan_count": orphan_count,
         "sieve_count": sieve_count,
+        "hypothesis_count": len(hypothesis_history),
+        "semantic_card_count": len(semantic_cards),
+        "hypotheses": hypothesis_history,
         "fatal_signatures": [list(sig) for sig in sorted(fatal_signatures, key=str)],
         "elapsed_sec": round(elapsed, 3),
         "errors": errors,
