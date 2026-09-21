@@ -80,3 +80,25 @@ NOTE-ONLY: `springboard` (5.2GB), `SQLQuantum_Full_Copy` (12GB),
   twin of the mesh's `stopPan()`/`pausePlayback()` hold-and-release gate.
   See `quantum_viz/CORRELATION_SAFE_ANGLE_ALPHA.md` and
   `research/VLIW_STAGGER_ANALYSIS_20260920.md`.
+
+## 2026-09-21 Architect Review Cross-Links (Symlinked Research + Modal Surface)
+
+Deep links added during Architect subagent review of symlinked folders and brain-as-game surface.
+See full review in:
+- experiment/recurrent-d3-gatea1/PLAN_ARCHITECT_REVIEW_SYMLINKS_AND_DOCS.md (tasks with full paths + quotes)
+- experiment/recurrent-d3-gatea1/scrap_yard/GLOSSED_OVER_FULFILLMENT.md:58 (## 2026-09-21 Architect Review section)
+
+Key cross-references (full relative paths):
+- Symlinks inside experiment/recurrent-d3-gatea1/: none found for listed folders (vessel-production/SoftwareSystemModel etc.). Root-level dirs + gitignore. See experiment/recurrent-d3-gatea1/PLAN_ARCHITECT_REVIEW_SYMLINKS_AND_DOCS.md:Task1 and experiment/recurrent-d3-gatea1/scrap_yard/GLOSSED_OVER_FULFILLMENT.md:65.
+- Modal games mount: experiment/recurrent-d3-gatea1/modal_qwen_harness.py:90 `.add_local_dir(ENV_LOCAL, "/root/games")` with ENV_LOCAL = kaggle_arc_agi3/environment_files (experiment/recurrent-d3-gatea1/modal_qwen_harness.py:37).
+- Somatic card (easy controls for model when "brain game" launches): experiment/recurrent-d3-gatea1/modal_qwen_harness.py:273 (build_somatic_card). Quotes "recommended_orphan_click", "peripheral_cues", "somatic_feedback":{"reservoir_energy","agency_surprise","phase_velocity","is_stuck"}, "hold_remaining", "coordinate_click_note". See GLOSSED...md:320 and prompt at modal_qwen_harness.py:346.
+- Richer reservoir: experiment/recurrent-d3-gatea1/modal_qwen_harness.py:4 (docstring), pure helpers at :98; upgraded per experiment/recurrent-d3-gatea1/PLAN_RICHER_RESERVOIR_QWEN_INTEGRATION.md:21 and IMPLEMENTATION_LOG_RICHER_RESERVOIR_QWEN.md:25.
+- Gitignore for runs: experiment/recurrent-d3-gatea1/.gitignore:7 `springboard/runs/`.
+- Scrap yard inventory anchor: this file (experiment/recurrent-d3-gatea1/scrap_yard/SCRAP_YARD_INVENTORY.md:42 already pointed to GLOSSED... for bridges).
+- Cognee recommendation: experiment/recurrent-d3-gatea1/scrap_yard/GLOSSED_OVER_FULFILLMENT.md:140 "Cognee (already installed) recommended for semantic search over symlinked research surface".
+- Listed folders status (non-evasive): vessel-production/SoftwareSystemModel/, kaggle_arc_agi3/, springboard/, recovery/, arc-agi-3-private/, experiment/ all exist at workspace root. See GLOSSED...md:160 (detailed per-folder bullets with paths).
+- Brain as game: somatic card + reservoir state provide the readable controls (phase_velocity, agency_surprise=0.0 means dead tile, etc.). See modal_qwen_harness.py:554 (card = build_somatic_card in run_game) and preflight asserts at modal_qwen_preflight.py:204.
+
+All heavy research (springboard, SQL copies) treated NOTE-ONLY. Documentation + Cognee is the strategy. No hand-waving; every claim links to exact file:line or tool output quoted in the PLAN/GLOSSED sections.
+
+See also: experiment/recurrent-d3-gatea1/README.md:62 (springboard/runs outputs), arc_reservoir_agent.py:55 (FadingMemoryReservoir).

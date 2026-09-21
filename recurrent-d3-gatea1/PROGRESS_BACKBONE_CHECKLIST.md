@@ -62,6 +62,12 @@ Wheel source: `/home/ai-conceptions/workspace/kaggle_arc_agi3/arc_agi_3_wheels/`
 ## Backbone / model choice
 
 - [ ] Qwen3-8B (primary brain) evaluation on Modal volume.
+      **Qwen2.5-7B-Instruct on Modal is now REAL** (first live run
+      `brain_integration_trials/20260921_000724_tn36_qwen_modal/`): vLLM on A10G,
+      729-d reservoir + 31-tone ATMR card → JSON action + 17-step hold.
+      Weights and vLLM/triton compile caches persist on volume
+      `arc-qwen-hf-cache`, so cold starts no longer download (model load 9.4 s).
+      Swap the backbone with `--model <hf-id>` (`modal.parameter`).
 - [ ] Gemma secondary. (Placeholder until Modal run is real.)
 
 ## Scrap yard & Modal volume packaging

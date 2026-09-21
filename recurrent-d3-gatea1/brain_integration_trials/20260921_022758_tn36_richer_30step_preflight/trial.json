@@ -1,0 +1,544 @@
+{
+  "game": "tn36",
+  "model": "scripted-preflight",
+  "final_state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 7,
+  "steps_taken": 30,
+  "trial_log": [
+    {
+      "step": 0,
+      "action": 6,
+      "data": {
+        "x": 32,
+        "y": 32
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 2.3383,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": null,
+      "agency_surprise": 0.0,
+      "phase_velocity": 0.0
+    },
+    {
+      "step": 1,
+      "action": 6,
+      "data": {
+        "x": 32,
+        "y": 32
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 4.195,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": null,
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00442
+    },
+    {
+      "step": 2,
+      "action": 6,
+      "data": {
+        "x": 32,
+        "y": 32
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 5.6521,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 60,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00202
+    },
+    {
+      "step": 3,
+      "action": 6,
+      "data": {
+        "x": 59,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 6.7883,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 59,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00479
+    },
+    {
+      "step": 4,
+      "action": 6,
+      "data": {
+        "x": 59,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 7.6738,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 58,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00726
+    },
+    {
+      "step": 5,
+      "action": 6,
+      "data": {
+        "x": 59,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 8.3607,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 57,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00371
+    },
+    {
+      "step": 6,
+      "action": 6,
+      "data": {
+        "x": 57,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 8.8947,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 57,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00278
+    },
+    {
+      "step": 7,
+      "action": 6,
+      "data": {
+        "x": 57,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 9.3083,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 56,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 6e-05
+    },
+    {
+      "step": 8,
+      "action": 6,
+      "data": {
+        "x": 57,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 9.6288,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 55,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00158
+    },
+    {
+      "step": 9,
+      "action": 6,
+      "data": {
+        "x": 55,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 9.8781,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 55,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00236
+    },
+    {
+      "step": 10,
+      "action": 6,
+      "data": {
+        "x": 55,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.0702,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 54,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00467
+    },
+    {
+      "step": 11,
+      "action": 6,
+      "data": {
+        "x": 55,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.2162,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 53,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.0034
+    },
+    {
+      "step": 12,
+      "action": 6,
+      "data": {
+        "x": 53,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.3298,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 53,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00246
+    },
+    {
+      "step": 13,
+      "action": 6,
+      "data": {
+        "x": 53,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.418,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 52,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00101
+    },
+    {
+      "step": 14,
+      "action": 6,
+      "data": {
+        "x": 53,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.4848,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 51,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00023
+    },
+    {
+      "step": 15,
+      "action": 6,
+      "data": {
+        "x": 51,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.536,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 51,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.0005
+    },
+    {
+      "step": 16,
+      "action": 6,
+      "data": {
+        "x": 51,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.5769,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 50,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00253
+    },
+    {
+      "step": 17,
+      "action": 6,
+      "data": {
+        "x": 51,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.6097,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 49,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00122
+    },
+    {
+      "step": 18,
+      "action": 6,
+      "data": {
+        "x": 49,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.6358,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 49,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00481
+    },
+    {
+      "step": 19,
+      "action": 6,
+      "data": {
+        "x": 49,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.6556,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 48,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00495
+    },
+    {
+      "step": 20,
+      "action": 6,
+      "data": {
+        "x": 49,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.6719,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 47,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00525
+    },
+    {
+      "step": 21,
+      "action": 6,
+      "data": {
+        "x": 47,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.6851,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 47,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00474
+    },
+    {
+      "step": 22,
+      "action": 6,
+      "data": {
+        "x": 47,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.6951,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 46,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00138
+    },
+    {
+      "step": 23,
+      "action": 6,
+      "data": {
+        "x": 47,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.7037,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 46,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00248
+    },
+    {
+      "step": 24,
+      "action": 6,
+      "data": {
+        "x": 45,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.7081,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 45,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00023
+    },
+    {
+      "step": 25,
+      "action": 6,
+      "data": {
+        "x": 45,
+        "y": 1
+      },
+      "atmr_31_degree": 11,
+      "reservoir_energy": 10.7119,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 44,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00026
+    },
+    {
+      "step": 26,
+      "action": 6,
+      "data": {
+        "x": 45,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.7144,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 44,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00191
+    },
+    {
+      "step": 27,
+      "action": 6,
+      "data": {
+        "x": 43,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.7171,
+      "levels_completed": 0,
+      "hold_remaining": 2,
+      "orphan_click": {
+        "x": 43,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.0006
+    },
+    {
+      "step": 28,
+      "action": 6,
+      "data": {
+        "x": 43,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.7197,
+      "levels_completed": 0,
+      "hold_remaining": 1,
+      "orphan_click": {
+        "x": 43,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00115
+    },
+    {
+      "step": 29,
+      "action": 6,
+      "data": {
+        "x": 43,
+        "y": 1
+      },
+      "atmr_31_degree": 12,
+      "reservoir_energy": 10.7205,
+      "levels_completed": 0,
+      "hold_remaining": 0,
+      "orphan_click": {
+        "x": 42,
+        "y": 1
+      },
+      "agency_surprise": 0.0001,
+      "phase_velocity": 0.00032
+    }
+  ]
+}

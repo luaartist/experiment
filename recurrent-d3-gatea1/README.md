@@ -161,6 +161,55 @@ All C03 Quantum Mesh artifacts remain published on the `evidence/mesh-index-sche
 
 ---
 
+## Qwen Forebrain Agent on Modal (GPU)
+
+End-to-end agent: 729-d leaky reservoir + 31-tone ATMR + spatial orphan targeting + vLLM Qwen2.5-7B-Instruct forebrain that emits strict JSON actions (including coordinate clicks for ACTION6).
+
+**Local preflight first (CPU, scripted forebrain, no GPU spend):**
+```bash
+cd /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1
+python3 modal_qwen_preflight.py --game tn36 --steps 8
+# or
+python3 modal_qwen_preflight.py --game ls20 --steps 6
+```
+
+**Run on Modal (real Qwen on GPU):**
+```bash
+cd /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1
+
+# Default: A10G (good for 7B bf16)
+modal run modal_qwen_harness.py --game tn36 --steps 20
+
+# Larger GPU if you want (A100 / L40S / H100 etc.)
+MODAL_GPU=A100 modal run modal_qwen_harness.py --game tn36 --steps 20
+
+# Different model or output ledger
+modal run modal_qwen_harness.py --game ls20 --steps 30 --model Qwen/Qwen2.5-7B-Instruct \
+  --out brain_integration_trials/$(date +%Y%m%d_%H%M%S)_ls20_qwen/trial.json
+```
+
+**Weights / cache:**
+- Uses persistent Modal Volume `arc-qwen-hf-cache` mounted at `/root/.cache/huggingface`.
+- First run downloads ~14 GiB (Qwen2.5-7B). Subsequent runs are fast (no re-download).
+- To force a warm-up you can run with a tiny step count once; the volume persists across runs.
+
+**Output:**
+- Summary printed to stdout.
+- Full ledger (hypotheses + trial_log) written to `brain_integration_trials/<timestamp>_<game>_qwen_modal/trial.json` when `--out` is used.
+- The harness also auto-creates a nicely named folder under `brain_integration_trials/` on successful Modal runs (see the log for the exact path).
+
+**Troubleshooting:**
+- `Invalid GPU config` or old `modal.parameter` errors → fixed (we now read `MODAL_GPU` env).
+- Missing spatial helpers → fixed (imports from `arc_spatial_orphans` are at top level).
+- If you see "Downloading safetensors" on every run, check that the volume `arc-qwen-hf-cache` exists and is attached (it is in the `@app.cls`).
+
+**One-command smoke (after preflight passes):**
+```bash
+MODAL_GPU=A10G modal run modal_qwen_harness.py --game tn36 --steps 4
+```
+
+---
+
 **Legacy Gate A.1 section preserved below for reference**
 
 (The original volume / checkpoint / strict=False / etc. notes are unchanged; the reservoir layer sits on top of the same numerical guards.)
