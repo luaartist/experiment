@@ -24,8 +24,19 @@ from arc_agi import Arcade, OperationMode
 from arcengine import GameAction, GameState
 from arc_cognitive_bridge import ArcCognitiveBridge
 from arc_spectral_agency import AgencySpectralScanner, SpectralSignature
+from arc_band import BandTuner
 
-from arc_spatial_orphans import OrphanTarget, find_spatial_orphans, frame_to_image
+from arc_spatial_orphans import (
+    OrphanTarget,
+    DOWN,
+    LEFT,
+    RIGHT,
+    UP,
+    extract_360_peripherals,
+    find_spatial_orphans,
+    frame_to_image,
+    peripheral_energy,
+)
 
 ENV_DIR = Path("/home/ai-conceptions/workspace/kaggle_arc_agi3/environment_files")
 TRIALS_DIR = Path(__file__).parent / "brain_integration_trials"
@@ -35,6 +46,7 @@ CARRY_BETA = 0.35
 INPUT_GAIN = 0.60
 LEAK_LAMBDA = 0.35
 EFFERENCE_GAIN = 0.15
+HARMONIC_WEIGHT = 0.05
 ACTION_DIM = 7
 FRAME_DIM = 64 * 64
 GRID = 64
@@ -187,6 +199,8 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
 
     res = FadingMemoryReservoir(seed=42)
     scanner = AgencySpectralScanner(state_dim=RES, action_dim=ACTION_DIM, p_pole=0.92, seed=42)
+    tuner = BandTuner(tones=31)
+    heading_dir = UP
     metrics_rows: list[dict] = []
     errors: list[str] = []
     start = time.time()
@@ -238,6 +252,14 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
 
         image = frame_to_image(fd.frame)
         frame_history.append(image)
+
+        # 360-degree egocentric retina: what is ahead vs. behind the body's focus.
+        char_x, char_y = res.spatial_argmax()
+        cues = extract_360_peripherals(image, (char_x, char_y), heading_dir, radius=4)
+        periph = peripheral_energy(cues)
+
+        # ATMR harmonic tuner: Bloch phase -> 31-tone degree -> consonance -> affordance.
+        tune = tuner.tune(phase, state_vec)
         state_history.append(state_vec.copy())
         if len(frame_history) > 30:
             frame_history.pop(0)
@@ -319,6 +341,8 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
 
         last_actions.append(action)
         last_action_id = int(action.value)
+        if last_action_id in (UP, DOWN, LEFT, RIGHT):
+            heading_dir = last_action_id
         total_actions += 1
         nxt = env.step(action, data=data, reasoning={
             "desired_action": action.name,
@@ -347,7 +371,11 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         # Qutrit governance reward: R_env + delta(orphan_score) + I(Δθ > threshold) * 0.1
         orphan_delta = orphan_score - prev_orphan_score
         prev_orphan_score = orphan_score
-        qutrit_intrinsic = float(orphan_delta) + (0.1 if phase_velocity > STUCK_THRESHOLD else 0.0)
+        qutrit_intrinsic = (
+            float(orphan_delta)
+            + (0.1 if phase_velocity > STUCK_THRESHOLD else 0.0)
+            + HARMONIC_WEIGHT * float(tune["consonance"])
+        )
         qutrit_reward = reward + qutrit_intrinsic
         qutrit_rewards.append(qutrit_reward)
 
@@ -383,6 +411,15 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "aperture_f_stop": signature.aperture_f_stop,
             "qutrit_intrinsic": round(qutrit_intrinsic, 5),
             "qutrit_reward": round(qutrit_reward, 5),
+            "tune_degree": int(tune["degree"]),
+            "harmonic_consonance": round(float(tune["consonance"]), 5),
+            "affordance": tune["affordance"],
+            "tonic_f0": tune["tonal_key"]["tonic_f0"],
+            "key_mode": tune["tonal_key"]["mode"],
+            "front_cue": round(periph.get("front_cue", 0.0), 4),
+            "rear_cue": round(periph.get("rear_cue", 0.0), 4),
+            "left_cue": round(periph.get("left_cue", 0.0), 4),
+            "right_cue": round(periph.get("right_cue", 0.0), 4),
 
 
 
@@ -415,6 +452,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         "mean_agency_surprise": round(float(np.mean([m["agency_surprise"] for m in metrics_rows])), 5) if metrics_rows else 0.0,
         "mean_spectral_radius": round(float(np.mean([m["spectral_radius"] for m in metrics_rows])), 5) if metrics_rows else 0.0,
         "qutrit_total_reward": round(float(np.sum(qutrit_rewards)), 5) if qutrit_rewards else 0.0,
+        "mean_harmonic_consonance": round(float(np.mean([m["harmonic_consonance"] for m in metrics_rows])), 5) if metrics_rows else 0.0,
         "hypotheses": hypothesis_history,
         "fatal_signatures": [list(sig) for sig in sorted(fatal_signatures, key=str)],
         "elapsed_sec": round(elapsed, 3),

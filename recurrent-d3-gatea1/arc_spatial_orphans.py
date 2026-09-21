@@ -50,6 +50,67 @@ def frame_to_image(frame) -> np.ndarray:
     return image.reshape(GRID, GRID).astype(np.float32)
 
 
+# Heading constants for the egocentric 360-degree retina.
+UP, DOWN, LEFT, RIGHT = 1, 2, 3, 4
+
+
+def extract_360_peripherals(
+    grid: np.ndarray,
+    char_pos: tuple[int, int],
+    heading_dir: int = UP,
+    radius: int = 4,
+) -> dict[str, np.ndarray]:
+    """Egocentric receptive field: Front / Rear / Left / Right around a character.
+
+    Pads the grid with edge replication so boundary cells do not clip. The local
+    ``(2*radius + 1)`` patch is split into quadrants and re-oriented by heading so
+    ``front_cue`` is always ahead of movement, ``rear_cue`` is what was just
+    vacated, and the lateral cues are the flanks.
+    """
+    x, y = int(char_pos[0]), int(char_pos[1])
+    h, w = grid.shape[:2]
+    x = max(0, min(x, w - 1))
+    y = max(0, min(y, h - 1))
+
+    padded = np.pad(grid, radius, mode="edge")
+    px, py = x + radius, y + radius
+    patch = padded[py - radius: py + radius + 1, px - radius: px + radius + 1]
+
+    c = radius
+    north = patch[:c, :]
+    south = patch[c + 1:, :]
+    west = patch[:, :c]
+    east = patch[:, c + 1:]
+
+    # Re-orient the quadrants relative to the movement heading.
+    if heading_dir == UP:
+        front, back, left, right = north, south, west, east
+    elif heading_dir == DOWN:
+        front, back, left, right = south, north, east, west
+    elif heading_dir == LEFT:
+        front, back, left, right = west, east, south, north
+    else:  # RIGHT
+        front, back, left, right = east, west, north, south
+
+    return {
+        "front_cue": front,
+        "rear_cue": back,
+        "left_cue": left,
+        "right_cue": right,
+        "local_patch": patch,
+    }
+
+
+def peripheral_energy(cues: dict[str, np.ndarray]) -> dict[str, float]:
+    """Mean activation of each egocentric cue (compact drive scalar)."""
+    return {
+        name: float(np.mean(cues[name]))
+        for name in ("front_cue", "rear_cue", "left_cue", "right_cue")
+        if name in cues
+    }
+
+
+
 def find_spatial_orphans(
     frame_history: Sequence[np.ndarray],
     state_history: Sequence[np.ndarray],
