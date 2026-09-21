@@ -192,6 +192,9 @@ modal run modal_qwen_harness.py \
 | `modal_d3_recurrent_loop.py`, `modal_epoch2_brain_forward.py` | standalone experiments, not wired |
 | `binaural_interface.py`, `brain_layer.py` | not wired (research sidecars) |
 | Kaggle `submission.jsonl` writer for Qwen runs | **not wired** (only reservoir-agent trials emit it today) |
+| **Per-click mappable board diff (`last_move_effect`)** | **NOW wired**: card reports changed cells [x,y,old,new], count, and `correlates_with_last_click`; transcript stores it per deliberation as `board_effect` |
+| **Qwen direct `experience` response** | **NOW wired**: every deliberation JSON must include `experience` ("what changed / did it correlate") -- stored in the transcript next to the computed diff |
+| **Qwen2.5-14B-Instruct** | **NOW default** (was 7B); GPU default A100-80GB; weights pre-saved on the `arc-qwen-hf-cache` volume via `modal run arc_weights_fetch.py` |
 
 
    - `candidate_probes = top_probes(obs, visited)` — brightest unvisited cells

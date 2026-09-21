@@ -149,8 +149,8 @@ STUCK_THRESHOLD = 0.001  # lowered for richer reservoir (CARRY_BETA/LEAK dynamic
 HISTORY_WINDOW = 30    # frames/states kept for spatial orphan detection
 PERIPHERAL_RADIUS = 4  # egocentric 360-degree retina radius
 BOARD_SIDE = 64        # lossless 64x64 board; A100 gives the 8k context to hold it
-DEFAULT_GPU = "A100"   # 40 GiB: holds the full 64x64 board at 8192 ctx
-DEFAULT_MODEL = "Qwen/Qwen2.5-7B-Instruct"
+DEFAULT_GPU = "A100-80GB"  # 14B bf16 (~28 GiB weights) + 8192 ctx needs 80 GB
+DEFAULT_MODEL = "Qwen/Qwen2.5-14B-Instruct"
 
 # ---------------------------------------------------------------------------
 # Richer reservoir primitives (pure NumPy, torch-free) -- importable by preflight
@@ -317,6 +317,18 @@ def top_probes(obs, visited: set, k: int = 5) -> list[dict]:
   return probes
 
 
+def frame_grid(frame) -> np.ndarray:
+  """Collapsed 64x64 int grid (layer max): the raw board cell values."""
+  if not frame:
+    return np.zeros((64, 64), dtype=np.int64)
+  grid = np.asarray(frame[0], dtype=np.int64)
+  for layer in frame[1:]:
+    grid = np.maximum(grid, np.asarray(layer, dtype=np.int64))
+  if grid.ndim == 3:
+    grid = grid.max(axis=2)
+  return grid.reshape(64, 64)
+
+
 def board_as_text(frame, side: int = BOARD_SIDE) -> str:
   """Hex render of the game frame: one char per cell, rows top->bottom.
 
@@ -359,6 +371,7 @@ def build_somatic_card(
     unreactive_steps: int = 0,
     affordance: str = "hold",
     spectral_agency: float = 0.0,
+    last_move_effect: dict | None = None,
 ) -> dict:
   """Somatic card: interoceptive + *spatial* snapshot handed to the forebrain.
 
@@ -407,6 +420,9 @@ def build_somatic_card(
           "spectral_agency": round(float(spectral_agency), 4),
       },
       "candidate_probes": list(candidate_probes or []),
+      # Mappable effect of the previous move: which cells changed, and whether
+      # the change correlates with the click coordinates.
+      "last_move_effect": dict(last_move_effect or {}),
       "last_action": dict(last_action or {}),
       "hold_remaining": int(hold_remaining),
       # tn36-style games advertise only NOOP while coordinate clicks still work.
@@ -444,9 +460,15 @@ def build_prompt(card: dict) -> str:
       "Use 'peripheral_cues' (front/rear/left/right energy) to avoid walls "
       "when moving, and treat 'somatic_feedback.is_stuck' as a signal to try "
       "a fundamentally different action.\n"
+      "The 'last_move_effect' field reports exactly what your previous move "
+      "changed: cell coordinates [x, y, old, new], how many cells, and whether "
+      "the change correlates with your click. Read it, and always include an "
+      "'experience' string in your JSON: what you perceive changed and whether "
+      "it matched your intent.\n"
       "Respond ONLY with a JSON object:\n"
       '{"action": <int>, "x": <int or null>, "y": <int or null>, '
-      '"hold_steps": 17, "reasoning": "<string>"}'
+      '"hold_steps": 17, "experience": "<what changed / did it correlate>", '
+      '"reasoning": "<string>"}'
   )
   return (
       f"<|im_start|>system\n{system}\n<|im_end|>\n"
@@ -640,6 +662,8 @@ class ArcQwenRunner:
     heading_dir = UP
     prev_theta = None
     prev_image = None
+    prev_grid = None
+    last_move_effect: dict = {}
     last_click: dict | None = None
     visited: set[tuple[int, int]] = set()
     unreactive_steps = 0
@@ -697,12 +721,39 @@ class ArcQwenRunner:
           if prev_image is not None else False
       )
       prev_image = image
+      # Mappable per-click effect: exactly which cells the previous move
+      # changed (x, y, old, new) and whether the change sits near the click.
+      grid = frame_grid(obs.frame)
+      last_move_effect = {"changed": False, "n_cells": 0, "cells": [],
+                           "correlates_with_last_click": False}
+      if prev_grid is not None:
+        diff = np.argwhere(grid != prev_grid)
+        if len(diff):
+          cells = [[int(c), int(r), int(prev_grid[r, c]), int(grid[r, c])]
+                   for r, c in diff[:40]]
+          lc = last_click or {}
+          cx, cy = lc.get("x"), lc.get("y")
+          near = (
+              isinstance(cx, int) and isinstance(cy, int)
+              and any(abs(int(c) - cx) <= 4 and abs(int(r) - cy) <= 4
+                      for r, c in diff)
+          )
+          last_move_effect = {
+              "changed": True,
+              "n_cells": int(len(diff)),
+              "cells": cells,
+              "correlates_with_last_click": bool(near),
+          }
+      prev_grid = grid
       # Outcome backfill for the previous deliberation (its move just landed):
       # this is what makes thoughts reviewable against their consequences.
       if hypotheses and "board_changed_after" not in hypotheses[-1]:
         hypotheses[-1]["board_changed_after"] = bool(board_changed)
         hypotheses[-1]["agency_surprise_after"] = round(float(agency_surprise), 4)
+        hypotheses[-1]["board_effect"] = last_move_effect
         print(f"    ↳ outcome: board_changed={bool(board_changed)} "
+              f"cells={last_move_effect.get('n_cells', 0)} "
+              f"near_click={last_move_effect.get('correlates_with_last_click', False)} "
               f"agency={round(float(agency_surprise), 4)} "
               f"levels={int(obs.levels_completed)}/{int(obs.win_levels)}")
       if tuner is not None:
@@ -742,6 +793,7 @@ class ArcQwenRunner:
             unreactive_steps=unreactive_steps,
             affordance=affordance,
             spectral_agency=spectral_agency,
+            last_move_effect=last_move_effect,
         )
         outputs = self.llm.generate([build_prompt(card)], self.sampling_params)
         raw_resp = outputs[0].outputs[0].text.strip()

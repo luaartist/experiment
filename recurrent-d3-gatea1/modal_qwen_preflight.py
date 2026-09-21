@@ -42,6 +42,7 @@ from modal_qwen_harness import (
     brightest_cell,
     build_prompt,
     build_somatic_card,
+    frame_grid,
     frame_to_drive,
     parse_hypothesis,
     phase_consonance,
@@ -107,6 +108,7 @@ def scripted_forebrain(card: dict, step: int) -> str:
         "x": x,
         "y": y,
         "hold_steps": 2,
+        "experience": f"probe click at step {step}: checking board refresh",
         "reasoning": reasoning,
     })
 
@@ -160,6 +162,8 @@ def run(game_id: str, steps: int, env_dir: str) -> dict:
   last_click: dict | None = None
   visited: set[tuple[int, int]] = set()
   unreactive_steps = 0
+  prev_grid = None
+  last_move_effect: dict = {}
   orphan_steps = 0
 
   for t in range(steps):
@@ -195,6 +199,26 @@ def run(game_id: str, steps: int, env_dir: str) -> dict:
         if prev_image is not None else False
     )
     prev_image = image
+    # Mappable per-click effect (mirror of the harness loop).
+    grid = frame_grid(obs.frame)
+    last_move_effect = {"changed": False, "n_cells": 0, "cells": [],
+                         "correlates_with_last_click": False}
+    if prev_grid is not None:
+      diff = np.argwhere(grid != prev_grid)
+      if len(diff):
+        lc = last_click or {}
+        cx, cy = lc.get("x"), lc.get("y")
+        near = (isinstance(cx, int) and isinstance(cy, int)
+                and any(abs(int(c) - cx) <= 4 and abs(int(r) - cy) <= 4
+                        for r, c in diff))
+        last_move_effect = {
+            "changed": True,
+            "n_cells": int(len(diff)),
+            "cells": [[int(c), int(r), int(prev_grid[r, c]), int(grid[r, c])]
+                      for r, c in diff[:40]],
+            "correlates_with_last_click": bool(near),
+        }
+    prev_grid = grid
     consonance = phase_consonance(phase)
     peripheral = peripheral_energy(
         extract_360_peripherals(
@@ -219,6 +243,7 @@ def run(game_id: str, steps: int, env_dir: str) -> dict:
           board_changed=board_changed,
           candidate_probes=top_probes(obs, visited),
           unreactive_steps=unreactive_steps,
+          last_move_effect=last_move_effect,
       )
       prompt = build_prompt(card)
       assert "<|im_start|>assistant" in prompt
