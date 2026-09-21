@@ -1019,13 +1019,22 @@ def main(
   `--hold N` caps the commitment hold: lower N = more deliberations.
   """
   if not skip_preflight:
-    # Lazy import: preflight imports from this module (avoids circular import).
-    from modal_qwen_preflight import run as preflight_run, test_orphan_detector
+    # The gate runs as a subprocess: the modal CLI may execute this entrypoint
+    # under an interpreter without arc_agi installed (e.g. python3.14), while
+    # the local python3 (3.12) has the full ARC toolchain. A nonzero exit
+    # aborts the run before any GPU cost.
+    import subprocess
 
+    pre_script = str(Path(__file__).parent / "modal_qwen_preflight.py")
+    cmd = ["python3", pre_script, "--game", game,
+           "--steps", str(min(steps, 10)), "--env-dir", str(ENV_LOCAL)]
     print("🧪 preflight (CPU, scripted forebrain) -- validates env, frames, "
           "card, parse, holds before GPU cost...")
-    test_orphan_detector()
-    preflight_run(game, min(steps, 10), str(ENV_LOCAL))
+    proc = subprocess.run(cmd)
+    if proc.returncode != 0:
+      raise RuntimeError(
+          f"preflight failed (exit {proc.returncode}) -- not dispatching to GPU"
+      )
     print("✅ preflight passed -- dispatching to GPU.\n")
 
   print(f"⚡ Dispatching {game} ({steps} steps) to Modal {GPU_KIND} Cloud GPU...")
