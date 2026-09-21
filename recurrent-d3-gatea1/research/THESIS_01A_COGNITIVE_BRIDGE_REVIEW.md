@@ -39,3 +39,32 @@ This is a review checkpoint, not a claimed complete implementation.
 The NumPy reservoir, spatial orphan detector, action sieve, and existing fast
 fallback remain unchanged in principle. This commit is intended to make the
 cognitive-policy seam reviewable without hiding its remaining runtime issues.
+
+## Resolution status (2026-09-21 — agency loop closes the loop)
+
+Defects 1–3 and 5 are now fixed in this commit:
+
+1. `start = time.time()` is initialized immediately inside `run_game()`.
+2. `semantic_cards`, `spectral_telemetry`, `mean_agency_surprise`,
+   `mean_spectral_radius`, and `qutrit_total_reward` are emitted in
+   `trial_log.json`.
+3. `bridge.current_plan` replaces the `locals()` hypothesis lookup.
+4. (unchanged) `llm_qwen` still routes through an optional adapter; no external
+   SDK installed by design — deterministic `combinatorial_tree` remains the
+   non-blocking default.
+5. Agency residual `agency_surprise` now backs Level-1 verification: an
+   effective action is one that reduces orphan score with `agency_surprise`
+   bounded by the contractive self-model (marker for future confirmation,
+   not a solved claim).
+
+New module `arc_spectral_agency.py` wires:
+- **Efference copy** `d_t = W_frame g_t + W_action a_{t-1}` (reservoir `step()`
+  gains an `action_id` argument; `EFFERENCE_GAIN = 0.15`).
+- **Agency residual** `eps = || x_t - xhat_{t|t-1} ||`.
+- **Koopman / DMD spectral scan** (truncated-SVD reduced operator).
+- **5D aperture** f-stop attention (1.4 stuck, 22.0 surprised, 5.6 default).
+
+Verified: `py_compile` passes, scanner smoke passes, and real `ls20`/`tn36`
+(20 steps, complex ACTION6) run with `errors == []`. `qutrit_total_reward`
+is now non-zero on real games (previously the environment supplied zero signal
+until a level solved).

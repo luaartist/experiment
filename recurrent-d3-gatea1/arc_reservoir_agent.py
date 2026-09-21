@@ -23,6 +23,7 @@ from pathlib import Path
 from arc_agi import Arcade, OperationMode
 from arcengine import GameAction, GameState
 from arc_cognitive_bridge import ArcCognitiveBridge
+from arc_spectral_agency import AgencySpectralScanner, SpectralSignature
 
 from arc_spatial_orphans import OrphanTarget, find_spatial_orphans, frame_to_image
 
@@ -33,6 +34,8 @@ RES = 729
 CARRY_BETA = 0.35
 INPUT_GAIN = 0.60
 LEAK_LAMBDA = 0.35
+EFFERENCE_GAIN = 0.15
+ACTION_DIM = 7
 FRAME_DIM = 64 * 64
 GRID = 64
 
@@ -40,18 +43,35 @@ GRID = 64
 class FadingMemoryReservoir:
     """Leaky echo-state reservoir: x' = (1-leak)*x + leak*tanh(carry*x + gain*(W_in@u))."""
 
-    def __init__(self, res: int = RES, frame_dim: int = FRAME_DIM, seed: int = 42) -> None:
+    def __init__(
+        self,
+        res: int = RES,
+        frame_dim: int = FRAME_DIM,
+        action_dim: int = ACTION_DIM,
+        seed: int = 42,
+    ) -> None:
         rng = np.random.default_rng(seed)
         self.W_in = rng.standard_normal((res, frame_dim)).astype(np.float32)
         self.W_in /= np.sqrt(frame_dim)
+        # Efference copy: maps discrete action -> state-space drive (agency loop).
+        self.W_action = (rng.standard_normal((res, action_dim)) * 0.05).astype(np.float32)
+        self.action_dim = action_dim
         # Spatial readout: transposed linear layer 729 -> 64x64 for ACTION6 argmax
         self.W_spatial = rng.standard_normal((GRID * GRID, res)).astype(np.float32)
         self.W_spatial /= np.sqrt(res)
         self.x = np.zeros(res, dtype=np.float32)
         self.history: list[np.ndarray] = []
 
-    def step(self, drive: np.ndarray) -> np.ndarray:
-        pre = CARRY_BETA * self.x + INPUT_GAIN * (self.W_in @ drive)
+    def step(self, drive: np.ndarray, action_id: int | None = None) -> np.ndarray:
+        """Closed-loop step: frame drive + efference copy of the last action."""
+        eff = np.zeros(self.action_dim, dtype=np.float32)
+        if action_id is not None and 0 <= action_id < self.action_dim:
+            eff[action_id] = 1.0
+        pre = (
+            CARRY_BETA * self.x
+            + INPUT_GAIN * (self.W_in @ drive)
+            + EFFERENCE_GAIN * (self.W_action @ eff)
+        )
         act = np.tanh(pre.astype(np.float64)).astype(np.float32)
         self.x = (1.0 - LEAK_LAMBDA) * self.x + LEAK_LAMBDA * act
         self.history.append(self.x.copy())
@@ -166,13 +186,19 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         return {"game": game_id, "error": "env not found"}
 
     res = FadingMemoryReservoir(seed=42)
+    scanner = AgencySpectralScanner(state_dim=RES, action_dim=ACTION_DIM, p_pole=0.92, seed=42)
     metrics_rows: list[dict] = []
     errors: list[str] = []
+    start = time.time()
 
     fd = env.reset()
     total_actions = 0
+    last_action_id: int | None = None
     last_score = 0
     gov_rewards: list[float] = []
+    qutrit_rewards: list[float] = []
+    prev_orphan_score = 0.0
+    spectral_telemetry: list[dict] = []
     success_proxy = 0.0
     final_state = "n/a"
     frame_history: list[np.ndarray] = []
@@ -194,7 +220,11 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     for t in range(steps):
 
         drive = frame_to_drive(fd.frame)
-        state_vec = res.step(drive)
+        state_vec = res.step(drive, last_action_id)
+
+        # Agency residual + Koopman spectral scan (efference-copy based self-model)
+        agency_surprise, signature = scanner.record_transition_and_evaluate(state_vec, last_action_id)
+        spectral_telemetry.append(signature.as_dict())
 
         tail = res.history[-2:] if len(res.history) >= 2 else [drive, drive]
         waveform = float(np.linalg.norm(tail[-1] - tail[-2]))
@@ -288,6 +318,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             data = None
 
         last_actions.append(action)
+        last_action_id = int(action.value)
         total_actions += 1
         nxt = env.step(action, data=data, reasoning={
             "desired_action": action.name,
@@ -313,6 +344,13 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         win_levels = nxt.win_levels
         success_proxy = float(nxt.levels_completed) / max(float(win_levels), 1.0)
 
+        # Qutrit governance reward: R_env + delta(orphan_score) + I(Δθ > threshold) * 0.1
+        orphan_delta = orphan_score - prev_orphan_score
+        prev_orphan_score = orphan_score
+        qutrit_intrinsic = float(orphan_delta) + (0.1 if phase_velocity > STUCK_THRESHOLD else 0.0)
+        qutrit_reward = reward + qutrit_intrinsic
+        qutrit_rewards.append(qutrit_reward)
+
         metrics_rows.append({
             "step": t,
             "action": action.name,
@@ -334,10 +372,17 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "vliw_orphan_target": f"{orphan_target.x},{orphan_target.y}" if orphan_target else "NONE",
             "vliw_recovery_phase": "HOLD" if stuck else "ACTIVE",
             "forebrain_trigger": trigger if should_deliberate else "hold" if bridge.active_hold > 0 else "none",
-            "hypothesis_action": hypothesis.action if 'hypothesis' in locals() and (should_deliberate or bridge.active_hold > 0) else "",
+            "hypothesis_action": bridge.current_plan.action if bridge.current_plan is not None else "",
             "hypothesis_hold_remaining": bridge.active_hold,
             "sieve_changed": 1 if sieve_changed else 0,
             "frame_layers": len(nxt.frame),
+            "agency_surprise": round(agency_surprise, 5),
+            "spectral_radius": round(signature.spectral_radius, 5),
+            "phase_coherence": round(signature.phase_coherence, 5),
+            "is_periodic_attractor": 1 if signature.is_periodic_attractor else 0,
+            "aperture_f_stop": signature.aperture_f_stop,
+            "qutrit_intrinsic": round(qutrit_intrinsic, 5),
+            "qutrit_reward": round(qutrit_reward, 5),
 
 
 
@@ -365,6 +410,11 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         "sieve_count": sieve_count,
         "hypothesis_count": len(hypothesis_history),
         "semantic_card_count": len(semantic_cards),
+        "semantic_cards": semantic_cards,
+        "spectral_telemetry": spectral_telemetry,
+        "mean_agency_surprise": round(float(np.mean([m["agency_surprise"] for m in metrics_rows])), 5) if metrics_rows else 0.0,
+        "mean_spectral_radius": round(float(np.mean([m["spectral_radius"] for m in metrics_rows])), 5) if metrics_rows else 0.0,
+        "qutrit_total_reward": round(float(np.sum(qutrit_rewards)), 5) if qutrit_rewards else 0.0,
         "hypotheses": hypothesis_history,
         "fatal_signatures": [list(sig) for sig in sorted(fatal_signatures, key=str)],
         "elapsed_sec": round(elapsed, 3),

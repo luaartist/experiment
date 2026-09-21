@@ -62,6 +62,9 @@ def main() -> None:
             "sieve_count": result.get("sieve_count", 0),
             "hypothesis_count": result.get("hypothesis_count", 0),
             "semantic_card_count": result.get("semantic_card_count", 0),
+            "mean_agency_surprise": result.get("mean_agency_surprise", 0.0),
+            "mean_spectral_radius": result.get("mean_spectral_radius", 0.0),
+            "qutrit_total_reward": result.get("qutrit_total_reward", 0.0),
             "fatal_signatures": len(result.get("fatal_signatures", [])),
             "errors": len(result.get("errors", [])),
 

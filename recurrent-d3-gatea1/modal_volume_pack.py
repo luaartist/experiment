@@ -46,6 +46,7 @@ def build_tarball() -> Path:
     for name in [
         "arc_reservoir_agent.py",
         "arc_cognitive_bridge.py",
+        "arc_spectral_agency.py",
 
         "cognitive_bridge_smoke.py",
 
