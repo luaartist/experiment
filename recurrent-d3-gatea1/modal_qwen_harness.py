@@ -35,6 +35,15 @@ from arc_spatial_orphans import (
     peripheral_energy,
 )
 
+from arc_beliefs import (
+    HypothesisLedger,
+    frame_layer_hashes,
+    observed_delta,
+    settled_grid,
+    sha256_array,
+    verdict_for,
+)
+
 app = modal.App("arc-agi3-qwen-agent")
 
 # Local offline game files (mounted into the container at startup, not baked in)
@@ -371,6 +380,9 @@ def build_somatic_card(
     affordance: str = "hold",
     spectral_agency: float = 0.0,
     last_move_effect: dict | None = None,
+    belief_state: dict | None = None,
+    observed_delta: dict | None = None,
+    belief_update: str = "",
 ) -> dict:
   """Somatic card: interoceptive + *spatial* snapshot handed to the forebrain.
 
@@ -422,6 +434,10 @@ def build_somatic_card(
       # Mappable effect of the previous move: which cells changed, and whether
       # the change correlates with the click coordinates.
       "last_move_effect": dict(last_move_effect or {}),
+      # Settled-transition attribution + falsifiable causal-belief state.
+      "observed_delta": dict(observed_delta or {}),
+      "belief_state": dict(belief_state or {}),
+      "belief_update": belief_update,
       "last_action": dict(last_action or {}),
       "hold_remaining": int(hold_remaining),
       # tn36-style games advertise only NOOP while coordinate clicks still work.
@@ -459,14 +475,21 @@ def build_prompt(card: dict) -> str:
       "Use 'peripheral_cues' (front/rear/left/right energy) to avoid walls "
       "when moving, and treat 'somatic_feedback.is_stuck' as a signal to try "
       "a fundamentally different action.\n"
-      "The 'last_move_effect' field reports exactly what your previous move "
-      "changed: cell coordinates [x, y, old, new], how many cells, and whether "
-      "the change correlates with your click. Read it, and always include an "
-      "'experience' string in your JSON: what you perceive changed and whether "
-      "it matched your intent.\n"
+      "Causal protocol: every move must cite a hypothesis. Include in your "
+      "JSON: \"hypothesis_id\" (the next unused id, e.g. H3), \"prediction\" "
+      "as {\"cells\": [[x, y], ...], \"kind\": \"toggle|appear|disappear|move|"
+      "none\"}, and \"confidence\" in 0..1.\n"
+      "After each of your moves, 'observed_delta' reports the settled "
+      "transition (changed cells [x, y, old, new, distance]) and "
+      "'belief_update' tells you machine-verified verdicts. NEVER cite a "
+      "hypothesis listed in 'belief_state.falsified_hypotheses'; if your last "
+      "prediction was contradicted, propose the next id and update your model "
+      "of the game.\n"
       "Respond ONLY with a JSON object:\n"
       '{"action": <int>, "x": <int or null>, "y": <int or null>, '
-      '"hold_steps": 17, "experience": "<what changed / did it correlate>", '
+      '"hold_steps": 17, "hypothesis_id": "<id>", '
+      '"prediction": {"cells": [[x, y]], "kind": "toggle"}, '
+      '"confidence": 0.5, "experience": "<what changed / did it correlate>", '
       '"reasoning": "<string>"}'
   )
   return (
@@ -691,12 +714,13 @@ class ArcQwenRunner:
 
   @modal.method()
   def run_game(self, game_id: str = "tn36", steps: int = 20,
-               hold_len: int = DEFAULT_HOLD) -> dict:
+               hold_len: int = DEFAULT_HOLD, forebrain: str = "qwen",
+               seed: int = 0) -> dict:
     from arc_agi import Arcade, OperationMode
     from arcengine import GameAction, GameState
 
     print(f"🎮 [Modal Cloud] {self.model_id} playing {game_id} ({steps} steps)...")
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(seed)
     arcade = Arcade(
         operation_mode=OperationMode.OFFLINE, environments_dir="/root/games"
     )
@@ -736,6 +760,13 @@ class ArcQwenRunner:
     prev_grid = None
     last_move_effect: dict = {}
     last_click: dict | None = None
+    # Causal-belief state: falsifiable hypotheses + settled-transition ledger.
+    ledger = HypothesisLedger()
+    prev_settled = None
+    pre_action_sha = ""
+    issued_hyp: dict | None = None
+    last_delta: dict = {}
+    last_correction = ""
     visited: set[tuple[int, int]] = set()
     unreactive_steps = 0
 
@@ -816,6 +847,59 @@ class ArcQwenRunner:
               "correlates_with_last_click": bool(near),
           }
       prev_grid = grid
+      # Action-to-transition ledger: attribute the PREVIOUS move's effect to
+      # its settled transition (all returned frames hashed; delta measured
+      # from the pre-action frame to the settled frame, distance recorded,
+      # never required -- nonlocal effects are data, not violations).
+      if prev_settled is not None:
+        last_delta = observed_delta(
+            prev_settled, grid,
+            click=(last_click.get("x"), last_click.get("y"))
+            if (last_click and isinstance(last_click.get("x"), int)
+                and isinstance(last_click.get("y"), int)) else None,
+        )
+        verdict = verdict_for(
+            (issued_hyp or {}).get("prediction"), last_delta
+        )
+        status = ledger.verify(
+            (issued_hyp or {}).get("id", ""), verdict, last_delta, t
+        ) if issued_hyp else "none"
+        last_correction = ledger.correction(
+            (issued_hyp or {}).get("id"), verdict, last_delta
+        )
+        if trial_log and "transition" not in trial_log[-1]:
+          prev_levels = trial_log[-1].get("levels_completed", 0)
+          if int(obs.levels_completed) > prev_levels:
+            event = "WON_LEVEL"
+          elif obs.state.name == "GAME_OVER":
+            event = "GAME_OVER"
+          elif obs.state.name == "WIN":
+            event = "WIN"
+          else:
+            event = "move"
+          trial_log[-1]["transition"] = {
+              "step": trial_log[-1].get("step"),
+              "pre_frame_sha256": pre_action_sha,
+              "agent_intent": {
+                  "hypothesis_id": (issued_hyp or {}).get("id"),
+                  "prediction": (issued_hyp or {}).get("prediction"),
+                  "claimed_experience": (issued_hyp or {}).get("experience"),
+              },
+              "requested_action": {
+                  "type": trial_log[-1].get("action"),
+                  "x": last_click.get("x") if last_click else None,
+                  "y": last_click.get("y") if last_click else None,
+              },
+              "transition_frames": frame_layer_hashes(obs.frame),
+              "settled_frame_sha256": sha256_array(grid),
+              "observed_delta": last_delta,
+              "prediction_verdict": verdict,
+              "verify_status": status,
+              "event": event,
+          }
+          trial_log[-1]["event"] = event
+      issued_hyp = None
+      prev_settled = settled_grid(obs.frame)
       # Outcome backfill for the previous deliberation (its move just landed):
       # this is what makes thoughts reviewable against their consequences.
       if hypotheses and "board_changed_after" not in hypotheses[-1]:
@@ -865,16 +949,47 @@ class ArcQwenRunner:
             affordance=affordance,
             spectral_agency=spectral_agency,
             last_move_effect=last_move_effect,
+            belief_state=ledger.state(),
+            observed_delta=last_delta,
+            belief_update=last_correction,
         )
-        outputs = self.llm.generate([build_prompt(card)], self.sampling_params)
-        raw_resp = outputs[0].outputs[0].text.strip()
-        parsed = parse_hypothesis(
-            raw_resp, obs.available_actions, default_hold=hold_len
-        )
+        if self.forebrain == "random":
+          # Seeded random baseline: legal action, hypothesis registered the
+          # same way, so it is comparable under the identical budget.
+          aid = int(rng.choice(list(obs.available_actions) or [1]))
+          act_r = GameAction.from_id(aid)
+          data_r = ({"x": int(rng.integers(0, 64)),
+                     "y": int(rng.integers(0, 64))}
+                    if act_r.is_complex() else None)
+          hid = ledger.next_id()
+          prediction = ({"cells": [[data_r["x"], data_r["y"]]],
+                         "kind": "toggle"} if data_r
+                        else {"cells": [], "kind": "none"})
+          raw_resp = json.dumps({
+              "action": aid, "x": data_r["x"] if data_r else None,
+              "y": data_r["y"] if data_r else None, "hold_steps": 1,
+              "hypothesis_id": hid, "prediction": prediction,
+              "confidence": 0.5, "experience": "random baseline probe",
+              "reasoning": "random baseline (seeded)", "parse_ok": True,
+          })
+          parsed = json.loads(raw_resp)
+        else:
+          outputs = self.llm.generate([build_prompt(card)], self.sampling_params)
+          raw_resp = outputs[0].outputs[0].text.strip()
+          parsed = parse_hypothesis(
+              raw_resp, obs.available_actions, default_hold=hold_len
+          )
+        hid = str(parsed.get("hypothesis_id") or ledger.next_id())
+        citation_status = ledger.cite(hid)
+        if hid not in ledger.items:
+          ledger.propose(hid, parsed.get("prediction"), t,
+                         str(parsed.get("reasoning", "")))
         current_action, current_data, active_hold = resolve_action(
             parsed, obs.available_actions, orphan_target=orphan_target,
             max_hold=hold_len,
         )
+        issued_hyp = {"id": hid, "prediction": parsed.get("prediction"),
+                      "experience": parsed.get("experience", "")}
         # Full deliberation transcript: everything the forebrain saw, thought,
         # and chose. Stored in the ledger for after-the-fact review; the
         # thoughts + choice are also streamed live below (Ctrl-C stops the run).
@@ -883,6 +998,8 @@ class ArcQwenRunner:
             "atmr_31_degree": phase,
             "raw_response": raw_resp,   # full, untruncated
             "reasoning": str(parsed.get("reasoning", "")),
+            "hypothesis_id": hid,
+            "citation": citation_status,
             "chosen": {
                 "action": int(current_action.value),
                 "x": (current_data or {}).get("x"),
@@ -909,6 +1026,7 @@ class ArcQwenRunner:
           active_hold -= 1
 
       # 4. Execute the move (step() returns None on engine failure)
+      pre_action_sha = sha256_array(prev_settled) if prev_settled is not None else ""
       last_action_id = int(current_action.value)
       last_click = (
           {"action": last_action_id,
@@ -1001,6 +1119,8 @@ def main(
     warmup: int = 0,
     warmup_game: str = "",
     feedback: bool = False,
+    forebrain: str = "qwen",
+    seed: int = 0,
     skip_preflight: bool = False,
     out: str = "",
 ):
@@ -1063,7 +1183,8 @@ def main(
       )
     print()
 
-  result = runner.run_game.remote(game, steps, hold_len=hold)
+  result = runner.run_game.remote(game, steps, hold_len=hold,
+                                  forebrain=forebrain, seed=seed)
 
   if feedback:
     print("\n📋 QoS feedback on scored run:")
@@ -1086,3 +1207,58 @@ def main(
     n_div = write_divergence_log(result, out_path.parent / "divergence.json")
     print(f"💾 submission.jsonl + divergence.json written "
           f"(divergences: {n_div})")
+    # Provenance bundle: manifest + per-step trace JSONL + metrics parquet.
+    import hashlib
+    import inspect
+    import platform
+    import subprocess as sp
+    from datetime import datetime, timezone
+
+    out_dir = out_path.parent
+    try:
+      git_sha = sp.run(["git", "rev-parse", "--short", "HEAD"],
+                       cwd=str(Path(__file__).parent),
+                       capture_output=True, text=True).stdout.strip()
+    except Exception:
+      git_sha = "unknown"
+    key_files: dict[str, str] = {}
+    for name in ("modal_qwen_harness.py", "modal_qwen_preflight.py",
+                 "arc_beliefs.py", "arc_spatial_orphans.py",
+                 "arc_band.py", "arc_spectral_agency.py"):
+      fp = Path(__file__).parent / name
+      if fp.exists():
+        key_files[name] = hashlib.sha256(fp.read_bytes()).hexdigest()
+    manifest = {
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "git_sha": git_sha,
+        "model": model,
+        "gpu": GPU_KIND,
+        "forebrain": forebrain,
+        "seed": seed,
+        "steps": steps,
+        "hold": hold,
+        "max_model_len": 8192,
+        "python": platform.python_version(),
+        "prompt_template_sha256": hashlib.sha256(
+            inspect.getsource(build_prompt).encode()).hexdigest(),
+        "key_files_sha256": key_files,
+    }
+    (out_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8")
+    with open(out_dir / "trace.jsonl", "w", encoding="utf-8") as tf:
+      for row in result.get("trial_log", []):
+        rec = {"step": row.get("step"), "event": row.get("event"),
+               "action": row.get("action"), "data": row.get("data"),
+               "levels_completed": row.get("levels_completed")}
+        if row.get("transition"):
+          rec["transition"] = row["transition"]
+        tf.write(json.dumps(rec) + "\n")
+    try:
+      import pandas as pd
+
+      pd.DataFrame(result.get("trial_log", [])).drop(
+          columns=["data"], errors="ignore"
+      ).to_parquet(out_dir / "metrics.parquet")
+    except Exception as exc:
+      print(f"(metrics parquet skipped: {type(exc).__name__})")
+    print("💾 manifest.json + trace.jsonl + metrics.parquet written")
