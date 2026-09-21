@@ -32,6 +32,17 @@ the live files are at the experiment root. This folder is a recoverable snapshot
   - `quantum_flow_trainer_sql.py` (per-flavor safety bounds)
   - `PI_FALLBACK_STATUS.md` (π variation)
 
+- `wolfram_mesh/` — `CLOUD_NOTEBOOK_SEED_MESH.wl` (+ seed/geometry/mnemonic) —
+  Koopman spectral question source.
+- `koopman_spectral/` — `multi_model_spectral_scan.py` — DMD/Koopman blueprint.
+- `dynamicflux_5d/` — `MUSE-BRAINFLOW-5D-INTEGRATION.md` + wrapper + core.
+- `dynamicflux_lean/` — `DynamicFluxSeed.lean` + `DynamicFluxClayBridge.lean`.
+- `jepa_bridge/` — `jepa_bridge.py` (JEPA waveform).
+- `qutrit_governance/` — governance_tokens mirror + `quantum_governance_framework.py`.
+See `GLOSSED_OVER_FULFILLMENT.md` for the correlation of the three missing bridges
+(efference copy, Koopman spectrum, 5D aperture) and the master
+`research/FRAMEWORKS_FULFILLMENT_CHECKLIST.md`.
+
 ## Remapping notes (what was wrong, what to reuse)
 
 1. `arc_jepa_poc.py` + `arc_kaggle_test.py` assume
