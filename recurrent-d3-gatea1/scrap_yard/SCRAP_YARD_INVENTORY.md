@@ -43,6 +43,16 @@ See `GLOSSED_OVER_FULFILLMENT.md` for the correlation of the three missing bridg
 (efference copy, Koopman spectrum, 5D aperture) and the master
 `research/FRAMEWORKS_FULFILLMENT_CHECKLIST.md`.
 
+### Second sweep (2026-09-21, user-provided paths)
+- `simplified_framework/` — 3 simplified engines + `monitor_chunks/` (rebuild spec).
+- `ipfs_hash_locker/` — offline encrypted versioning + hash tracking (provenance/hasher/hlk/crypto/ipfs_client).
+- `self_learning/` — self_learning_engine + 2 context-bleeding analyses.
+- `grok_chat_bleed/` — grok chat→code bleed notes + autonomous file writing.
+- `ring_zero_actuation/` — ring-zero / CUDA-liberation / hipify lockpick sources.
+Heavy folders (DynoFlux_Backups full_workspace_backup_new, DynaLLM, tribev2 weights,
+SoftwareSystemModel brainstorm) are **NOTE-ONLY** — see
+`research/PROVENANCE_DECISIONS_20260921.md` for the full copy-vs-note map.
+
 ## Remapping notes (what was wrong, what to reuse)
 
 1. `arc_jepa_poc.py` + `arc_kaggle_test.py` assume

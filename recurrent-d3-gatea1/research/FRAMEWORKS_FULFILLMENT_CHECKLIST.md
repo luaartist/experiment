@@ -75,6 +75,24 @@ Status legend:
 | G2 | Full `000_EEG_CLI` simplified PI variation | `[REBUILD][PARTIAL]` ⚠ | `000_EEG_CLI/EEG_Competition/SPACE_FREQUENCIES/` |
 | G3 | qutrit bridges inside EEG prototypes | `[LOCATED][NOT-CLONED]` ⚠ | `000_EEG_CLI/.../Quantum_Prototypes/quantum_qutrit_bridge_enhanced.py` |
 
+## H. Simplified framework, IPFS, self-learning, ring-zero (second sweep)
+
+| # | Framework / Part | Status | Location |
+|---|---|---|---|
+| H1 | Simplified engines (marker + advanced + monitor chunks) | `[CLONED]` ✓ | `scrap_yard/simplified_framework/` |
+| H2 | IPFS hash locker (offline encrypted versioning + hash tracking) | `[CLONED]` ✓ | `scrap_yard/ipfs_hash_locker/` |
+| H3 | Self-learning engine + context-bleeding analysis | `[CLONED]` ✓ | `scrap_yard/self_learning/` |
+| H4 | Grok chat→code bleed + autonomous file writing | `[CLONED]` ✓ | `scrap_yard/grok_chat_bleed/` |
+| H5 | Ring-zero actuation / CUDA liberation | `[CLONED]` ✓ | `scrap_yard/ring_zero_actuation/` |
+| H6 | DynoFlux_Backups full_workspace_backup_new | `[NOTE-ONLY]` ⚠ | `DynoFlux_AI_Implementation/Backups/.../full_workspace_backup_new/` (Self_Learning_AI 317MB) |
+| H7 | DynaLLM (jepa-heavy, awareness, GPU) | `[NOTE-ONLY]` ⚠ | `/home/ai-conceptions/workspace/DynaLLM/` |
+| H8 | tribev2 extraction (tree→pt model, weights) | `[NOTE-ONLY]` ⚠ | `LABLAB/.../7/tribev2_repo copy/` (weights + 1.7MB ipynb) |
+| H9 | SoftwareSystemModel (workspace root — brainstorm) | `[NOTE-ONLY]` ⚠ | `/home/ai-conceptions/workspace/SoftwareSystemModel/brainstorm/` |
+
+See `research/PROVENANCE_DECISIONS_20260921.md` for the full copy-vs-note map and
+correlation of each to the agent runtime (IPFS↔hash-lock, ring-zero↔.pt tree model,
+bleeding↔API-less framing).
+
 ---
 
 ## Immediate fulfillment plan (next push)
