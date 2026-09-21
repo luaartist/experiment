@@ -1,0 +1,17 @@
+{
+  "game": "sb26",
+  "actions_taken": 20,
+  "final_state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 8,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.267,
+  "mean_phase_velocity": 0.00132,
+  "escape_count": 9,
+  "orphan_count": 8,
+  "sieve_count": 0,
+  "fatal_signatures": [],
+  "elapsed_sec": 0.046,
+  "errors": []
+}

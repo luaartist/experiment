@@ -1,0 +1,35 @@
+[
+  {
+    "spectral_radius": 0.92,
+    "leak_rate": 0.08,
+    "shape": [
+      48,
+      2
+    ],
+    "finite": true,
+    "output_rms": 28.4029959340977,
+    "section_11_corridor_point": true
+  },
+  {
+    "spectral_radius": 0.8,
+    "leak_rate": 0.35,
+    "shape": [
+      48,
+      2
+    ],
+    "finite": true,
+    "output_rms": 1.4475685481508682,
+    "section_11_corridor_point": true
+  },
+  {
+    "spectral_radius": 0.95,
+    "leak_rate": 0.08,
+    "shape": [
+      48,
+      2
+    ],
+    "finite": true,
+    "output_rms": 31.482077818236814,
+    "section_11_corridor_point": true
+  }
+]

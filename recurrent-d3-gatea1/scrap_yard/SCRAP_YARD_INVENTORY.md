@@ -21,7 +21,11 @@ the live files are at the experiment root. This folder is a recoverable snapshot
     `CORRELATION_SAFE_ANGLE_ALPHA.md`.
   - `quantum-5d-hilbert-functions.js`, `QUANTUM_HTML_ANALYSIS.md`,
     `QUANTUM_INFRASTRUCTURE_ANALYSIS.md` — 14_Quantum_HTML_Visualizations source.
-- `eeg_cli_alpha_pi/` — **NEW** cloned alpha/angle/π source from `000_EEG_CLI`:
+- `software_system_model_contracts/` — cloned Lean contract snapshots for
+  Reservoir/T3, Trading/OrderSieve, Storage/AppendLedger, Topology/DagOrdering,
+  and CorePipelineChain; mapped in `SOFTWARE_SYSTEM_MODEL_ARC_INTEGRATION_20260921.md`.
+- `arc_spatial_orphans.py` — ARC spatial orphan detector; separate from the
+  static VLIW `detect_orphans.py` source scanner.
   - `test_tph_quantum_readiness.py` (alpha=0.5 → angle=2π·alpha → ry)
   - `sqlquantum_ibm_bridge.py` (byte→2π·norm→ry/rz, CNOT join)
   - `quantum_mesh_launcher_729.py` (729×729 entanglement)

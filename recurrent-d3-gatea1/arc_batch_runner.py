@@ -58,11 +58,15 @@ def main() -> None:
             "total_reward": result.get("total_reward", 0.0),
             "mean_phase_velocity": result.get("mean_phase_velocity", 0.0),
             "escape_count": result.get("escape_count", 0),
+            "orphan_count": result.get("orphan_count", 0),
+            "sieve_count": result.get("sieve_count", 0),
+            "fatal_signatures": len(result.get("fatal_signatures", [])),
             "errors": len(result.get("errors", [])),
         })
         print(f"  {g:6s} actions={result.get('actions_taken',0):3d} "
               f"levels={result.get('levels_completed',0)}/{result.get('win_levels',0)} "
-              f"escape={result.get('escape_count',0)} errs={len(result.get('errors', []))}")
+              f"escape={result.get('escape_count',0)} orphan={result.get('orphan_count',0)} "
+              f"sieve={result.get('sieve_count',0)} errs={len(result.get('errors', []))}")
 
     # aggregate CSV
     agg_path = batch_dir / "aggregates.csv"

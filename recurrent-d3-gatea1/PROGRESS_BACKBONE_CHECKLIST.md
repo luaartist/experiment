@@ -80,6 +80,15 @@ Wheel source: `/home/ai-conceptions/workspace/kaggle_arc_agi3/arc_agi_3_wheels/`
       backbone engine, modular stagger controller, temporal folder, pipelined
       kernel, orphan scanner, and stagger/dependency evidence.
 - [x] VLIW sidecar compileall passes; it does not block the NumPy ARC path.
+- [x] `arc_spatial_orphans.py` implements frame-variance / low-state-correlation
+      orphan targeting; `arc_reservoir_agent.py` uses it for directed ACTION6
+      probes when `Δθ < 0.005`.
+- [x] Compartment-11 observed-fatal-action sieve and VLIW slot telemetry added
+      (`primary`, `speculative_probe`, `orphan_target`, `recovery_phase`).
+- [x] SoftwareSystemModel Lean contract snapshot cloned to
+      `scrap_yard/software_system_model_contracts/` (reservoir, sieve, ledger,
+      topology, core pipeline).
+
 
 ## Policy
 

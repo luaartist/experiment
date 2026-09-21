@@ -50,10 +50,13 @@ def build_tarball() -> Path:
         "arc_jepa_poc.py",
         "arc_kaggle_test.py",
         "requirements-optional.txt",
+        "arc_spatial_orphans.py",
         "reservoirpy_compat_smoke.py",
+        "reservoirpy_corridor_comparison.py",
         "model_line_summary.py",
     ]:
         p = ROOT / name
+
         _warn_missing(p)
         entries.append((p, name))
     # 3. research + checklist + scrap yard + trials

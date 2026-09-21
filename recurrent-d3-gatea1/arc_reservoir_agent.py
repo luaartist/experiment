@@ -23,6 +23,7 @@ import numpy as np
 
 from arc_agi import Arcade, OperationMode
 from arcengine import GameAction, GameState
+from arc_spatial_orphans import OrphanTarget, find_spatial_orphans, frame_to_image
 
 ENV_DIR = Path("/home/ai-conceptions/workspace/kaggle_arc_agi3/environment_files")
 TRIALS_DIR = Path(__file__).parent / "brain_integration_trials"
@@ -124,7 +125,38 @@ def escape_limit_cycle(state_vec, available_actions, last_actions, res=None):
             data = {"x": int((x + 32) % 64), "y": int((y + 32) % 64)}
         else:
             data = _complex_data(state_vec, None)
+
+
     return action, data
+
+
+def action_signature(action: GameAction, data: dict | None) -> tuple:
+    """Stable signature for the current trial's observed action history."""
+    if action.is_complex() and data:
+        return action.name, int(data.get("x", -1)), int(data.get("y", -1))
+    return (action.name,)
+
+
+def action_sieve(action, data, fatal_signatures, available_actions, res):
+    """Compartment-11 runtime sieve based on observed fatal transitions only."""
+    if action_signature(action, data) not in fatal_signatures:
+        return action, data, False
+    safe = [GameAction.from_id(a) for a in available_actions
+            if action_signature(GameAction.from_id(a), None) not in fatal_signatures]
+    if not safe:
+        return action, data, False
+    candidate = safe[0]
+    candidate_data = _complex_data(res.x, res) if candidate.is_complex() else None
+    return candidate, candidate_data, True
+
+
+def speculative_probe_name(action, available_actions) -> str:
+    """Name the next available action held in the speculative VLIW slot."""
+    for raw in available_actions:
+        candidate = GameAction.from_id(raw)
+        if candidate is not action:
+            return candidate.name
+    return "NONE"
 
 
 def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
@@ -142,6 +174,11 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     gov_rewards: list[float] = []
     success_proxy = 0.0
     final_state = "n/a"
+    frame_history: list[np.ndarray] = []
+    state_history: list[np.ndarray] = []
+    fatal_signatures: set[tuple] = set()
+    sieve_count = 0
+    orphan_count = 0
     win_levels = 0
     prev_phase = None
     phase_velocities: list[float] = []
@@ -164,14 +201,38 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         prev_phase = phase
         phase_velocities.append(phase_velocity)
 
-        # Limit-cycle escape reflex: if stuck, force an orthogonal action
+        image = frame_to_image(fd.frame)
+        frame_history.append(image)
+        state_history.append(state_vec.copy())
+        if len(frame_history) > 30:
+            frame_history.pop(0)
+            state_history.pop(0)
+
+        orphan_target: OrphanTarget | None = find_spatial_orphans(frame_history, state_history)
+        if orphan_target is not None:
+            orphan_count += 1
+
+        # Limit-cycle escape reflex: direct ACTION6 to the highest-scoring orphan.
         stuck = bool(t > 10 and phase_velocity < STUCK_THRESHOLD)
-        if stuck:
+        if stuck and orphan_target is not None and 6 in fd.available_actions:
+            action = GameAction.ACTION6
+            data = {"x": orphan_target.x, "y": orphan_target.y}
+            escape_count += 1
+            escape_mode = "orphan_directed"
+        elif stuck:
             action, data = escape_limit_cycle(state_vec, fd.available_actions,
                                               last_actions, res)
             escape_count += 1
+            escape_mode = "fallback_orthogonal"
         else:
             action, data = choose_action(state_vec, fd.available_actions, res)
+            escape_mode = "none"
+
+        action, data, sieve_changed = action_sieve(
+            action, data, fatal_signatures, fd.available_actions, res
+        )
+        if sieve_changed:
+            sieve_count += 1
         last_actions.append(action)
         total_actions += 1
         nxt = env.step(action, data=data, reasoning={
@@ -180,10 +241,16 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "waveform": waveform,
             "phase_velocity": phase_velocity,
             "escape": stuck,
+            "escape_mode": escape_mode,
+            "orphan_target": orphan_target.as_dict() if orphan_target else None,
+            "sieve_changed": bool(sieve_changed),
         })
         if nxt is None:
             errors.append(f"step {t}: env.step returned None")
             break
+
+        if nxt.state is GameState.GAME_OVER:
+            fatal_signatures.add(action_signature(action, data))
 
         reward = float(nxt.levels_completed - last_score)
         last_score = nxt.levels_completed
@@ -203,7 +270,18 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             "waveform": round(waveform, 4),
             "phase_velocity": round(phase_velocity, 5),
             "escape": 1 if stuck else 0,
+            "escape_mode": escape_mode,
+            "orphan_x": orphan_target.x if orphan_target else "",
+            "orphan_y": orphan_target.y if orphan_target else "",
+            "orphan_score": round(orphan_target.score, 5) if orphan_target else 0.0,
+            "vliw_primary_action": action.name,
+            "vliw_speculative_probe": speculative_probe_name(action, fd.available_actions),
+            "vliw_orphan_target": f"{orphan_target.x},{orphan_target.y}" if orphan_target else "NONE",
+            "vliw_recovery_phase": "HOLD" if stuck else "ACTIVE",
+            "sieve_changed": 1 if sieve_changed else 0,
             "frame_layers": len(nxt.frame),
+
+
         })
 
         fd = nxt
@@ -223,6 +301,9 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         "mean_waveform": round(float(np.mean([m["waveform"] for m in metrics_rows])), 4) if metrics_rows else 0.0,
         "mean_phase_velocity": round(float(np.mean(phase_velocities)), 5) if phase_velocities else 0.0,
         "escape_count": escape_count,
+        "orphan_count": orphan_count,
+        "sieve_count": sieve_count,
+        "fatal_signatures": [list(sig) for sig in sorted(fatal_signatures, key=str)],
         "elapsed_sec": round(elapsed, 3),
         "errors": errors,
     }
