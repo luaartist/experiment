@@ -13,10 +13,15 @@ Pure helpers (reservoir_update etc.) are torch-free for CPU preflight.
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import modal
 import numpy as np
+
+# Persistent code volume mount point (arc-project-code, mounted by the Modal
+# apps below). Locally /root/lib does not exist and this is a harmless no-op.
+sys.path.insert(0, "/root/lib")
 
 from arc_spatial_orphans import (
     DOWN,
@@ -44,6 +49,9 @@ ARCAGI_WHEEL = "arc_agi-0.9.8-py3-none-any.whl"
 
 # Persistent HuggingFace cache volume so Qwen weights are only downloaded once
 hf_cache = modal.Volume.from_name("arc-qwen-hf-cache", create_if_missing=True)
+# Persistent code volume: the project's import closure, synced by
+# `modal run arc_code_volume.py`. Mounted at /root/lib by all apps below.
+code_vol = modal.Volume.from_name("arc-project-code", create_if_missing=True)
 
 # Define high-speed remote cloud environment.
 # NOTE: Modal requires `add_local_*` calls to come LAST. Build-time steps
@@ -90,6 +98,11 @@ image = (
     .add_local_dir(ENV_LOCAL, "/root/games")
     .add_local_file(str(Path(__file__).parent / "arc_spatial_orphans.py"), "/root/arc_spatial_orphans.py")
     .add_local_file(str(Path(__file__).parent / "arc_reservoir_agent.py"), "/root/arc_reservoir_agent.py")  # for richer reservoir class
+    # The harness itself, baked in for OTHER apps (arc_qwen_server) whose
+    # entrypoint is a different file: their containers import this module.
+    # /root/lib (not /root) so it never collides with the modal-run entrypoint
+    # mount of the same name.
+    .add_local_file(str(Path(__file__).parent / "modal_qwen_harness.py"), "/root/lib/modal_qwen_harness.py")
 )
 
 
@@ -530,7 +543,7 @@ def summarize_deliberations(result: dict, max_entries: int = 40) -> str:
     gpu=GPU_KIND,  # A10G (default) for 7B/8B bf16; set MODAL_GPU=A100 (or L40S/H100) for larger
     timeout=1200,
     startup_timeout=900,  # weight load + kernel warmup on a cold volume
-    volumes={"/root/.cache/huggingface": hf_cache},
+    volumes={"/root/.cache/huggingface": hf_cache, "/root/lib": code_vol},
 )
 class ArcQwenRunner:
 

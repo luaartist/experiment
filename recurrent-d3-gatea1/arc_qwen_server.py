@@ -10,7 +10,14 @@ Reuses the harness image + persistent HF cache volume (no re-download).
 
 import modal
 
-from modal_qwen_harness import DEFAULT_MODEL, GPU_KIND, hf_cache, image
+import sys
+
+# Container: the harness module is baked into the image at /root/lib (see the
+# image definition in modal_qwen_harness.py). Locally this path does not exist
+# and the import resolves from the project directory instead.
+sys.path.insert(0, "/root/lib")
+
+from modal_qwen_harness import DEFAULT_MODEL, GPU_KIND, code_vol, hf_cache, image
 
 app = modal.App("arc-qwen-server")
 
@@ -20,7 +27,7 @@ app = modal.App("arc-qwen-server")
     gpu=GPU_KIND,  # A100 (40GiB) default -> holds full board at 8192 ctx
     timeout=1200,
     startup_timeout=900,
-    volumes={"/root/.cache/huggingface": hf_cache},
+    volumes={"/root/.cache/huggingface": hf_cache, "/root/lib": code_vol},
 )
 class QwenServe:
   model_id: str = modal.parameter(default=DEFAULT_MODEL)
@@ -45,3 +52,14 @@ class QwenServe:
   def generate(self, prompt: str) -> str:
     out = self.llm.generate([prompt], self.sampling_params)
     return out[0].outputs[0].text.strip()
+
+
+@app.local_entrypoint()
+def smoke(prompt: str = "Say hello in exactly one word."):
+  """Zero-setup smoke test of the deployed QwenServe.
+
+  Verifies the deployed app is reachable and vLLM generates cleanly -- the
+  same call the notebook uses (`modal.Cls.from_name(...).generate.remote`).
+  """
+  serve = modal.Cls.from_name("arc-qwen-server", "QwenServe")
+  print("reply:", serve().generate.remote(prompt))
