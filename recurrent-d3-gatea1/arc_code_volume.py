@@ -24,14 +24,40 @@ image = modal.Image.debian_slim(python_version="3.12").add_local_dir(
     str(PROJECT), "/src"
 )
 
+# NEVER persist these on the volume. A persistent volume is not a secret
+# boundary; runtime credentials belong in Modal Secrets. The sync deletes any
+# match from the volume after copying (and reports what it removed).
+DENYLIST = [
+    ".env", ".env.*", "*.pem", "*.key", "credentials.json", "token.json",
+    "service_account*.json", "__pycache__", "*.pyc", ".ipynb_checkpoints",
+]
+
 
 @app.function(image=image, volumes={"/root/lib": code_vol}, timeout=1800)
 def sync_all() -> dict:
+  import fnmatch
   import shutil
   from pathlib import Path as P
 
   src, dst = P("/src"), P("/root/lib")
   shutil.copytree(src, dst, dirs_exist_ok=True)
+
+  # Strip denylisted files/dirs from the volume.
+  matches = [
+      p for p in dst.rglob("*")
+      if any(fnmatch.fnmatch(p.name, pat) or fnmatch.fnmatch(str(p.relative_to(dst)), pat)
+             for pat in DENYLIST)
+  ]
+  removed = []
+  for p in matches:
+    try:
+      if p.is_dir():
+        shutil.rmtree(p, ignore_errors=True)
+      else:
+        p.unlink()
+      removed.append(str(p.relative_to(dst)))
+    except FileNotFoundError:
+      pass
 
   files = [p for p in dst.rglob("*") if p.is_file()]
   total = sum(p.stat().st_size for p in files)
@@ -44,7 +70,10 @@ def sync_all() -> dict:
   print(f"\nvolume /root/lib: {len(files)} files, {total / 1024 / 1024:.1f} MiB")
   for k in sorted(by_top):
     print(f"  {k:32s} {by_top[k]:4d} files")
-  return {"files": len(files), "bytes": total}
+  if removed:
+    print(f"  🔒 denylist removed from volume: {removed[:10]}"
+          f"{' (+more)' if len(removed) > 10 else ''}")
+  return {"files": len(files), "bytes": total, "removed": len(removed)}
 
 
 @app.local_entrypoint()

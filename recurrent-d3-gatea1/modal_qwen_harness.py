@@ -98,11 +98,10 @@ image = (
     .add_local_dir(ENV_LOCAL, "/root/games")
     .add_local_file(str(Path(__file__).parent / "arc_spatial_orphans.py"), "/root/arc_spatial_orphans.py")
     .add_local_file(str(Path(__file__).parent / "arc_reservoir_agent.py"), "/root/arc_reservoir_agent.py")  # for richer reservoir class
-    # The harness itself, baked in for OTHER apps (arc_qwen_server) whose
-    # entrypoint is a different file: their containers import this module.
-    # /root/lib (not /root) so it never collides with the modal-run entrypoint
-    # mount of the same name.
-    .add_local_file(str(Path(__file__).parent / "modal_qwen_harness.py"), "/root/lib/modal_qwen_harness.py")
+    # NOTE: modal_qwen_harness.py itself is NOT baked into the image -- it lives
+    # on the arc-project-code volume (mounted at /root/lib; keep that path
+    # EMPTY in the image or Modal refuses the volume mount). Sync with:
+    # modal run arc_code_volume.py
 )
 
 
@@ -586,6 +585,78 @@ def _feedback_prompt(transcript: str) -> str:
   )
 
 
+def write_kaggle_submission(result: dict, output_path) -> None:
+  """Competition-format `submission.jsonl` for one trial.
+
+  Superset of the reservoir-agent convention (`{"game", "actions_taken",
+  "levels_completed"}` per line) plus the full per-step action trace.
+  Both agent paths converge on this single writer.
+  """
+  trial_log = result.get("trial_log", [])
+  actions = []
+  for step in trial_log:
+    entry = {"action_id": step.get("action")}
+    if step.get("data"):
+      entry["data"] = step["data"]
+    actions.append(entry)
+  record = {
+      "game": result.get("game"),
+      "actions_taken": len(trial_log),
+      "levels_completed": (trial_log[-1].get("levels_completed", 0)
+                           if trial_log else 0),
+      "win_levels": result.get("win_levels", 0),
+      "final_state": result.get("final_state"),
+      "model": result.get("model"),
+      "actions": actions,
+  }
+  from pathlib import Path as P
+
+  p = P(output_path)
+  p.parent.mkdir(parents=True, exist_ok=True)
+  with open(p, "a", encoding="utf-8") as f:
+    f.write(json.dumps(record) + "\n")
+
+
+_CHANGE_WORDS = ("changed", "opened", "moved", "triggered", "activated",
+                 "flipped", "advanced")
+_CONF_WORDS = ("confident", "certain", "sure", "clear")
+
+
+def write_divergence_log(result: dict, output_path) -> int:
+  """The 'is it deceiving itself' diff: stated thoughts vs measured outcomes.
+
+  Flags every deliberation where the reasoning/experience text claims a change
+  but the board did not change, or the BandTuner affordance says retract while
+  the text sounds confident. Returns the divergence count; writes JSON.
+  """
+  divergences = []
+  for h in result.get("hypotheses", []):
+    text = f"{h.get('reasoning', '')} {h.get('experience', '')}".lower()
+    if (any(w in text for w in _CHANGE_WORDS)
+            and h.get("board_changed_after") is False):
+      divergences.append({
+          "step": h.get("step"),
+          "type": "claimed_change_no_effect",
+          "chosen": h.get("chosen"),
+          "thoughts": str(h.get("reasoning", ""))[:300],
+      })
+    affordance = (h.get("card_seen", {})
+                    .get("somatic_feedback", {}).get("affordance"))
+    if affordance == "retract_query" and any(w in text for w in _CONF_WORDS):
+      divergences.append({
+          "step": h.get("step"),
+          "type": "retract_while_confident",
+          "chosen": h.get("chosen"),
+          "thoughts": str(h.get("reasoning", ""))[:300],
+      })
+  from pathlib import Path as P
+
+  p = P(output_path)
+  p.parent.mkdir(parents=True, exist_ok=True)
+  p.write_text(json.dumps(divergences, indent=2), encoding="utf-8")
+  return len(divergences)
+
+
 @app.cls(
     image=image,
     gpu=GPU_KIND,  # A10G (default) for 7B/8B bf16; set MODAL_GPU=A100 (or L40S/H100) for larger
@@ -1001,3 +1072,8 @@ def main(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(f"💾 Ledger written to {out_path}")
+    # Competition artifact + divergence audit next to the ledger, always.
+    write_kaggle_submission(result, out_path.parent / "submission.jsonl")
+    n_div = write_divergence_log(result, out_path.parent / "divergence.json")
+    print(f"💾 submission.jsonl + divergence.json written "
+          f"(divergences: {n_div})")
