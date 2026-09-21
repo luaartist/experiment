@@ -75,6 +75,12 @@ Wheel source: `/home/ai-conceptions/workspace/kaggle_arc_agi3/arc_agi_3_wheels/`
 - [x] `modal_volume_pack.py` producing a real tarball (117 files, 0.3 MB).
 - [ ] (deferred) matplotlib Axes3D reinstall — currently broken import, not committing a partial fix.
 
+- [x] `reservoirpy[hyper]==0.4.2` installed and compatibility smoke passes (`reservoirpy_compat_smoke.py`).
+- [x] VLIW framework located and cloned to `scrap_yard/vliw_framework/` (28 files):
+      backbone engine, modular stagger controller, temporal folder, pipelined
+      kernel, orphan scanner, and stagger/dependency evidence.
+- [x] VLIW sidecar compileall passes; it does not block the NumPy ARC path.
+
 ## Policy
 
 - Nothing deleted; superseded sets → `archive/superseded/`, logs → `archive/logs_*`.

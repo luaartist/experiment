@@ -49,6 +49,8 @@ def build_tarball() -> Path:
         "brain_layer.py",
         "arc_jepa_poc.py",
         "arc_kaggle_test.py",
+        "requirements-optional.txt",
+        "reservoirpy_compat_smoke.py",
         "model_line_summary.py",
     ]:
         p = ROOT / name
