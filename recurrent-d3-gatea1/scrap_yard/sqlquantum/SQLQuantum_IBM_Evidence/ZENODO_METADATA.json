@@ -1,0 +1,41 @@
+{
+  "title": "SQLQuantum on IBM Quantum Hardware: First Demonstration of Database Operations on Real Quantum Computers",
+  "upload_type": "dataset",
+  "description": "Complete demonstration of SQL database operations executed on IBM Quantum's ibm_torino (133-qubit) quantum computer. Includes: (1) Classical-to-quantum data encoding, (2) Quantum superposition for parallel SELECT queries, (3) Quantum entanglement for JOIN operations. Coordinated by TPH (Transformerless Processing Hub). All results blockchain-verified via OpenTimestamps.",
+  "creators": [
+    {
+      "name": "LeBrun, Wallace",
+      "affiliation": "Independent Researcher",
+      "orcid": ""
+    }
+  ],
+  "keywords": [
+    "quantum computing",
+    "quantum database",
+    "SQL",
+    "IBM Quantum",
+    "Qiskit",
+    "quantum entanglement",
+    "quantum superposition",
+    "transformerless AI",
+    "TPH",
+    "blockchain verification",
+    "OpenTimestamps"
+  ],
+  "notes": "Executed on October 1, 2025 on IBM Quantum ibm_torino backend. Job IDs: d3f0vm1i8kms738r4odg (encoding), d3f0vn9i8kms738r4ofg (superposition), d3f0vpc1nk1s739m4kag (entanglement). All code and results blockchain-timestamped via OpenTimestamps for scientific integrity.",
+  "related_identifiers": [
+    {
+      "identifier": "https://quantum.ibm.com/jobs/d3f0vm1i8kms738r4odg",
+      "relation": "isSupplementedBy",
+      "resource_type": "other"
+    }
+  ],
+  "references": [
+    "IBM Quantum Platform: https://quantum.ibm.com",
+    "OpenTimestamps: https://opentimestamps.org"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "publication_date": "2025-10-01"
+}

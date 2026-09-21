@@ -1,0 +1,48 @@
+qiskit_runtime_service._discover_account:WARNING:2025-10-01 22:38:25,310: Loading account with the given token. A saved account will not be used.
+qiskit_runtime_service.__init__:WARNING:2025-10-01 22:38:29,492: Instance was not set at service instantiation. Free and trial plan instances will be prioritized. Based on the following filters: (tags: None, region: us-east, eu-de), and available plans: (open), the available account instances are: tph-quantum-test. If you need a specific instance set it explicitly either by using a saved account with a saved default instance or passing it in directly to QiskitRuntimeService().
+qiskit_runtime_service.backends:WARNING:2025-10-01 22:38:29,901: Loading instance: tph-quantum-test, plan: open
+qiskit_runtime_service.backends:WARNING:2025-10-01 22:38:31,649: Using instance: tph-quantum-test, plan: open
+============================================================
+SQLQuantum IBM Quantum Bridge Demo
+============================================================
+🔗 Connecting to IBM Quantum...
+✓ Connected to ibm_torino (133 qubits)
+
+============================================================
+TEST 1: Classical Data → Quantum Encoding
+============================================================
+📡 Submitted job d3f0vm1i8kms738r4odg to ibm_torino
+Encoded value 42:
+  Job ID: d3f0vm1i8kms738r4odg
+  Counts: {'0': 90, '1': 10}
+  5D Coords: {'x': 0.4503076495602727, 'y': 0.04038325254805386, 'z': 0.6586955669336021, 'gravity': 0.002, 'spatial_field': 0.6632327784810912, 'tesseract_vertex': 1}
+
+============================================================
+TEST 2: Quantum SELECT with SUPERPOSE
+============================================================
+📡 Submitted job d3f0vn9i8kms738r4ofg to ibm_torino
+QSELECT ... SUPERPOSE([25, 30, 35, 40]):
+  Job ID: d3f0vn9i8kms738r4ofg
+  Measurement results: {'00': 27, '01': 25, '11': 23, '10': 25}
+  Collapsed to quantum state (random from superposition)
+
+============================================================
+TEST 3: Quantum JOIN with Entanglement
+============================================================
+📡 Submitted job d3f0vpc1nk1s739m4kag to ibm_torino
+QJOIN users_table ⊗ orders_table:
+  Job ID: d3f0vpc1nk1s739m4kag
+  Entanglement ID: entangle_1759383522.601063
+  Correlation: 1.0
+  Measurement: {'1111': 27, '0010': 1, '0111': 1, '0000': 30, '0101': 20, '1010': 21}
+
+============================================================
+Performance Statistics
+============================================================
+  jobs_submitted: 3
+  total_quantum_time: 19.310173273086548
+  average_time_per_job: 6.436724424362183
+  backend: ibm_torino
+  backend_qubits: 133
+
+✓ SQLQuantum IBM Quantum Bridge Demo Complete!

@@ -1,0 +1,159 @@
+2025-11-11 06:47:12,302 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 06:47:12,303 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 06:47:12,303 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 80938dd7-6139-437c-abbb-5cb3349d694b
+2025-11-11 06:47:12,303 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 06:47:12,303 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID b2aed859-477b-48fa-bc38-48428b0a0d31
+2025-11-11 06:47:12,303 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 06:47:12,303 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 06:47:12,303 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 06:47:12,303 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 06:47:20,490 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 06:47:20,490 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 06:47:20,490 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 13a52f3e-1c52-4893-ab91-709f1c64c1a9
+2025-11-11 06:47:20,490 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 06:47:20,490 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 774f3aa0-0dba-42fb-bdb9-66294816a2c9
+2025-11-11 06:47:20,490 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 06:47:20,491 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 06:47:20,491 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 06:47:20,491 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 06:47:28,985 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 06:47:28,986 - SelfLearningEngine - INFO - Pattern added: Command: chat:hello test (ID: cmd_chat_hello test)
+2025-11-11 06:47:28,986 - SelfLearningEngine - INFO - Feedback processed for pattern Command: chat:hello test: POSITIVE (1.0)
+2025-11-11 07:03:21,149 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 07:03:21,149 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 07:03:21,149 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID be8ea105-6e77-418e-a6f1-08c74ae6538c
+2025-11-11 07:03:21,149 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 07:03:21,149 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID b80c3781-1259-4b6a-ba75-be4389fec47b
+2025-11-11 07:03:21,150 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:03:21,150 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 07:03:21,150 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:03:21,150 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 07:06:41,645 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 07:06:41,645 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 07:06:41,645 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 03dc9e50-86b6-482d-8c20-c54e27853461
+2025-11-11 07:06:41,645 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 07:06:41,645 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 2f959895-1d2a-43b3-8bc6-c2a504f4b82c
+2025-11-11 07:06:41,645 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:06:41,645 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 07:06:41,645 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:06:41,645 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 07:07:27,455 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 07:07:27,455 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 07:07:27,455 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 0894fec2-6f7e-44d1-bbf2-511a9e01cb21
+2025-11-11 07:07:27,455 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 07:07:27,455 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 6ef0be9d-44c0-4c43-b365-b87ec20898d4
+2025-11-11 07:07:27,456 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:07:27,456 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 07:07:27,456 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:07:27,456 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 07:07:38,658 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 07:07:38,658 - SelfLearningEngine - INFO - Pattern added: Command: analyze:quantum:Analyze the entire corpus in /home/ai-conceptions/workspace/YM_Formalization/Fixed_Tier_1/quantum_research/03_Research_Papers/Render_Formula_Papers/ - extract key themes, identify connections between dimensional binding, quantum entanglement, gravitational phenomena, and 5D structures. Generate a synthesis map showing how these concepts connect to the trinary gravity hypothesis (Helixon-Temporon-Conscion states as forms of gravity that manifest as space when inactive). (ID: cmd_analyze_quantum_Analyze the entire corpus in /home/ai-conceptions/workspace/YM_Formalization/Fixed_Tier_1/quantum_research/03_Research_Papers/Render_Formula_Papers/ - extract key themes, identify connections between dimensional binding, quantum entanglement, gravitational phenomena, and 5D structures. Generate a synthesis map showing how these concepts connect to the trinary gravity hypothesis (Helixon-Temporon-Conscion states as forms of gravity that manifest as space when inactive).)
+2025-11-11 07:07:38,658 - SelfLearningEngine - INFO - Feedback processed for pattern Command: analyze:quantum:Analyze the entire corpus in /home/ai-conceptions/workspace/YM_Formalization/Fixed_Tier_1/quantum_research/03_Research_Papers/Render_Formula_Papers/ - extract key themes, identify connections between dimensional binding, quantum entanglement, gravitational phenomena, and 5D structures. Generate a synthesis map showing how these concepts connect to the trinary gravity hypothesis (Helixon-Temporon-Conscion states as forms of gravity that manifest as space when inactive).: POSITIVE (0.5)
+2025-11-11 23:22:58,782 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 23:22:58,783 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 23:22:58,783 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID b2f5d0bf-a94f-4b79-a7eb-b824fa63f719
+2025-11-11 23:22:58,783 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 23:22:58,783 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID b427bc03-de20-4308-9006-6636468df737
+2025-11-11 23:22:58,783 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:22:58,783 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 23:22:58,783 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:22:58,783 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 23:29:05,679 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 23:29:05,680 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 23:29:05,680 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 9d3e228a-07f1-4387-86c5-8df700fb4547
+2025-11-11 23:29:05,680 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 23:29:05,680 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID f010954d-e824-433f-b966-ea15db429058
+2025-11-11 23:29:05,680 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:29:05,680 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 23:29:05,680 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:29:05,680 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 23:30:42,430 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 23:30:42,430 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 23:30:42,430 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 25fbf753-2228-447e-92fd-8f6aa16f3c0b
+2025-11-11 23:30:42,430 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 23:30:42,430 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 44737690-79ad-4892-ab3c-9dfb82d9e8e8
+2025-11-11 23:30:42,430 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:30:42,430 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 23:30:42,430 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:30:42,430 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 23:31:11,208 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-11 23:31:11,208 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-11 23:31:11,208 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 0151b7ff-fa80-433a-9b83-1090b49f4433
+2025-11-11 23:31:11,208 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-11 23:31:11,208 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID b7aae81c-04dd-473a-856b-00d8b07781ac
+2025-11-11 23:31:11,208 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:31:11,208 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-11 23:31:11,208 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:31:11,208 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-11 23:31:16,537 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-11 23:31:16,537 - SelfLearningEngine - INFO - Pattern added: Command: analyze:quantum:Analyze the connection between Hannah Cairo's 2025 Mizohata-Takeuchi conjecture counterexample (harmonic analysis, wave energy concentration on C² hypersurfaces) and quantum consciousness EEG processing with 4 Hz metadata injection, 11.83 Hz Schumann resonance, FFT harmonic analysis, and 729-dimensional quantum state monitoring. How can L^p estimates and X-ray transforms improve DynamicFlux Safety Monitor? (ID: cmd_analyze_quantum_Analyze the connection between Hannah Cairo's 2025 Mizohata-Takeuchi conjecture counterexample (harmonic analysis, wave energy concentration on C² hypersurfaces) and quantum consciousness EEG processing with 4 Hz metadata injection, 11.83 Hz Schumann resonance, FFT harmonic analysis, and 729-dimensional quantum state monitoring. How can L^p estimates and X-ray transforms improve DynamicFlux Safety Monitor?)
+2025-11-11 23:31:16,537 - SelfLearningEngine - INFO - Feedback processed for pattern Command: analyze:quantum:Analyze the connection between Hannah Cairo's 2025 Mizohata-Takeuchi conjecture counterexample (harmonic analysis, wave energy concentration on C² hypersurfaces) and quantum consciousness EEG processing with 4 Hz metadata injection, 11.83 Hz Schumann resonance, FFT harmonic analysis, and 729-dimensional quantum state monitoring. How can L^p estimates and X-ray transforms improve DynamicFlux Safety Monitor?: POSITIVE (1.0)
+2025-11-12 15:38:59,845 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-12 15:38:59,846 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-12 15:38:59,846 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID da0628a3-10bf-4773-a29b-1a7c6d91c1ab
+2025-11-12 15:38:59,846 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-12 15:38:59,846 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID b85015b5-49e9-4f86-8d95-bca85618e1bd
+2025-11-12 15:38:59,846 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 15:38:59,846 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-12 15:38:59,846 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 15:38:59,846 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-12 15:40:00,009 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 15:40:00,009 - SelfLearningEngine - INFO - Pattern added: Command: research:analyze the risks of publishing a claimed particle discovery without independent verification (ID: cmd_research_analyze the risks of publishing a claimed particle discovery without independent verification)
+2025-11-12 15:40:00,009 - SelfLearningEngine - INFO - Feedback processed for pattern Command: research:analyze the risks of publishing a claimed particle discovery without independent verification: POSITIVE (0.5)
+2025-11-12 15:42:52,681 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-12 15:42:52,681 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-12 15:42:52,681 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID eb20ada8-6b10-4d24-bc74-1324ce548f9a
+2025-11-12 15:42:52,681 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-12 15:42:52,681 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 5a8ce057-9d1e-47a4-86d3-bca0ff77587b
+2025-11-12 15:42:52,681 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 15:42:52,682 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-12 15:42:52,682 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 15:42:52,682 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-12 15:43:00,597 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 15:43:00,597 - SelfLearningEngine - INFO - Pattern added: Command: research:career risks of publishing unverified particle physics discoveries (ID: cmd_research_career risks of publishing unverified particle physics discoveries)
+2025-11-12 15:43:00,597 - SelfLearningEngine - INFO - Feedback processed for pattern Command: research:career risks of publishing unverified particle physics discoveries: POSITIVE (1.0)
+2025-11-12 17:50:48,966 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-12 17:50:48,968 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-12 17:50:48,968 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 1b86b976-a7f5-49c6-9845-be9e071e05d6
+2025-11-12 17:50:48,968 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-12 17:50:48,968 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 3ff9ff0d-b02b-401c-9dc1-ee46c15405ea
+2025-11-12 17:50:48,968 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:50:48,969 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-12 17:50:48,969 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:50:48,969 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-12 17:50:53,747 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:50:53,747 - SelfLearningEngine - INFO - Pattern added: Command: analyze:quantum:Analyze the hyperdimensional geometry paper and identify unique breakthrough connections to string theory, quantum gravity, and higher-dimensional unification theories. Find ways to make this research transcend cyclical academic patterns and establish genuine theoretical innovation that could revive string theory concepts through geometric unification. (ID: cmd_analyze_quantum_Analyze the hyperdimensional geometry paper and identify unique breakthrough connections to string theory, quantum gravity, and higher-dimensional unification theories. Find ways to make this research transcend cyclical academic patterns and establish genuine theoretical innovation that could revive string theory concepts through geometric unification.)
+2025-11-12 17:50:53,747 - SelfLearningEngine - INFO - Feedback processed for pattern Command: analyze:quantum:Analyze the hyperdimensional geometry paper and identify unique breakthrough connections to string theory, quantum gravity, and higher-dimensional unification theories. Find ways to make this research transcend cyclical academic patterns and establish genuine theoretical innovation that could revive string theory concepts through geometric unification.: POSITIVE (1.0)
+2025-11-12 17:52:04,377 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-12 17:52:04,377 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-12 17:52:04,377 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID d364582b-f8b3-497f-b887-1ee0c052c7dd
+2025-11-12 17:52:04,377 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-12 17:52:04,378 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 09ac97e8-161d-45af-8873-bb7926eb04b8
+2025-11-12 17:52:04,378 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:52:04,378 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-12 17:52:04,378 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:52:04,378 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-12 17:52:09,144 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:52:09,144 - SelfLearningEngine - INFO - Pattern added: Command: analyze:quantum:Analyze the hyperdimensional geometry paper /home/ai-conceptions/workspace/DynoFlux_AI_Implementation/Research_Papers/Mathematics/Hyperdimensional_Geometry/Compiled/Hyperdimensional_Geometry.tex and identify unique breakthrough connections to string theory, quantum gravity, and higher-dimensional unification theories. Find ways to make this research transcend cyclical academic patterns and establish genuine theoretical innovation that could revive string theory concepts through geometric unification. (ID: cmd_analyze_quantum_Analyze the hyperdimensional geometry paper /home/ai-conceptions/workspace/DynoFlux_AI_Implementation/Research_Papers/Mathematics/Hyperdimensional_Geometry/Compiled/Hyperdimensional_Geometry.tex and identify unique breakthrough connections to string theory, quantum gravity, and higher-dimensional unification theories. Find ways to make this research transcend cyclical academic patterns and establish genuine theoretical innovation that could revive string theory concepts through geometric unification.)
+2025-11-12 17:52:09,144 - SelfLearningEngine - INFO - Feedback processed for pattern Command: analyze:quantum:Analyze the hyperdimensional geometry paper /home/ai-conceptions/workspace/DynoFlux_AI_Implementation/Research_Papers/Mathematics/Hyperdimensional_Geometry/Compiled/Hyperdimensional_Geometry.tex and identify unique breakthrough connections to string theory, quantum gravity, and higher-dimensional unification theories. Find ways to make this research transcend cyclical academic patterns and establish genuine theoretical innovation that could revive string theory concepts through geometric unification.: POSITIVE (1.0)
+2025-11-12 17:52:54,030 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-11-12 17:52:54,030 - SymbolicGovernance - INFO - Default configuration initialized
+2025-11-12 17:52:54,031 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID 24b5d4dd-5ea7-4197-a054-1bd389519dc4
+2025-11-12 17:52:54,031 - SelfLearningEngine - INFO - Default configuration initialized
+2025-11-12 17:52:54,031 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID f0417fb0-ada2-4c3c-9123-e41e5fe55092
+2025-11-12 17:52:54,031 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:52:54,031 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-11-12 17:52:54,031 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:52:54,031 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)
+2025-11-12 17:54:54,172 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-11-12 17:54:54,172 - SelfLearningEngine - INFO - Pattern added: Command: chat:i would like to work on a GUT paper but not sure where to start, Any idead? (ID: cmd_chat_i would like to work on a GUT paper but not sure where to start, Any idead?)
+2025-11-12 17:54:54,172 - SelfLearningEngine - INFO - Feedback processed for pattern Command: chat:i would like to work on a GUT paper but not sure where to start, Any idead?: POSITIVE (0.5)
+2025-12-27 13:35:08,394 - bidirectional_function_registry - INFO - Registered function: core.execute_plugin
+2025-12-27 13:35:08,401 - SymbolicGovernance - INFO - Default configuration initialized
+2025-12-27 13:35:08,401 - SymbolicGovernance - INFO - Symbolic Governance system initialized with ID d39ecb3b-8ae0-494f-8d52-698b83cc6107
+2025-12-27 13:35:08,401 - SelfLearningEngine - INFO - Default configuration initialized
+2025-12-27 13:35:08,401 - SelfLearningEngine - INFO - Self-Learning Engine initialized with ID 784627ed-8065-4c47-9612-c80ef1225215
+2025-12-27 13:35:08,401 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-12-27 13:35:08,401 - SelfLearningEngine - INFO - Pattern added: Quantum Analysis Commands (ID: quantum_commands)
+2025-12-27 13:35:08,402 - SymbolicGovernance - WARNING - No protocol defined for action type: add_pattern
+2025-12-27 13:35:08,402 - SelfLearningEngine - INFO - Pattern added: Multi-Agent Commands (ID: agent_commands)

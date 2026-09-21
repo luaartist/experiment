@@ -1,0 +1,3 @@
+38ce06dbc746b93ea5f380a73b1c34e01a71baeacf9a2fba0e3bc6e17c661c6c  ./test_tph_quantum_readiness_v2.py
+e07afad13c305f25919e09978feed6d41fec5fceddeb9052c95cefb1767bfe01  ./sqlquantum_ibm_bridge.py
+7fde0a8ef0414a08642dd95bb82c8a78cfc9bee9e3d0c439df4830dcdf23f53d  ./ibm_quantum_results.json

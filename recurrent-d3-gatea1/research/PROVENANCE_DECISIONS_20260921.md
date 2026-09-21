@@ -53,6 +53,27 @@ Root: `/home/ai-conceptions/workspace/Grok_Research_Tool/`
   chat/text during a session → the "mend with bleeding aspect" loop.
 - Whole tool is huge; NOTE-ONLY.
 
+### SQLQuantum (third sweep) — heavy note-only
+- `springboard/` — **5.2 GB** — NOTE-ONLY (umbrella; many replicas).
+- `MyCSharpApp/00_Quarantine/01_Database_Implementations/SQLQuantum_Full_Copy/` — **12 GB** — NOTE-ONLY (full database copy).
+- `HuggingFace_Conversion/mesh/Bioligically_Virtual_SQLQuantum_3_state_Version/` — 4.2 MB — NOTE-ONLY (3-state virtual SQLQuantum).
+- `HuggingFace_Conversion/mesh/14_Quantum_HTML_Visualizations/MCP_SQLQuantum_Server/` — 640 KB — NOTE-ONLY (MCP server).
+
+### SQLQuantum — COPIED (small source)
+`scrap_yard/sqlquantum/`:
+- `dynoflux_sqlite/` (database.py, dynofluxdatabase.py, dynofluxexplorer.py, dynofluxvisualizer.py, integration.py, from*.py, module_5/9.py, pattern.py) — 116 KB
+- `16_SQL_Quantum_Big_Data/QUANTUM_DATABASE_MAPPING_THEORY.md` — 16 KB
+- `SQLQuantum_IBM_Evidence/` (sqlquantum_ibm_bridge.py, test_tph_quantum_readiness_v2.py, success report, sha256 + .ots timestamps, ZENODO metadata) — 72 KB
+- `sqlquantum_prototype.py`, `QUANTUM_PROTOTYPE_ANALYSIS.md`
+
+### Governance lineage — COPIED (small source)
+`scrap_yard/governance/`:
+- `Quantum_System_Checkup/` (prototypes: base_quantum_core, quantum_bridge, quantum_security, secure_error_correction, tesseract) + status/repair/analysis mds
+- `symbolic_governance.py` (21 KB) + `Symbolic_Governance.md` (14 KB) + `symbolic_governance.log`
+- `QUANTUM_GOVERNANCE_DUO_PROTOCOL.md`, `01_token_reward_mapping_v1.wl`, `validate_governance.sh`
+- `AGENT005_Governance/` (GOVERNANCE_CHECKPOINTS, DOCUMENTATION_STANDARDS, context_before_compaction)
+- `ALL_AGENTS_QUANTUM_PROTOTYPE_INTERNET_RESEARCH_DIRECTIVE_20250609_014500.md`
+
 ## Correlation to agent runtime
 
 - **IPFS hash locker** ↔ offline "pack encrypted versioning + hash tracking" for

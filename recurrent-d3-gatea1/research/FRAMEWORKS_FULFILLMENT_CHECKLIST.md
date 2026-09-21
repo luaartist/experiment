@@ -93,6 +93,17 @@ See `research/PROVENANCE_DECISIONS_20260921.md` for the full copy-vs-note map an
 correlation of each to the agent runtime (IPFS↔hash-lock, ring-zero↔.pt tree model,
 bleeding↔API-less framing).
 
+## I. SQLQuantum + governance lineage (third sweep)
+
+| # | Framework / Part | Status | Location |
+|---|---|---|---|
+| I1 | SQLQuantum prototypes (dynoflux_sqlite, 16_SQL_Quantum_Big_Data, IBM evidence, sqlquantum_prototype.py) | `[CLONED]` ✓ | `scrap_yard/sqlquantum/` |
+| I2 | Governance lineage (Quantum_System_Checkup, symbolic_governance, DUO protocol, token_reward_mapping, validate_governance) | `[CLONED]` ✓ | `scrap_yard/governance/` |
+| I3 | springboard (5.2 GB) | `[NOTE-ONLY]` ⚠ | `/home/ai-conceptions/workspace/springboard/` |
+| I4 | SQLQuantum_Full_Copy (12 GB) | `[NOTE-ONLY]` ⚠ | `MyCSharpApp/00_Quarantine/01_Database_Implementations/SQLQuantum_Full_Copy/` |
+| I5 | Bioligically_Virtual_SQLQuantum_3_state_Version (4.2 MB) | `[NOTE-ONLY]` ⚠ | `HuggingFace_Conversion/mesh/Bioligically_Virtual_SQLQuantum_3_state_Version/` |
+| I6 | MCP_SQLQuantum_Server (640 KB) | `[NOTE-ONLY]` ⚠ | `HuggingFace_Conversion/mesh/14_Quantum_HTML_Visualizations/MCP_SQLQuantum_Server/` |
+
 ---
 
 ## Immediate fulfillment plan (next push)

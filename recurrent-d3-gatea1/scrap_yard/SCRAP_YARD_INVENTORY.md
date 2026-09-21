@@ -53,6 +53,13 @@ Heavy folders (DynoFlux_Backups full_workspace_backup_new, DynaLLM, tribev2 weig
 SoftwareSystemModel brainstorm) are **NOTE-ONLY** — see
 `research/PROVENANCE_DECISIONS_20260921.md` for the full copy-vs-note map.
 
+### Third sweep (2026-09-21, SQLQuantum + governance)
+- `sqlquantum/` — dynoflux_sqlite, 16_SQL_Quantum_Big_Data, IBM evidence, sqlquantum_prototype.py.
+- `governance/` — Quantum_System_Checkup, symbolic_governance(.py/.md/.log), DUO protocol,
+  token_reward_mapping_v1.wl, validate_governance.sh, AGENT005_Governance.
+NOTE-ONLY: `springboard` (5.2GB), `SQLQuantum_Full_Copy` (12GB),
+`Bioligically_Virtual_SQLQuantum_3_state_Version` (4.2MB), `MCP_SQLQuantum_Server` (640KB).
+
 ## Remapping notes (what was wrong, what to reuse)
 
 1. `arc_jepa_poc.py` + `arc_kaggle_test.py` assume
