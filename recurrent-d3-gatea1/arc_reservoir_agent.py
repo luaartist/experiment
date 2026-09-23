@@ -27,6 +27,20 @@ from arc_cognitive_bridge import ArcCognitiveBridge
 from arc_spectral_agency import AgencySpectralScanner, SpectralSignature
 from arc_band import BandTuner
 
+# C1-v3 I6: reservoir-state entropy diagnostics (logging-only, zero policy
+# effect).  Uses the existing cygmath_dsp_engine scipy fallback; the DSP
+# singleton touches no RNG so W_in / W_spatial / null_rng streams are
+# untouched.  Failure mode is NaN columns, never a policy branch.
+import sys as _i6_sys
+try:
+    _i6_sys.path.insert(
+        0,
+        '/home/ai-conceptions/workspace/vessel-repo/vessel-production/Prologue/005_workers/worker_3')
+    from cygmath_dsp_engine import get_dsp_engine
+    _DSP = get_dsp_engine()  # cygmath_available=False path, scipy working
+except Exception:
+    _DSP = None
+
 from arc_spatial_orphans import (
     OrphanTarget,
     DOWN,
@@ -434,7 +448,24 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         qutrit_reward = reward + qutrit_intrinsic
         qutrit_rewards.append(qutrit_reward)
 
+        # C1-v3 I6: reservoir-state entropy snapshot.  Logging-only: computed
+        # here, consumed by nothing.  Sampled every 10 steps; failure mode is
+        # NaN columns, never a policy branch.  sampling_rate stays 250.0
+        # (dimensionless for res.x; spectral axis is spatial here).
+        _i6_feats: dict = {}
+        if _DSP is not None and (t % 10 == 0):
+            try:
+                _i6_feats = _DSP.extract_all_features(
+                    np.asarray(state_vec, dtype=np.float64))
+            except Exception:
+                _i6_feats = {}
+
         metrics_rows.append({
+            "res_shannon": round(float(_i6_feats.get("shannon_entropy", float("nan"))), 5),
+            "res_spectral": round(float(_i6_feats.get("spectral_entropy", float("nan"))), 5),
+            "res_sample": round(float(_i6_feats.get("sample_entropy", float("nan"))), 5),
+            "res_theta_beta": round(float(_i6_feats.get("theta_beta_ratio", float("nan"))), 5),
+            "res_alpha_peak": round(float(_i6_feats.get("alpha_peak_freq", float("nan"))), 3),
             "step": t,
             "action": action.name,
             "state": nxt.state.name,
@@ -479,6 +510,50 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
 
 
 
+        })
+
+        # C1-v3 I1/I3/I4/I5: environment-facing instruments, logging-only.
+        # _action_count / iewrsdwok = deadline utilization (cd82.py:610-611).
+        # valid_count sampled every 10 = action-space collapse detector.
+        # board sha256 delta = productive-vs-null discriminator.
+        # full_reset observer = H3 runtime check (base_game.py:321).
+        try:
+            _i1_n = int(getattr(env, "_action_count", -1))
+        except Exception:
+            _i1_n = -1
+        try:
+            _i1_deadline = int(getattr(env, "iewrsdwok", -1))
+        except Exception:
+            _i1_deadline = -1
+        try:
+            _i3_valid = int(len(fd.available_actions))
+        except Exception:
+            _i3_valid = -1
+        try:
+            import hashlib as _i4_hl
+            _i4_board = _i4_hl.sha256(
+                np.asarray(image, dtype=np.int8).tobytes()).hexdigest()[:16]
+        except Exception:
+            _i4_board = ""
+        try:
+            _i5_full = int(bool(getattr(fd, "full_reset", False)))
+        except Exception:
+            _i5_full = -1
+        try:
+            # Previous STEP's board (metrics_rows[-2]); [-1] is the row just
+            # appended above, which has no i4_board yet at compare time.
+            _i4_prev = metrics_rows[-2].get("i4_board", "") if len(metrics_rows) >= 2 else ""
+            _i35_changed = 0 if (not _i4_prev or not _i4_board) else (
+                0 if _i4_prev == _i4_board else 1)
+        except Exception:
+            _i35_changed = -1
+        metrics_rows[-1].update({
+            "i1_action_count": _i1_n,
+            "i2_iewrsdwok": _i1_deadline,
+            "i3_valid_count": (_i3_valid if (t % 10 == 0) else ""),
+            "i4_board": _i4_board,
+            "i4_board_changed": _i35_changed,
+            "i5_full_reset": _i5_full,
         })
 
         fd = nxt
