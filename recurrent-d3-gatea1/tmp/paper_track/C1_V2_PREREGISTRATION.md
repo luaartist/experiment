@@ -124,6 +124,41 @@ outside this block may be added at launch time. In particular `--seed`,
 `--forebrain`, `--model`, `--gpu` are qwen-path-only and are **not** part of
 any of these three arms (see Arm-1 resolution above).
 
+### Future arm — C1-brain (Modal): considered here, deferred past this gate
+
+Modal running is part of this program — as the **next** arm, not as arm 1.
+Recorded so the sequencing survives review:
+
+- **The frozen primary does not exist on the Modal path.**
+  `qutrit_total_reward` is computed only in the local
+  `arc_reservoir_agent.run_game` and emitted by the local runner rows;
+  `grep -c qutrit_total_reward modal_qwen_harness.py` = 0, and the qwen
+  row path emits rhae/deliberations/causal-audit but no qutrit column.
+  A Modal batch is therefore blind to *this* gate: it can neither pass
+  nor fail it — only a future, separately-frozen gate can host it.
+- **Why arm 1 is local `--agent null`, not `--agent qwen --forebrain
+  random`.** The qwen branch opens `harness_app.run()` and boots the
+  Modal container before the first action is drawn — GPU spin-up for a
+  policy that never consults the model — while giving exactly the floor
+  the local crc32-seeded null gives for free (determinism
+  smoke-verified across processes).
+- **What the local three-way proves.** Arms 2/3 hold everything
+  constant (seeds, tasks, 2× budgets, harness, telemetry) and vary only
+  the frozen profile channel; arm 1 prices the budget floor. One
+  variable, one gate. The local arms run the recurrent stack in full
+  (reservoir, spectral scanner, band tuner, cognitive bridge); only the
+  Qwen forebrain is held out.
+- **Sequencing to the full brain.** Once this gate resolves on the
+  local arms, the identical per-game budgets re-run as `--agent qwen
+  --forebrain qwen` on Modal, exercising the forebrain stack
+  (Qwen deliberations plus the time-series / TPH / epoch /
+  quantum-mesh components scoped for the brain model). Verdict columns
+  for that arm are the ones the qwen row already records —
+  `rhae_score`, `levels_completed`, `actions_taken`, causal-audit
+  counts — compared at matched budget against these local arms.
+  Optional non-gating pre-check, any time: a Modal `--forebrain random
+  --seed 42` smoke batch (rhae/levels only).
+
 ### Unchanged and re-affirmed
 
 Primary metric `qutrit_total_reward`; gate PASS iff mean(profile arm) >
