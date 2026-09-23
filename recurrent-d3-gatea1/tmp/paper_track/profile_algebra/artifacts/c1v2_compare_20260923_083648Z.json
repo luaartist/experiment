@@ -1,0 +1,301 @@
+{
+  "stamp": "20260923_083648Z",
+  "gate": "C1-v2",
+  "primary": "qutrit_total_reward",
+  "csvs": {
+    "null": "/home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/brain_integration_trials/20260923_082352_batch25/aggregates.csv",
+    "baseline": "/home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/brain_integration_trials/20260923_082451_batch25/aggregates.csv",
+    "profile": "/home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/brain_integration_trials/20260923_082603_batch25/aggregates.csv"
+  },
+  "n_games": {
+    "null": 25,
+    "baseline": 25,
+    "profile": 25
+  },
+  "identical_game_set": true,
+  "zero_errors": true,
+  "identical_step_budgets": true,
+  "means": {
+    "null": 12.1633564,
+    "baseline": 11.2977088,
+    "profile": 8.483526000000003
+  },
+  "gate_delta": -2.8141827999999975,
+  "verdict": "FAIL",
+  "totals": {
+    "qutrit_total_reward": {
+      "null": 304.08391,
+      "baseline": 282.44272,
+      "profile": 212.08815000000007,
+      "delta_profile_baseline": -70.35456999999994,
+      "delta_null_baseline": 21.641189999999995
+    },
+    "win_levels": {
+      "null": 183.0,
+      "baseline": 183.0,
+      "profile": 183.0,
+      "delta_profile_baseline": 0.0,
+      "delta_null_baseline": 0.0
+    },
+    "levels_completed": {
+      "null": 0.0,
+      "baseline": 0.0,
+      "profile": 0.0,
+      "delta_profile_baseline": 0.0,
+      "delta_null_baseline": 0.0
+    },
+    "escape_count": {
+      "null": 0.0,
+      "baseline": 323.0,
+      "profile": 506.0,
+      "delta_profile_baseline": 183.0,
+      "delta_null_baseline": -323.0
+    },
+    "success_proxy": {
+      "null": 0.0,
+      "baseline": 0.0,
+      "profile": 0.0,
+      "delta_profile_baseline": 0.0,
+      "delta_null_baseline": 0.0
+    },
+    "actions_taken": {
+      "null": 3384.0,
+      "baseline": 3651.0,
+      "profile": 3820.0,
+      "delta_profile_baseline": 169.0,
+      "delta_null_baseline": -267.0
+    },
+    "orphan_count": {
+      "null": 3006.0,
+      "baseline": 2397.0,
+      "profile": 2466.0,
+      "delta_profile_baseline": 69.0,
+      "delta_null_baseline": 609.0
+    },
+    "sieve_count": {
+      "null": 0.0,
+      "baseline": 0.0,
+      "profile": 0.0,
+      "delta_profile_baseline": 0.0,
+      "delta_null_baseline": 0.0
+    },
+    "errors": {
+      "null": 0.0,
+      "baseline": 0.0,
+      "profile": 0.0,
+      "delta_profile_baseline": 0.0,
+      "delta_null_baseline": 0.0
+    }
+  },
+  "escape_wilcoxon": {
+    "statistic": 237.5,
+    "p_value": 0.0001547276944083094,
+    "gate_pass": true
+  },
+  "levels_completed": {
+    "null": 0.0,
+    "baseline": 0.0,
+    "profile": 0.0
+  },
+  "final_state": {
+    "null": {
+      "GAME_OVER": 24,
+      "NOT_FINISHED": 1
+    },
+    "baseline": {
+      "GAME_OVER": 23,
+      "NOT_FINISHED": 2
+    },
+    "profile": {
+      "GAME_OVER": 22,
+      "NOT_FINISHED": 3
+    }
+  },
+  "games_at_full_budget": {
+    "null": 1,
+    "baseline": 2,
+    "profile": 3
+  },
+  "per_game_primary": [
+    {
+      "game": "ar25",
+      "null": 10.64602,
+      "baseline": 11.97239,
+      "profile": 6.68174,
+      "delta_profile": -5.290650000000001
+    },
+    {
+      "game": "bp35",
+      "null": 4.70637,
+      "baseline": 3.9839,
+      "profile": 3.11645,
+      "delta_profile": -0.8674500000000003
+    },
+    {
+      "game": "cd82",
+      "null": 9.6528,
+      "baseline": 7.12926,
+      "profile": 5.64879,
+      "delta_profile": -1.4804700000000004
+    },
+    {
+      "game": "cn04",
+      "null": 9.96823,
+      "baseline": 7.32424,
+      "profile": 7.44981,
+      "delta_profile": 0.12557000000000063
+    },
+    {
+      "game": "dc22",
+      "null": 15.51854,
+      "baseline": 11.34368,
+      "profile": 7.13909,
+      "delta_profile": -4.2045900000000005
+    },
+    {
+      "game": "ft09",
+      "null": 21.16613,
+      "baseline": 17.05154,
+      "profile": 20.66738,
+      "delta_profile": 3.615840000000002
+    },
+    {
+      "game": "g50t",
+      "null": 15.12023,
+      "baseline": 16.85368,
+      "profile": 5.76565,
+      "delta_profile": -11.08803
+    },
+    {
+      "game": "ka59",
+      "null": 13.25698,
+      "baseline": 12.26816,
+      "profile": 5.84348,
+      "delta_profile": -6.42468
+    },
+    {
+      "game": "lf52",
+      "null": 9.60255,
+      "baseline": 7.57104,
+      "profile": 3.64904,
+      "delta_profile": -3.922
+    },
+    {
+      "game": "lp85",
+      "null": 26.29823,
+      "baseline": 23.03831,
+      "profile": 38.03339,
+      "delta_profile": 14.995079999999998
+    },
+    {
+      "game": "ls20",
+      "null": 16.26069,
+      "baseline": 15.80588,
+      "profile": 7.83298,
+      "delta_profile": -7.9729
+    },
+    {
+      "game": "m0r0",
+      "null": 14.76292,
+      "baseline": 15.57225,
+      "profile": 8.39942,
+      "delta_profile": -7.172830000000001
+    },
+    {
+      "game": "r11l",
+      "null": 8.53805,
+      "baseline": 6.12091,
+      "profile": 3.71964,
+      "delta_profile": -2.4012700000000002
+    },
+    {
+      "game": "re86",
+      "null": 11.98841,
+      "baseline": 12.049,
+      "profile": 5.86133,
+      "delta_profile": -6.18767
+    },
+    {
+      "game": "s5i5",
+      "null": 2.46963,
+      "baseline": 3.3381,
+      "profile": 3.17219,
+      "delta_profile": -0.16590999999999978
+    },
+    {
+      "game": "sb26",
+      "null": 11.42414,
+      "baseline": 8.17451,
+      "profile": 21.81306,
+      "delta_profile": 13.63855
+    },
+    {
+      "game": "sc25",
+      "null": 7.32108,
+      "baseline": 7.10031,
+      "profile": 4.76687,
+      "delta_profile": -2.3334400000000004
+    },
+    {
+      "game": "sk48",
+      "null": 30.69746,
+      "baseline": 29.81222,
+      "profile": 13.43253,
+      "delta_profile": -16.37969
+    },
+    {
+      "game": "sp80",
+      "null": 3.89506,
+      "baseline": 4.0635,
+      "profile": 2.16947,
+      "delta_profile": -1.8940300000000003
+    },
+    {
+      "game": "su15",
+      "null": 4.4994,
+      "baseline": 8.64595,
+      "profile": 4.91131,
+      "delta_profile": -3.734639999999999
+    },
+    {
+      "game": "tn36",
+      "null": 5.43148,
+      "baseline": 5.43769,
+      "profile": 3.49155,
+      "delta_profile": -1.9461399999999998
+    },
+    {
+      "game": "tr87",
+      "null": 15.8139,
+      "baseline": 15.26853,
+      "profile": 5.73221,
+      "delta_profile": -9.53632
+    },
+    {
+      "game": "tu93",
+      "null": 5.44299,
+      "baseline": 3.25184,
+      "profile": 3.31709,
+      "delta_profile": 0.06524999999999981
+    },
+    {
+      "game": "vc33",
+      "null": 2.80265,
+      "baseline": 2.80265,
+      "profile": 2.56223,
+      "delta_profile": -0.24041999999999986
+    },
+    {
+      "game": "wa30",
+      "null": 26.79997,
+      "baseline": 26.46318,
+      "profile": 16.91145,
+      "delta_profile": -9.551730000000003
+    }
+  ],
+  "notes": [
+    "null never enters the gate (methods-table floor column)",
+    "levels_completed floored at 0 in every arm incl. v1; env-side WIN/GAME_OVER termination ends runs before budget is spent (loop break in arc_reservoir_agent.run_game)",
+    "anomaly A2 (surprise direction) open and uninterpreted"
+  ]
+}
