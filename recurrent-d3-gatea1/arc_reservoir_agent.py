@@ -237,6 +237,43 @@ def speculative_probe_name(action, available_actions) -> str:
     return "NONE"
 
 
+def _classify_termination(game_id: str) -> tuple:
+    """C1-v3 I2 dispatch: classify a game's termination organ from its own
+    source file (logging-only, no policy effect).  Returns
+    (term_type, term_value).  Reads ONE game directory only --
+    no workspace-wide scan.  Known organs:
+      step_budget -- e.g. cd82 'self.iewrsdwok = N'
+      lives       -- e.g. ft09 sve/lph() + level data 'kCv': N
+    """
+    import re as _re2
+    try:
+        gdir = ENV_DIR / game_id
+        if not gdir.is_dir():
+            return ("unknown", -1)
+        subs = [p for p in gdir.iterdir() if p.is_dir()]
+        src_txt = ""
+        for sub in sorted(subs):
+            cand = sub / f"{game_id}.py"
+            if cand.is_file():
+                src_txt = cand.read_text()
+                break
+        if not src_txt:
+            return ("unknown", -1)
+        m = _re2.search(r"self\.iewrsdwok\s*=\s*(\d+)", src_txt)
+        if m:
+            return ("step_budget", int(m.group(1)))
+        if "def lph" in src_txt and "lpw" in src_txt:
+            # kCv appears once per level; the governing budget is the max.
+            import re as _re3
+            ks = [int(v) for v in _re3.findall(r"\"kCv\"\s*:\s*(\d+)", src_txt)]
+            return ("lives", max(ks) if ks else -1)
+        if "self.lose()" in src_txt:
+            return ("event_driven", -1)
+        return ("unknown", -1)
+    except Exception:
+        return ("error", -1)
+
+
 def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     env = arc.make(game_id)
     if env is None:
@@ -252,6 +289,12 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
 
     fd = env.reset()
     total_actions = 0
+    # C1-v3 I2 dispatch: classify ONCE at game start, log into every row.
+    # Pure read of this game's own source dir; no policy effect.
+    try:
+        _i2_term_type, _i2_term_value = _classify_termination(game_id)
+    except Exception:
+        _i2_term_type, _i2_term_value = "error", -1
     last_action_id: int | None = None
     last_score = 0
     gov_rewards: list[float] = []
@@ -558,6 +601,8 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         metrics_rows[-1].update({
             "i1_action_count": _i1_n,
             "i2_iewrsdwok": _i1_deadline,
+            "i2_term_type": _i2_term_type,
+            "i2_term_value": _i2_term_value,
             "i3_valid_count": (_i3_valid if (t % 10 == 0) else ""),
             "i4_board": _i4_board,
             "i4_board_changed": _i35_changed,
