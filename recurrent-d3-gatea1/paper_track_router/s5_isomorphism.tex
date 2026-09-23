@@ -1,0 +1,53 @@
+\section{The Cross-Domain Isomorphism Hypothesis}\label{sec:iso}
+
+\subsection{Statement}
+
+Hypothesis H-iso: \emph{the cognitive task taxonomy derived from human EEG
+transfers to the task taxonomy of ARC-AGI-3 games when both are read through
+the same reservoir}. Operationally: features computed on the 729-d reservoir
+state while an agent plays a game (I6) occupy the same region of classifier
+space as EEG windows from humans performing the matching cognitive task class.
+The predicted pairings are concrete---park-class games should classify near
+human low-engagement/relaxed signatures; step-budget games near active
+sequential-planning signatures; constraint games near vigilance/error-monitoring
+signatures---and each pairing is testable without any new data collection,
+using the candidate models and labels of \S\ref{sec:selection}.
+
+\subsection{Why This Is the Publishable Center}
+
+S4 and Mamba use mathematical SSMs designed for sequence modeling;
+reservoir-computing work uses fixed dynamics for prediction; and EEG
+competitions optimize reconstruction of scalp signals. None of the three
+literatures asks whether the \emph{human} cognitive taxonomy survives the
+transplant into an artificial task space through a shared fixed substrate.
+That question is simultaneously cognitive science (is the taxonomy
+substrate-independent?) and machine intelligence (does a brain-derived
+routing signal help an agent?), and it is not answered by any score on the
+25 games.
+
+\subsection{What Would Falsify It}
+
+Falsification comes first, and the decision rule of \S\ref{sec:selection} is
+its first gate. H-iso dies if any of the following is observed:
+
+\begin{enumerate}
+\item[(F1)] No pretrained or purpose-built classifier beats the majority
+control C5 on held-out games: routing labels carry no signal beyond game
+identity, and ``transfer'' is a naming artifact.
+\item[(F2)] The label structure collapses onto mechanics: the I6 features
+separate organs only through trivial mechanisms (a forced-hold game
+\emph{must} have zero action entropy), and the within-organ variance is
+indistinguishable from the between-organ variance. Control: shuffled-game
+labels and within-organ feature dispersion.
+\item[(F3)] The theta/beta channel in particular shows no differential
+structure across organs on held-out games---if only the entropy channels
+separate, the EEG-specific part of the claim is dead even if routing still
+works.
+\item[(F4)] The result requires the surrogate adapter of \S3.5: if candidates
+score only on the 129-channel construction and not on the native 5-D vector,
+the finding is reported as a construction artifact, full stop.
+\end{enumerate}
+
+The paper is written so that F1--F4 can be checked from artifacts alone:
+every instrument row, batch directory, and commit hash needed to recompute
+each statistic is listed in Appendix~\ref{app:instruments}.

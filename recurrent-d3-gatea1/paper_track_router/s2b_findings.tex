@@ -1,0 +1,60 @@
+\subsection{First Findings from the 25-Game Sweep}
+
+The C1-v3 sweep (batch \texttt{20260923\_181450\_batch25}, 25 games, 0 errors)
+recorded:
+
+\begin{itemize}
+\item \textbf{Termination taxonomy: 23 event-driven, 1 lives (ft09), 1
+step-budget (cd82, budget 100).} The classifier's generic branch
+(\texttt{self.lose()} present) dominates; the specificity of the \texttt{lives}
+branch beyond ft09 is therefore unverified, and I2 should be read as a
+taxonomy with one confirmed exemplar per non-generic organ.
+\item \textbf{Median valid-action count is 5.} Board change $\Delta>0$ on 9 of
+25 games (ar25, bp35, dc22, ls20, r11l, re86, s5i5, sp80, wa30).
+\item \textbf{Six games exit the tree path on the \texttt{valid}$=1$ gate}
+(ft09, lp85, r11l, s5i5, tn36, vc33): the park class is real and includes
+games that are \emph{not} lives-organ games (lp85 parks while classified
+event-driven), so the gate must stay \texttt{valid} $> 1$ rather than
+class-conditional.
+\item \textbf{ft09: 416 steps, full-sequence action entropy exactly 0.0 under
+all three arms including the iid null.} A uniform policy over 8 actions
+producing 416 identical draws has probability $8^{-416}$; the only consistent
+explanation is that \texttt{fd.available\_actions} collapsed to a singleton
+(forced hold), which instrument I3 corroborates. \textbf{GAME\_OVER deaths, by
+contrast, have diverse tails} (median run length 3; action entropy 1.54 in the
+v2 forensics).
+\end{itemize}
+
+\subsection{The Park-Optimality Inversion (H2)}
+
+The prior hypothesis H2 held that low-entropy parking is a pathological
+failure mode and that an escape hatch should fire. The sweep inverts it:
+on park-class games the low-entropy hold \emph{is} the survival-optimal lane
+(the alternative is death with a diverse tail), so the originally specified
+escape-hatch fix is counter-indicated by the data. We report this as a
+correction of our own prior, not of the environment: the environment was
+always telling the truth through I3, and the instrument caught the
+misreading.
+
+\subsection{Recorded Caveats}
+
+(1) Instrumentation is logging-only; v3 is expected to reproduce v2 policy
+traces bit-identically, and deviation means the run is invalid. (2) The ft09
+contradiction is unresolved: I2 reports \texttt{lives} with value 128, yet the
+run went 416 steps, so either lives replenish per level or \texttt{lph()} is
+not one-per-step in all phases; the number 128 must not be built on until
+\texttt{ft09.py} is re-read line by line, and only the \emph{direction} (a
+spatial click problem) is currently safe to use. (3) The tree entry gate is
+\texttt{i3\_valid\_count} $>1$ AND \texttt{i2\_term\_type} $\in$
+\{\texttt{step\_budget}, \texttt{lives}, \texttt{event\_driven}\}, with park
+class detected by the I6 entropy collapse rather than by organ class.
+
+\IfFileExists{figures/fig7_system_graph.png}{%
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig7_system_graph}
+\caption{System graph from the existing figure batch
+(\texttt{mvp\_paper\_track\_20260923}), generated under Wolfram 15.0.0
+alongside the pole audit.}
+\label{fig:systemgraph}
+\end{figure}}{}

@@ -1,0 +1,93 @@
+\section{The Multi-Site Tree Array as Focal Diagnostic}
+\label{sec:tree-array}
+
+\subsection{Direction of Inference, Inverted}
+
+The standard ARC-AGI-3 loop makes the 25 games a diagnostic of the agent: run
+the suite, read the score. The tree array in this work is already able to run
+more than four coupled copies of the 400-tree model, and that changes what can
+be diagnosed. Instead of the game testing the agent, $N$ site copies of the
+frozen forest are pointed \emph{at} the game: the game is the focal object, and
+the array's collective firing pattern is the probe. Nothing about the agent's
+score enters the readout.
+
+Concretely, \texttt{TreeArraySystem(num\_sites)} runs site counts from the
+recorded sweep configurations $\{50, 100, 156, 250\}$
+(\texttt{modal\_brain\_sweep\_phase1.py}), with a canonical coupled lattice of
+156 sites; any $N\ge4$ is admissible, which is the sense in which the array
+``was already set to run more than four copies.'' The contract is
+\S\ref{sec:treearray-contract}; the entry gate that an ARC runner must respect
+is \S\ref{sec:treearray-gate}.
+
+\subsection{The Array Contract}\label{sec:treearray-contract}
+
+\begin{itemize}
+\item \textbf{Tensors.} $X[p,s,t,k{=}100]$ features,
+$Y[p,s,t,j{=}400]$ tree responses, $Z[p,s,t,d]$ site-specific persistent state,
+where $p$ is the plane index and $s$ the site index.
+\item \textbf{Tree catalog.} 400 frozen trees with a strict family partition:
+index $[0..199]$ \texttt{randomforest\_tree0..199}, index $[200..399]$
+\texttt{extratrees\_tree0..199}; the loader asserts all 400 callables exist
+before any evaluation (\texttt{tree\_array\_contract.py};
+\texttt{models/grok\_400\_trees.py}, 97{,}054{,}705 bytes, byte-size verified
+against the \texttt{springboard-400-trees} volume copy, so the container reads
+weights in-cloud and nothing is downloaded to run the array).
+\item \textbf{Synchronous two-phase step.} Evaluations at step $t$ use the
+snapshot of $Z$ at $t$; messages propagate to $t{+}1$. No intra-step ordering
+ambiguity.
+\item \textbf{Immutable functions, mutable state.} Site-specific $Z$ is
+decoupled from the immutable model functions $f_j$: the forest never adapts,
+only the sites' states evolve.
+\item \textbf{Message projection.} The 400 responses collapse to a scalar
+site message as $\bar{y}_{\mathrm{RF}}-\bar{y}_{\mathrm{ET}}$, the mean of the
+200 random-forest outputs minus the mean of the 200 extra-trees outputs---a
+built-in disagreement channel between two frozen model families.
+\end{itemize}
+
+\subsection{Falsification Handles Built Into the Array}
+
+The harness ships its own controls, which is what makes array output
+interpretable: with coupling $A=0$, an intervention at site~0 does
+\emph{not} propagate to site~1 (\texttt{zero\_coupling\_independence\_passed});
+with $A[1,0]=0.5$, the same intervention does propagate
+(\texttt{coupled\_propagation\_observed}). Zero-trigger ($U=0$) and localized
+perturbation controls are likewise first-class. Consequence for this paper:
+if a claimed game diagnosis survives forcing $A=0$, the diagnosis was produced
+by the input adapter, not by coupling, and must be reported as such.
+
+\subsection{The Entry Gate and Branch Dispatch}\label{sec:treearray-gate}
+
+Routing the array at a game is gated on the \S2 instruments, runner-side only
+(the agent never imports this module): enter iff
+\texttt{i3\_valid\_count} $> 1$ \emph{and} \texttt{i2\_term\_type} $\in$
+\{\texttt{step\_budget}, \texttt{lives}, \texttt{event\_driven}\}; then branch
+on the termination organ:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Organ (I2) & Branch \\
+\midrule
+\texttt{lives} & spatial oracle (sprite localization before movement) \\
+\texttt{step\_budget} & sequence planner (minimize actions per unit progress) \\
+\texttt{event\_driven} & constraint avoider (respect lethal-contact constraints) \\
+park signature (I6 $\to0$, I3 singleton) & hold; no routing \\
+\bottomrule
+\end{tabular}
+\end{center}
+The implementation is a single new file (\texttt{arc\_game\_tree.py});
+pseudocode is Appendix~\ref{app:gate}. Two recorded facts constrain it:
+lp85 parks while classified \texttt{event\_driven} (so park detection cannot
+be class-conditional), and ft09's \texttt{lives} value of 128 is not
+trustworthy (\S2.5), so the spatial branch keys on the measured park/click
+signature rather than the organ count.
+
+\subsection{What the Array Measures}
+
+For each entered game, the diagnostic readout is the signature vector over
+sites and steps: each site's $Z$ trajectory plus its RF$-$ET message series.
+The working hypotheses, each subject to the $A=0$ control, are: park-class
+games yield low-dimensional, mutually correlated site firings (the array
+agreeing that nothing is happening); constraint games yield sparse,
+high-magnitude message bursts locked to lethal contacts; step-budget games
+yield sustained intermediate firing. These are hypotheses of the diagnostic
+instrument, not scores of the agent.

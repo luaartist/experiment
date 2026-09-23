@@ -1,0 +1,55 @@
+\section{Falsifiability, Preregistration, and the Honest Ledger}
+\label{sec:ledger}
+
+\subsection{The Gate That Failed}
+
+C1-v2 was preregistered with a single primary gate and one secondary test.
+The primary gate \emph{failed} and is recorded as failed: $\Delta=-2.8142$,
+with arm totals null $12.1634$ $>$ reservoir $11.2977$ $>$ profile $8.4835$.
+The secondary Wilcoxon test passed ($p=1.5\times10^{-4}$), which is exactly
+why the preregistration matters: a secondary test cannot be promoted after
+the fact to rescue a dashed primary. The reading is uncomfortable and
+therefore kept: the floor instrument (per-game seeded random valid actions)
+recovered more than the agent, and the frozen profile channel degraded the
+agent. Commits \texttt{dd819b9}, \texttt{9792e6f}; branch
+\texttt{competition-first-wave}.
+
+\subsection{Termination Forensics}
+
+The follow-up forensics (\texttt{FINDINGS\_C1V2\_TERMINATION.md}) located the
+root cause of the v2 shortfalls in the environment's own action deadline
+(\texttt{cd82.py:610--611}: termination when
+\texttt{\_action\_count} $\ge$ \texttt{iewrsdwok}), killing hypotheses H1,
+H3, H4, H5 by probe, and \emph{inverting} H2 (low-entropy parking is the
+survival-optimal lane on park-class games). This inversion is the first
+finding in the paper that the instrumentation produced rather than confirmed.
+
+\subsection{The Logging-Only Guarantee}
+
+Every instrument in \S2 is additive telemetry. The v3 batch is required to
+reproduce v2's policy traces bit-identically; any deviation invalidates the
+run rather than being explained away. This is the operational meaning of
+``logging-only'': the instruments are not allowed to become the finding.
+
+\subsection{Claim Ledger}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim & Status & Evidence \\
+\midrule
+Attention$\,\leftrightarrow\,$fading-memory correspondence & formal, audited
+& \S2.1, Wolfram pole audit \\
+Termination taxonomy (23/1/1) & empirical, $n{=}25$ & sweep batch, I2 rows \\
+Park-optimality inversion (H2) & empirical & sweep batch, I6/I3 rows \\
+Classifier transfer & \textbf{open} & protocol \S\ref{sec:selection} \\
+Cross-domain isomorphism (H-iso) & \textbf{open} & gates F1--F4, \S\ref{sec:iso} \\
+Array-based game diagnosis & hypotheses stated & \S\ref{sec:tree-array}, $A=0$
+controls ready \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two open claims are the paper's ambition; the three closed rows are the
+paper's floor. If the open claims fail their gates, the floor still stands.

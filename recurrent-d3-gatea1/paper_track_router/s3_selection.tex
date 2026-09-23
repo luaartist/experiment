@@ -1,0 +1,87 @@
+\section{Model Selection Is an Experiment, Not an Assumption}
+\label{sec:selection}
+
+A model named ``competition-winning'' is evidence about a different
+competition. The classifier box in the hub diagram (\S1.2) is therefore left
+parameterized, and this section fixes the candidates, the ground truth, the
+metric, and a pre-registered decision rule. Red flag stated plainly: adopting
+the winning ensemble because of its name, and then running with it, would make
+every downstream ``transfer'' claim circular.
+
+\subsection{The Candidate Register}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lp{10.6cm}@{}}
+\toprule
+Candidate & What it actually is \\
+\midrule
+C1 & \texttt{competition\_winning\_ensemble.pkl}
+(63{,}786{,}361 bytes, local backup \texttt{baseline\_models\_0\_975/}):
+two \emph{regression} ensembles --- Challenge 1 targets CCD response time,
+Challenge 2 targets P-factor. Front end expects a 129-channel EEG window
+($129\times T$, fs$=128$): per-channel mean/std/skew/RMS, four band powers
+(theta 4--8, alpha 8--12, beta 12--30, gamma 30--45), inter-channel
+correlations; then \texttt{SelectKBest(mutual\_info\_regression)} +
+\texttt{StandardScaler}, simple averaging of the regressors. Output: a scalar
+per window. \\
+C2 & \texttt{nrmse\_optimized\_baseline.pkl} (4{,}867{,}897 bytes, same
+directory): the NRMSE-optimized baseline --- the same reconstruction objective,
+less capacity. \\
+C3 & TPH-729D particle ensemble (\texttt{tph\_729d\_ensemble.py}; 2{,}187
+$=729\times3$ models, $\kappa=-6847.56$, on-demand cache of 10): a weight
+\emph{source} for the brain-side 729-particle state, not a task classifier. \\
+C4 & Purpose-built classifier on the 5-D I6 routing vector (logistic
+regression, small decision tree, or nearest-centroid; chosen by the same
+protocol, at negligible capacity). \\
+C5 & Degenerate controls: majority-label and shuffled-label classifiers. If any
+pretrained candidate cannot beat C5, its transfer is negative and is reported
+as such. \\
+\bottomrule
+\end{tabular}
+\caption{Candidate register for the cognitive-task classifier.}
+\label{tab:candidates}
+\end{table}
+
+\subsection{Why the Name Is Inadmissible}
+
+Three mismatches are structural, not matters of tuning. \emph{Objective
+mismatch:} C1/C2 were scored by NRMSE/response-time regression, while routing
+needs classification over task labels. \emph{Input-space mismatch:} C1/C2
+ingest $129\times T$ scalp-EEG windows; the router produces a 5-dimensional
+vector --- a direct feed is type-incorrect. \emph{Domain mismatch:} scalp
+electrodes versus reservoir-state statistics. None of this rules C1 out; it
+rules it \emph{in only if measured}, and it rules out adopting it because it
+won something else.
+
+\subsection{Ground Truth and Metric}
+
+Ground truth comes from the instruments of \S2, not from human labels of EEG:
+per-game I2 organ class; the park signature (I6 Shannon collapse toward zero
+with I3 singleton); and per-step I4 board activity. The primary metric is
+\emph{routing utility}: board-$\Delta$ per action on a held-out budget while
+following the branch selected by the classifier's label, with game-level
+bootstrap confidence intervals. Secondary metric: balanced accuracy against
+the I2 taxonomy. Cross-validation groups by game (leave-games-out), never by
+step, because steps within a game are not exchangeable.
+
+\subsection{Pre-Registered Decision Rule}
+
+A pretrained candidate (C1, C2, C3) is adopted over C4 only if both hold:
+(i) routing utility exceeds the majority control C5 by margin $\delta$ with a
+game-level bootstrap CI excluding zero; and (ii) balanced accuracy against the
+I2 taxonomy exceeds C4's. Otherwise the router ships with C4 and the
+pretrained candidates are reported as negative transfer. Either outcome is a
+result; only the first would license the stronger cross-domain claim of
+\S\ref{sec:iso}.
+
+\subsection{The Surrogate Adapter (Fallback Construction Only)}
+
+To give C1/C2 a fair trial at their native input shape, a surrogate
+129-channel signal can be constructed from lagged taps of \texttt{res.x},
+resampled to 128~Hz. This construction is itself a hypothesis: it must pass
+stage (i) of the decision rule before any interpretation of C1/C2 output is
+allowed, and it is never used to rescue a candidate that fails stage (ii).
+Feeding a surrogate to a model and calling the result ``EEG transfer'' without
+this control would be exactly the circularity this section exists to prevent.

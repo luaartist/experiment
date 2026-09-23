@@ -1,0 +1,72 @@
+\section{The System as Built}\label{sec:system}
+
+\subsection{The Reservoir Body and Its Audited Constants}
+
+The body is a 729-dimensional leaky echo-state reservoir
+(\texttt{FadingMemoryReservoir}, \texttt{arc\_reservoir\_agent.py}). The live
+configuration registers \texttt{CARRY\_BETA}$=0.50$,
+\texttt{LEAK\_LAMBDA}$=0.35$, \texttt{INPUT\_GAIN}$=0.60$,
+\texttt{NORM\_MODE}$=$\texttt{rms\_only} in
+\texttt{active\_reservoir\_params.json}. The derived pole is
+\[
+p = (1-\lambda) + \lambda\beta = 0.65 + 0.175 = 0.8250,
+\]
+inside the Wolfram-verified corridor $[0.7725,0.9200]$ (worksheet
+\texttt{RESERVOIR\_SYMBOLIC.wl}; audit \texttt{tmp/paper\_track/pole\_audit/}).
+The context-window constants implied by the pole are
+\[
+n_{5\%}=\frac{\ln 0.05}{\ln 0.825}=15.5726\ \text{steps},\qquad
+n_{25\%}=\frac{\ln 0.25}{\ln 0.825}=7.2063\ \text{steps},
+\]
+which are the ``15.57-step fade constant'' of \S1 and the ``frozen recovery
+7.21'' of the figure manifest, respectively. For contrast, the legacy corridor
+endpoint $p=0.92$ gives $n_{5\%}=35.93$ steps. The parameter file carries its
+own warning, which we reproduce because it is the standard this paper holds
+itself to: a passed smoke test is not a verified property, and the claimed pole
+must remain auditable rather than rhetorical.
+
+\subsection{The Instrument Ledger I1--I6}
+
+All six instruments are \emph{logging-only}: they must not alter the policy,
+and the v3 batch is required to reproduce v2's policy traces bit-identically;
+any deviation invalidates the run. Table~\ref{tab:instruments} lists the ledger.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lp{3.9cm}p{7.5cm}@{}}
+\toprule
+ID & Logged fields & Meaning \\
+\midrule
+I1 & \texttt{i1\_action\_count}, \texttt{i2\_iewrsdwok} &
+Environment-side action counter (read from the inner env, not the agent);
+the environment's own action deadline field \texttt{iewrsdwok} where the game
+class defines one. \\
+I2 & \texttt{i2\_term\_type}, \texttt{i2\_term\_value} &
+Termination-organ classifier, computed once per game from that game's own
+source directory only: \texttt{step\_budget} (\texttt{self.iewrsdwok = N}),
+\texttt{lives} (\texttt{lph}/\texttt{lpw} present, value = max \texttt{kCv}
+over levels), \texttt{event\_driven} (\texttt{self.lose()} present),
+\texttt{unknown}. \\
+I3 & \texttt{i3\_valid\_count} &
+$|\texttt{fd.available\_actions}|$, sampled every 10 steps. The tree entry gate
+uses \texttt{i3\_valid\_count} $> 1$: a singleton valid set means the game is
+in a forced-park phase and branch routing is meaningless there. \\
+I4 & \texttt{i4\_board}, \texttt{i4\_board\_changed} &
+SHA-256 of the current frame, plus a 0/1 flag for consecutive-frame difference:
+board activity density per action. \\
+I5 & \texttt{i5\_full\_reset} & Full-reset flag exposed by the frame data. \\
+I6 & \texttt{res\_shannon}, \texttt{res\_spectral}, \texttt{res\_sample},
+\texttt{res\_theta\_beta}, \texttt{res\_alpha\_peak} &
+Five DSP features on \texttt{res.x}: Shannon entropy, spectral entropy, sample
+entropy, theta/beta ratio, alpha peak frequency
+(\texttt{cygmath\_dsp\_engine.extract\_all\_features}; native ELF
+\texttt{cygmath\_standalone.so}, scipy fallback). This is the 5-dimensional
+routing vector of \S1.2. \\
+\bottomrule
+\end{tabular}
+\caption{The C1-v3 instrument ledger. I2's classifier is deliberately narrow:
+it reads one game directory, imposes no workspace-wide scan, and has no policy
+effect.}
+\label{tab:instruments}
+\end{table}

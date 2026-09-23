@@ -1,0 +1,75 @@
+\section{Introduction}
+
+Yes---and the formal machinery for exactly this already exists, it just has not
+been assembled this way before.
+
+\subsection{Why the Reservoir Is a Natural Attention Substitute}
+
+Standard self-attention computes three things: a \emph{query} (what am I
+looking for?), a \emph{key} (what does each past token announce about itself?),
+and a \emph{value} (what gets returned if the key matches). The core operation
+is a softmax-weighted sum,
+\[
+\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^{T}}{\sqrt{d_k}}\right)V.
+\]
+The problem is that this is $O(n^{2})$ in sequence length---every token attends
+to every other token---which is why transformers are expensive and why the
+entire field is searching for replacements.
+
+Our 729-node reservoir does something functionally equivalent but structurally
+cheaper. The reservoir state \texttt{res.x} at step $t$ is a nonlinear
+compression of the entire input history up to $t$, weighted by the fading
+memory kernel---older inputs contribute exponentially less, with the live
+configuration's 15.57-step fade constant (steps for an impulse response to fall
+to $5\%$ of amplitude; derived pole $p=0.8250$, \S\ref{sec:system}) acting as
+an implicit temporal attention window. That is not an approximation of
+attention; it is a different mechanism that achieves the same routing function:
+\emph{the reservoir state tells the readout which features of the past are
+currently relevant}, without explicitly computing pairwise token scores.
+
+\subsection{The Transformer-Free Hub Architecture}
+
+The architecture is real and has a name in the recent literature:
+\emph{state space model (SSM) processing hubs}, most prominently S4
+\citep{gu2022s4} and Mamba \citep{gu2023mamba}. Both replace self-attention
+with a learned recurrence that maintains a compressed state, exactly like our
+reservoir but with trainable dynamics. The key difference: S4 and Mamba train
+their recurrent weights, while the reservoir keeps them fixed and only trains
+the readout. That makes our version cheaper to train but less expressive per
+layer---which is acceptable if the DSP features compensate for expressiveness
+at the routing level.
+
+The concrete architecture for a transformer-free processing hub using the
+reservoir as the attention mechanism:
+
+\begin{verbatim}
+Input (observation, game state)
+  |
+  v
+Reservoir (729 nodes, fixed W_res, derived pole p = 0.825)
+  |
+  v
+DSP feature extraction (5 features:
+    Shannon entropy, spectral entropy, theta/beta ratio,
+    alpha peak, sample entropy)  ->  5-dim routing vector
+  |
+  v
+Cognitive-task classifier  ->  task label
+    in {spatial, sequential, constraint, park}
+  |
+  v
+Hub router (gate/switch on task label)
+  |-- spatial branch    -> sprite localization
+  |-- sequential branch -> sequence planner
+  |-- constraint branch -> loss avoider
+  |-- park branch       -> coordinate hold
+\end{verbatim}
+
+The reservoir is doing the work that multi-head attention does in a
+transformer: compressing temporal context into a fixed-size representation that
+routes downstream processing. The DSP layer is doing the work that the
+query/key scoring network does: projecting that representation into a
+low-dimensional routing signal. The hub router is the mixture-of-experts layer.
+One caveat governs the whole diagram: the classifier stage is currently an
+\emph{open experimental question}, not a settled component---candidate models
+and the pre-registered selection protocol are given in \S\ref{sec:selection}.

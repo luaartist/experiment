@@ -1,0 +1,70 @@
+\appendix
+
+\section{The Instrument Ledger, Field by Field}\label{app:instruments}
+
+Per-step metric rows in \texttt{arc\_reservoir\_agent.py} carry, in addition
+to the pre-existing reservoir telemetry: \texttt{i1\_action\_count};
+\texttt{i2\_iewrsdwok}; \texttt{i2\_term\_type}; \texttt{i2\_term\_value};
+\texttt{i3\_valid\_count} (written every 10th step); \texttt{i4\_board};
+\texttt{i4\_board\_changed}; \texttt{i5\_full\_reset}; and the five I6 fields
+\texttt{res\_shannon}, \texttt{res\_spectral}, \texttt{res\_sample},
+\texttt{res\_theta\_beta}, \texttt{res\_alpha\_peak}
+(\texttt{shannon\_entropy}, \texttt{spectral\_entropy},
+\texttt{sample\_entropy}, \texttt{theta\_beta\_ratio},
+\texttt{alpha\_peak\_freq} are the DSP-side names). The sweep that grounds
+\S2.3 is \texttt{brain\_integration\_trials/20260923\_181450\_batch25/}
+(25 games, 0 errors); instrument commits are \texttt{f6b1ad7} (I3--I6),
+\texttt{48d3d36} (I1), \texttt{d25642f} (I2 dispatch + ft09 winnability);
+gate record commits \texttt{dd819b9} and \texttt{9792e6f}.
+
+\section{Routing Gate Pseudocode}\label{app:gate}
+
+\begin{verbatim}
+def route(game):
+    if row.i3_valid_count <= 1:           # forced park; no routing
+        return HOLD
+    if row.i2_term_type not in ("step_budget", "lives", "event_driven"):
+        return HOLD                        # unknown organ: do not guess
+    if park_signature(row):                # I6 shannon -> 0 with I3 singleton
+        return HOLD
+    if row.i2_term_type == "lives":
+        return SPATIAL_ORACLE               # click problem, not movement
+    if row.i2_term_type == "step_budget":
+        return SEQUENCE_PLANNER
+    return CONSTRAINT_AVOIDER               # event_driven
+\end{verbatim}
+
+\section{Candidate Model Register Addendum}\label{app:candidates}
+
+Paths as verified locally: C1
+\texttt{EEG\_COMPETITION\_BACKUP\_20250930\_000000/baseline\_models\_0\_975/}
+\texttt{competition\_winning\_ensemble.pkl} (63{,}786{,}361 bytes) with
+wrapper \texttt{submission\_ensemble.py}; C2
+\texttt{nrmse\_optimized\_baseline.pkl} (4{,}867{,}897 bytes) in the same
+directory; C3 \texttt{000\_EEG\_CLI/EEG\_Competition/TPH\_729\_Models/}
+\texttt{tph\_729d\_ensemble.py} (2{,}187 models, $\kappa=-6847.56$); C4 built
+on the I6 vector; C5 trivial. The volume copy of C1 at
+\texttt{TPH\_1667/EEG/competition\_winning\_ensemble.pkl} is byte-identical
+for planning purposes; no pretrained candidate is adopted before the
+\S\ref{sec:selection} decision rule runs.
+
+\section{Provenance Index}\label{app:provenance}
+
+\begin{itemize}
+\item Reservoir body and instruments: \texttt{arc\_reservoir\_agent.py},
+\texttt{arc\_batch\_runner.py}, \texttt{arc\_profile\_features.py}.
+\item Audited constants: \texttt{active\_reservoir\_params.json};
+\texttt{tmp/paper\_track/pole\_audit/artifacts/*} (steps-to-5\% $=$ 15.5726);
+\texttt{RESERVOIR\_SYMBOLIC.wl}; \texttt{mvp\_paper\_track\_20260923/}
+(figure batch + manifest: frozen pole $0.825$, recovery $7.206$).
+\item Tree array: \texttt{springboard/tree\_array\_contract.py};
+\texttt{springboard/models/grok\_400\_trees.py} (97{,}054{,}705 bytes);
+\texttt{springboard/modal\_brain\_sweep\_phase1.py} (sites $\{50,100,156,250\}$).
+\item Preregistration and forensics: \texttt{C1\_V2\_PREREGISTRATION.md},
+\texttt{FINDINGS\_C1V2\_TERMINATION.md}, \texttt{FINDINGS.md},
+\texttt{CORRECTIONS.md} under \texttt{tmp/paper\_track/}.
+\item Gate and floor instrument: \texttt{tmp/paper\_track/profile\_algebra/}
+\texttt{c1v2\_compare.py} and its artifacts (null $12.1634$ $>$
+reservoir $11.2977$ $>$ profile $8.4835$; Wilcoxon
+$p=1.5\times10^{-4}$).
+\end{itemize}

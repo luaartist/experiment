@@ -1,0 +1,69 @@
+\section{Related Work}
+
+\textbf{Attention and its substitutes.} The softmax attention of
+\citep{vaswani2017} is the object being substituted. Structured state-space
+models \citep{gu2022s4} and Mamba \citep{gu2023mamba} replace attention with
+\emph{learned} recurrences; this work keeps the recurrence fixed and moves all
+adaptation to the readout and the routing layer.
+
+\textbf{Fading memory.} The mathematical backbone is the fading-memory
+property of \citep{boyd1985}: the reservoir's contribution to the current
+state from inputs older than $n$ steps is bounded by $p^{n}$ in amplitude. At
+the live pole $p=0.8250$, the kernel reaches $5\%$ at $15.57$ steps, which we
+use as the concrete ``attention window'' of the architecture.
+
+\textbf{Reservoir computing.} Echo state networks \citep{jaeger2001} and
+liquid state machines \citep{maass2002} established fixed-dynamics reservoirs
+with trained readouts. The novel element here is not the reservoir; it is
+(a) the DSP spectral channel on the reservoir state as a \emph{routing}
+signal, and (b) the use of an EEG-derived cognitive taxonomy as the routing
+space.
+
+\textbf{ARC-AGI.} The benchmark's measure-of-intelligence framing is
+\citep{chollet2019}; the interactive ARC-AGI-3 games used here are its
+interactive extension (25 offline sprite games, \texttt{ACTION1..7}, complex
+\texttt{ACTION6} with coordinates). Recent neural-cellular-automata work on
+ARC-AGI \citep{nca2025} is the closest published neighbor in ambition but not
+in mechanism: it learns grid update rules, whereas this work routes through a
+fixed random substrate and measures the games rather than the solver.
+
+\textbf{Multi-site model arrays.} The 400-tree array with coupled sites has no
+direct precedent we are aware of in the ARC literature; the closest analogue is
+ensemble disagreement as an uncertainty signal. Here the disagreement channel
+(RF mean $-$ ET mean) is promoted to a inter-site message and the array is used
+as an \emph{instrument}, with $A=0$ controls that make ``the game did it''
+falsifiable.
+
+\section{Limitations}
+
+(1) $n=25$ games, one seed per arm; the taxonomy split (23/1/1) is descriptive,
+and the \texttt{lives} and \texttt{step\_budget} branches have one confirmed
+exemplar each. (2) The ft09 \texttt{i2\_term\_value} contradiction (lives at
+128 versus 416 executed steps) is unresolved; the paper does not build on the
+number. (3) The classifier-selection protocol is pre-registered but not yet
+executed; \S\ref{sec:selection}'s candidate table is factual, its decision
+rule is untested here. (4) The array's diagnostic hypotheses are stated but
+not yet measured against the $A=0$ control. (5) Per-step instrument rows
+within a game are not exchangeable, so every reported statistic groups by
+game; step-level confidence intervals in future work must do the same.
+(6) The park signature may be mechanical (F2): a singleton action set forces
+entropy zero, and the paper's park claims rest on the I6/I3 joint signature
+rather than the entropy value alone.
+
+\section{Conclusion}
+
+The formal machinery for a transformer-free processing hub---a fixed-weight
+reservoir as an attention substitute, a spectral routing layer, and an
+EEG-derived cognitive taxonomy as the routing space---already exists in
+separated literatures, and this paper assembles it, audits its constants
+(derived pole $0.8250$, $15.57$ steps to $5\%$, inside a verified corridor),
+and records what the assembled system has actually shown: a heterogeneous
+termination taxonomy, a park-optimality inversion that corrected our own
+prior, and a failed preregistered gate kept on the books. Two design
+corrections, both about the direction of inference, are load-bearing going
+forward: the EEG ``competition-winning'' ensemble is a candidate under test
+rather than a default, and the tree array runs more than four coupled copies
+so that the game---not the agent---is the object under diagnosis. The
+cross-domain isomorphism between human cognitive state space and ARC-AGI task
+space is the prize, and it is stated in falsifiable form: F1--F4 decide it,
+and negative transfer would be reported with the same rigor as success.

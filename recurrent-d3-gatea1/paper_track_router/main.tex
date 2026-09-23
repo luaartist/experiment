@@ -1,0 +1,102 @@
+% Reservoir Routers: fixed-weight attention substitution + EEG-derived
+% cognitive-task routing + multi-site tree-array diagnosis for ARC-AGI-3.
+% Working draft. Compiled with pdflatex (texlive).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[htt]{hyphenat}
+\usepackage{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\graphicspath{{figures/}}
+\tolerance=1000
+\emergencystretch=3em
+
+\title{Reservoir Routers: A Fixed-Weight Echo-State Attention Substitute,\\
+with an EEG-Derived Cognitive Taxonomy Transferred to ARC-AGI-3,\\
+and a Multi-Site Tree Array as Focal Diagnostic}
+\author{The Reservoir Router Working Group\thanks{Working draft --- internal
+circulation. All quantitative claims trace to in-repo artifacts and recorded
+commit hashes; grep-able provenance is given in Appendix~D.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We assemble, for the first time in one operable system, three components that
+have each been proposed only in isolation: (i) a fixed-weight echo-state
+reservoir as a substitute for self-attention; (ii) a cognitive-task classifier
+intended to transfer a taxonomy derived from human EEG into the control loop of
+an interactive-reasoning agent; and (iii) a 400-tree array of frozen random
+forests used not to predict the agent but as a multi-site instrument pointed at
+the game, with more than four coupled site copies running at once. We give the
+formal correspondence between softmax attention and the fading-memory kernel
+(the live configuration's derived pole is $p=0.8250$, i.e.\ $15.57$ steps for
+an impulse to decay to $5\%$ of its amplitude, inside a Wolfram-verified
+corridor $[0.7725,0.9200]$), the transformer-free hub architecture, and the
+argument that a fixed random projection with a spectral readout is a
+\emph{stronger}---because untrained---routing mechanism than the learned
+state-space models it superficially resembles (S4, Mamba). We then impose a
+discipline the surrounding literature does not: every claim is preregistered,
+every instrument is logging-only, and negative results are preserved rather
+than buried (the C1-v2 gate failed at $\Delta=-2.8142$ with a secondary
+Wilcoxon pass at $p=1.5\times10^{-4}$). Two design corrections are
+load-bearing and were made before any confirmatory run: the EEG
+``competition-winning'' ensemble is treated as a \emph{candidate under test}
+rather than a default (it is an NRMSE/response-time regression model with a
+129-channel front end, not a 5-feature task classifier), and the tree array's
+site count makes the game the focal diagnostic object instead of the agent.
+First instrument findings across 25 ARC-AGI-3 games: a heterogeneous
+termination taxonomy (23 event-driven, 1 lives, 1 step-budget), and an
+inversion of our own prior---low-entropy parking, previously classified as a
+failure mode, is the survival-optimal behavior on park-class games.
+\end{abstract}
+
+\input{s1a_introduction}
+\input{s1b_novelty}
+\input{s2_system}
+\input{s2b_findings}
+\input{s3_selection}
+\input{s4_tree_array}
+\input{s5_isomorphism}
+\input{s6_ledger}
+\input{s789_related_conclusion}
+\input{appendix}
+
+\bibliographystyle{plain}
+\begin{thebibliography}{99}
+
+\bibitem{vaswani2017} A.~Vaswani et al. Attention is all you need. \emph{NeurIPS}, 2017.
+
+\bibitem{boyd1985} S.~Boyd and L.~Chua. Fading memory and the problem of
+approximating nonlinear operators with Volterra series.
+\emph{IEEE Trans. Circuits Syst.}, 32(11):1150--1161, 1985.
+
+\bibitem{jaeger2001} H.~Jaeger. The ``echo state'' approach to analysing and
+training recurrent neural networks. GMD Report 148, 2001.
+
+\bibitem{maass2002} W.~Maass, T.~Natschl\"ager, and H.~Markram. Real-time
+computing without stable states: a new framework for neural computation based
+on perturbations. \emph{Neural Computation}, 14(11):2531--2560, 2002.
+
+\bibitem{gu2022s4} A.~Gu, K.~Goel, and C.~R\'e. Efficiently modeling long
+sequences with structured state spaces. \emph{ICLR}, 2022.
+
+\bibitem{gu2023mamba} A.~Gu and T.~Dao. Mamba: linear-time sequence modeling
+with selective state spaces. \emph{arXiv:2312.00752}, 2023.
+
+\bibitem{chollet2019} F.~Chollet. On the measure of intelligence.
+\emph{arXiv:1911.01547}, 2019.
+
+\bibitem{nca2025} Neural Cellular Automata for ARC-AGI. \emph{arXiv:2506.15746}
+(local copy: \texttt{submission\_paper\_track/arXiv-2506.15746v3/}).
+
+\end{thebibliography}
+
+\end{document}

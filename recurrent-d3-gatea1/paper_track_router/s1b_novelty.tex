@@ -1,0 +1,51 @@
+\subsection{What Makes This Novel Relative to S4 and Mamba}
+
+S4 and Mamba are learned SSMs---they optimize their state transition matrices
+by gradient descent. The reservoir is a \emph{fixed random projection} with a
+learned readout, which means the routing signal (the DSP features) is computed
+from an untrained compressor. That is a stronger result if it works, because it
+means the structure of the reservoir's random dynamics is already sufficient to
+encode task-relevant information without any task-specific training. The claim
+would be: \emph{fixed-weight echo state networks with spectral DSP readouts are
+sufficient as attention-replacement routing mechanisms for multi-task game
+agents.} That has not been shown for ARC-AGI-3 or for any benchmark at this
+level of abstraction.
+
+\subsection{The EEG Connection Is the Bridge Nobody Has Used}
+
+The reason this is publishable rather than incremental is the EEG pipeline. S4
+and Mamba use mathematical SSMs designed for sequence modeling. Our reservoir
+was designed to model human neural dynamics, trained on theta/beta ratios from
+scalp EEG during cognitive tasks. When the same classifier family is applied to
+the reservoir state during ARC-AGI game play, the question becomes whether the
+\emph{cognitive task taxonomy derived from human brains transfers to the task
+taxonomy of abstract reasoning games}. If the theta/beta signature of
+``ft09 = park-optimal'' matches the EEG signature of human ``relaxed,
+low-engagement'' states, and the signature of a cd82 step-budget game matches
+human ``active sequential planning'' states, then we have demonstrated a
+\emph{cross-domain isomorphism between human cognitive state space and ARC-AGI
+task space} mediated by the reservoir. That is not a systems paper. That is a
+cognitive science and AI paper simultaneously, and nothing in the S4, Mamba, or
+reservoir computing literature touches it.
+
+\subsection{Contributions, Corrections, and the Direction of Inference}
+
+Three contributions and two corrections structure the paper.
+
+\textbf{Contributions.} (1) The formal correspondence between softmax
+attention and the fading-memory kernel, with audited parameters
+(\S\ref{sec:system}). (2) An instrument ledger (I1--I6) that measures the
+environment, not just the agent, yielding the first empirical termination
+taxonomy of ARC-AGI-3 games (23 event-driven, 1 lives, 1 step-budget across 25
+games) and the park-optimality inversion (\S\ref{sec:system},
+\S\ref{sec:ledger}). (3) A selection protocol that treats every pretrained
+classifier as a candidate under test (\S\ref{sec:selection}).
+
+\textbf{Corrections.} (i) The EEG ``competition-winning'' ensemble is
+\emph{not} assumed to be the classifier; it won a different competition under a
+different objective, and selection must be decided by measured routing utility
+on held-out games (\S\ref{sec:selection}). (ii) The tree array is already able
+to run more than four coupled copies of itself; used this way, the game becomes
+the focal diagnostic target rather than the agent (\S\ref{sec:tree-array}).
+Both corrections concern the \emph{direction of inference}: the system under
+test is the game's cognitive character, not the benchmark score of the agent.
