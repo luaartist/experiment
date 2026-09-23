@@ -348,3 +348,17 @@ first. The FAIL above stands as written regardless of which fork is taken.
 | `c1_compare_20260923_044134Z.json` | `c1_compare.py` | C1 verdict: FAIL, Δ=0.0 on systemic floor |
 
 Run all of them: `bash run_all.sh`
+
+## C1-v2 three-way (2026-09-23, artifact c1v2_compare_20260923_083648Z.json)
+
+Launch: tmp/c1v2_run_all.sh, arms sequential after prereg commits 7e9acde -> 208235b -> 16e6083 pushed. Batches: null 20260923_082352, baseline 20260923_082451, profile 20260923_082603. Smoke batch 20260923_064244 excluded per prereg.
+
+Fairness: identical 25-game sets, zero errors all arms, identical per-game steps_budget (34270 total per arm, exact match to prereg arithmetic). Profile provenance present.
+
+PRIMARY GATE (frozen): mean profile (8.4835) greater than mean baseline (11.2977) = false -> FAIL. Delta = -2.8142 (strict greater-than required). Means: null 12.1634 / baseline 11.2977 / profile 8.4835. The null column ranks highest: under GAME_OVER-dominated runs the primary metric currently scores random above both reservoir arms. Recorded as-is; no metric change post-hoc (firewall).
+
+SECONDARY (escape_count, Wilcoxon profile over baseline): statistic 237.5, p = 0.0001547276944083094, gate condition met (pass). Direction profile greater than baseline, consistent with the A3 escape-as-satisfied reading. A2 (mean_agency_surprise direction) stays open and uninterpreted.
+
+States across 75 games: GAME_OVER 24 null / 23 baseline / 22 profile; NOT_FINISHED 1 / 2 / 3; levels completed 0 everywhere (all three arms, 2x budget). Budget was not the binding constraint: only 1 / 2 / 3 of 25 games per arm exhausted budget; arms used 3384 / 3651 / 3820 of 34270 actions (about 10 percent). The prereg-amendment expectation that 2x budget lifts the levels floor is falsified: the GAME_OVER wall persists at roughly the v1 rate (22-24 of 25).
+
+Observations for next work (not gate changes): (1) GAME_OVER termination, not budget, caps every arm - diagnose the termination cause before any budget-only rerun. (2) Null above both reservoir arms on the primary puts metric validity for policy discrimination in question for the methods section; the frozen C1 verdict stands, any metric redesign belongs to a new prereg. (3) Offline packet router (tmp/paper_track/offline_packet_router.py) proven 9 of 9 same session: prefix address lookup (6-hex prefix to index, full hash as proof), byte-detect new-version address, multi-packet slice, exploit-before-explore, Kubo never contacted.
