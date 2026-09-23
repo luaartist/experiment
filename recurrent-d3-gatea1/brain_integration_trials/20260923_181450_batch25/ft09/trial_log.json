@@ -1,0 +1,5241 @@
+{
+  "game": "ft09",
+  "actions_taken": 416,
+  "final_state": "NOT_FINISHED",
+  "levels_completed": 0,
+  "win_levels": 6,
+  "success_proxy": 0.0,
+  "total_reward": 0.0,
+  "mean_waveform": 0.0189,
+  "mean_phase_velocity": 4e-05,
+  "escape_count": 68,
+  "orphan_count": 0,
+  "sieve_count": 0,
+  "hypothesis_count": 70,
+  "semantic_card_count": 70,
+  "semantic_cards": [
+    {
+      "game": "ft09",
+      "step": 0,
+      "somatic_state": "STATE_TRANSITION",
+      "phase_velocity": 0.0,
+      "recent_actions": [],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "initial"
+    },
+    {
+      "game": "ft09",
+      "step": 6,
+      "somatic_state": "STATE_TRANSITION",
+      "phase_velocity": 0.0011932091788491306,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 12,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0005740176036956868,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 18,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0001854953438504836,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 24,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 5.068329559732021e-05,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 30,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 1.2639376974377114e-05,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 36,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 2.986527104287262e-06,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 42,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 6.717934279976134e-07,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 48,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 1.4146456051022938e-07,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 54,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 5.3134733501991604e-08,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 60,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 66,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 72,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 78,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 84,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 90,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 96,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 102,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 108,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 114,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 120,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 126,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 132,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 138,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 144,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 150,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 156,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 162,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 168,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 174,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 180,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 186,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 192,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 198,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 204,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 210,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 216,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 222,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 228,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 234,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 240,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 246,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 252,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 258,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 264,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 270,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 276,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 282,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 288,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 294,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 300,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 306,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 312,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 318,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 324,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 330,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 336,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 342,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 348,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 354,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 360,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 366,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 372,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 378,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 384,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 390,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 396,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 402,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 408,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    },
+    {
+      "game": "ft09",
+      "step": 414,
+      "somatic_state": "LIMIT_CYCLE_STUCK",
+      "phase_velocity": 0.0,
+      "recent_actions": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "fatal_signatures_blocked": [],
+      "high_variance_orphan": null,
+      "available_actions": [
+        6
+      ],
+      "trigger": "limit_cycle"
+    }
+  ],
+  "spectral_telemetry": [
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.0,
+      "aperture_f_stop": 5.6
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 2.25982,
+      "aperture_f_stop": 5.6
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.89835,
+      "aperture_f_stop": 5.6
+    },
+    {
+      "dominant_eigenvalue": "1.0366+0.0000j",
+      "spectral_radius": 1.03659,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.62631,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0031+0.0000j",
+      "spectral_radius": 1.00312,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.4238,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0022+0.0000j",
+      "spectral_radius": 1.00224,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.27369,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0016+0.0000j",
+      "spectral_radius": 1.00161,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.16272,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0011+0.0000j",
+      "spectral_radius": 1.00113,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.08082,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0007+0.0000j",
+      "spectral_radius": 1.00073,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 1.02044,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0005+0.0000j",
+      "spectral_radius": 1.00048,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.97596,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0003+0.0000j",
+      "spectral_radius": 1.00027,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.9432,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0001+0.0000j",
+      "spectral_radius": 1.00014,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.91908,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.00005,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.9013,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 0.99998,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.88821,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9999+0.0000j",
+      "spectral_radius": 0.99993,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.87856,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9999+0.0000j",
+      "spectral_radius": 0.99989,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.87144,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9995+0.0000j",
+      "spectral_radius": 0.99948,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.86619,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9993+0.0000j",
+      "spectral_radius": 0.9993,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.86231,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9993+0.0000j",
+      "spectral_radius": 0.99926,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85944,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9993+0.0000j",
+      "spectral_radius": 0.99933,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85732,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9994+0.0000j",
+      "spectral_radius": 0.99945,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85575,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9996+0.0000j",
+      "spectral_radius": 0.99958,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85459,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9997+0.0000j",
+      "spectral_radius": 0.9997,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85373,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9998+0.0000j",
+      "spectral_radius": 0.99979,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.8531,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9999+0.0000j",
+      "spectral_radius": 0.99987,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85262,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9999+0.0000j",
+      "spectral_radius": 0.99991,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85227,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "0.9999+0.0000j",
+      "spectral_radius": 0.99994,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85201,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 0.99996,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85182,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 0.99998,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85167,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 0.99999,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85157,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 0.99999,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85149,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 0.99999,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85143,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85138,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85135,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85132,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85131,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85129,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85128,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85127,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85127,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85126,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85126,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85126,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85126,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.1987+0.0000j",
+      "spectral_radius": 1.19868,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    },
+    {
+      "dominant_eigenvalue": "1.0000+0.0000j",
+      "spectral_radius": 1.0,
+      "phase_coherence": 0.0,
+      "is_periodic_attractor": false,
+      "agency_surprise": 0.85125,
+      "aperture_f_stop": 22.0
+    }
+  ],
+  "mean_agency_surprise": 0.86222,
+  "mean_spectral_radius": 1.00058,
+  "qutrit_total_reward": 17.05154,
+  "mean_harmonic_consonance": 0.81498,
+  "hypotheses": [
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "initial",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    },
+    {
+      "action": 6,
+      "data": null,
+      "hold_steps": 5,
+      "reasoning": "Probing least-used candidate ACTION6",
+      "trigger": "limit_cycle",
+      "prompt": null
+    }
+  ],
+  "fatal_signatures": [],
+  "elapsed_sec": 8.943,
+  "errors": []
+}

@@ -3,7 +3,12 @@ __pycache__/
 *.backup
 *.backup.*
 run.log
-tmp/
+# tmp/ is the project-local scratch space (see tmp/README.md): never delete
+# files there, version them instead. Everything is ignored EXCEPT the policy
+# docs, so the conventions themselves stay under version control.
+tmp/*
+!tmp/README.md
+!tmp/INDEX.md
 springboard/runs/
 *.pt
 *.safetensors

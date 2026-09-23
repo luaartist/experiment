@@ -4,5 +4,5 @@
   "INPUT_GAIN": 0.60,
   "LEAK_LAMBDA": 0.35,
   "NORM_MODE": "rms_only",
-  "note": "Sidecar-path spot-check at CARRY_BETA=0.50 — closes the verification gate."
+  "note": "Smoke-test plumbing config, not a corridor endpoint and not the paper's claimed pole. Derived pole p = (1-LEAK_LAMBDA) + LEAK_LAMBDA*CARRY_BETA = 0.8250, inside the Wolfram-verified corridor [0.7725, 0.9200]; context window 15.6 steps to 5%. The value 0.9200 belongs to (CARRY_BETA=0.20, LEAK_LAMBDA=0.10), the corridor's upper bound. See tmp/paper_track/pole_audit/b1_pole_audit.py. Supersedes the previous note, which read 'closes the verification gate' and conflated a passed smoke test with a verified property."
 }

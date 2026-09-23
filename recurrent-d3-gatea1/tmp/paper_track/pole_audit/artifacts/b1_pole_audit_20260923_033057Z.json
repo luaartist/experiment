@@ -1,0 +1,129 @@
+{
+  "stamp": "20260923_033057Z",
+  "corridor": {
+    "lo": 0.7725,
+    "hi": 0.92
+  },
+  "pole_formula": "p = (1 - leak) + leak * carry",
+  "threshold": 0.05,
+  "configs": [
+    {
+      "config": "active_reservoir_params.json (runtime sidecar)",
+      "carry": 0.5,
+      "leak": 0.35,
+      "pole": 0.825,
+      "note": "what is actually loaded by modal_d3_recurrent_loop.py",
+      "inside_corridor": true,
+      "steps_to_5pct": 15.572609035167204
+    },
+    {
+      "config": "file_level_fasification...md (paper text)",
+      "carry": 0.2,
+      "leak": 0.1,
+      "pole": 0.92,
+      "note": "stated as carry=0.20, leak=0.10, pole p=0.92",
+      "inside_corridor": true,
+      "steps_to_5pct": 35.92797394619435
+    },
+    {
+      "config": "arc_reservoir_agent.py",
+      "carry": 0.35,
+      "leak": 0.35,
+      "pole": 0.7725,
+      "note": "in-process agent default",
+      "inside_corridor": true,
+      "steps_to_5pct": 11.605820238965759
+    },
+    {
+      "config": "poc_quantum_step_forward.py",
+      "carry": 0.35,
+      "leak": 0.35,
+      "pole": 0.7725,
+      "note": "POC-3 default",
+      "inside_corridor": true,
+      "steps_to_5pct": 11.605820238965759
+    },
+    {
+      "config": "modal_epoch2_brain_forward.py",
+      "carry": 0.75,
+      "leak": 0.65,
+      "pole": 0.8375,
+      "note": "epoch2 brain default",
+      "inside_corridor": true,
+      "steps_to_5pct": 16.89316214249507
+    },
+    {
+      "config": "sweep_ultra.py BASELINE",
+      "carry": 0.35,
+      "leak": 0.35,
+      "pole": 0.7725,
+      "note": "stress-sweep baseline",
+      "inside_corridor": true,
+      "steps_to_5pct": 11.605820238965759
+    },
+    {
+      "config": "sweep_ultra.py stress (carry=1000)",
+      "carry": 1000.0,
+      "leak": 0.35,
+      "pole": 350.65,
+      "note": "deliberate divergence stress case",
+      "inside_corridor": false,
+      "steps_to_5pct": Infinity
+    },
+    {
+      "config": "PROPOSED FIX (rejected, see verdict)",
+      "carry": 0.92,
+      "leak": 0.1,
+      "pole": 0.992,
+      "note": "carry set equal to the target pole: wrong algebraic role",
+      "inside_corridor": false,
+      "steps_to_5pct": 372.96666287329595
+    },
+    {
+      "config": "corridor lower endpoint",
+      "carry": 0.35,
+      "leak": 0.35,
+      "pole": 0.7725,
+      "note": "per sweep docstring line 24",
+      "inside_corridor": true,
+      "steps_to_5pct": 11.605820238965759
+    },
+    {
+      "config": "corridor upper endpoint",
+      "carry": 0.2,
+      "leak": 0.1,
+      "pole": 0.92,
+      "note": "per sweep docstring line 24",
+      "inside_corridor": true,
+      "steps_to_5pct": 35.92797394619435
+    }
+  ],
+  "derived": {
+    "carry_realising_pole_0920_at_leak_010": 0.20000000000000018,
+    "carry_realising_pole_07725_at_leak_035": 0.34999999999999987,
+    "carry_realising_pole_0920_at_leak_035": 0.7714285714285716,
+    "pole_of_live_sidecar": 0.825,
+    "pole_of_paper_text": 0.92,
+    "pole_of_proposed_fix": 0.992,
+    "steps_at_pole_0920": 35.92797394619435,
+    "steps_at_pole_0825": 15.572609035167204,
+    "steps_at_pole_0992": 372.96666287329595,
+    "steps_at_pole_07725": 11.605820238965759,
+    "corridor_endpoints_reproduced": {
+      "lo": true,
+      "hi": true
+    }
+  },
+  "verdict": {
+    "live_pole": 0.825,
+    "live_pole_inside_corridor": true,
+    "paper_claims_pole": 0.92,
+    "live_config_matches_paper_claim": false,
+    "live_config_matches_paper_text_parameters": false,
+    "proposed_fix_pole": 0.992,
+    "proposed_fix_inside_corridor": false,
+    "proposed_fix_rejected": true,
+    "formula_agrees_across_two_sources": true,
+    "second_formula_in_wl_bound": "sweep_reservoir_corridor.py line 34 states a different expression, rho <= beta(1-lambda) + (1-beta)*g*||W||_op, evaluated in RESERVOIR_SYMBOLIC.wl. That is a second parameterisation and must be reconciled separately."
+  }
+}
