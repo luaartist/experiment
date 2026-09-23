@@ -23,21 +23,132 @@ never land here — results land in `profile_algebra/FINDINGS.md`.
   null run below validates the floor mechanistically for the methods
   section but is **not** the fork decision.
 
+## AMENDMENT 1 — 2026-09-23, BEFORE the first C1-v2 launch
+
+**Provenance:** this file was frozen at commit `7e9acde` ("…frozen BEFORE
+runner edits"). No C1-v2 arm run had started when this amendment was written.
+Per the firewall rule above, every superseded passage is quoted verbatim
+below in a new commit.
+
+**Smoke-test exclusion:** instrument verification runs exist in
+`brain_integration_trials/` around this date (e.g. batch
+`20260923_064244_batch25`: compile check + cd82 at 0.05× budget, 9 actions)
+— sub-threshold single-game checks of the wiring fix, **excluded from arm
+data**. Only the three full 25-game batches launched after this commit are
+C1-v2 arms.
+
+### Superseded: Budget bullet (old text, verbatim)
+
+> - **Budget:** `--no-steps-from-baseline --steps 60` — flat 60, the same
+>   budget as v1, so **the metric is the only thing that changes** between v1
+>   and v2. The full-completion budget (human baseline 171..1843 actions,
+>   reachable via `--steps-from-baseline` / `--baseline-fraction`) is recorded
+>   here as future arm **C1-full** and is out of scope for v2.
+
+**Replacement (frozen):** budget = **2× that game's own human baseline** —
+`--steps-from-baseline --baseline-fraction 2.0 --steps 342` (`--steps` is
+the floor; with the minimum baseline at 171 the floor never binds). Totals
+**34,270 actions per arm** across the 25 games (= 2 × 17,135 human-sum);
+per-game range 342 (cd82) … 3,686 (wa30); ~46 min/arm, ~2.3 h for all
+three arms. C1-full is hereby promoted from "future arm" into v2 itself.
+
+**Why (author decision, 2026-09-23):** v1's flat 60 was diagnosed as a
+*structural* floor: 60 < 171 (smallest human baseline) in **every**
+metadata.json, so `levels_completed = 0` everywhere was forced by budget,
+not by agent quality. A gate whose dependent variable is pinned to 0 cannot
+discriminate. 2× human gives every arm headroom to full completion while
+keeping budgets human-anchored and identical across arms.
+
+### Superseded: Instrument-change bullet (old text, verbatim)
+
+> - **Instrument change:** the only code change permitted before these runs
+>   is the addition of `--agent null` (random valid actions, per-game stable
+>   seed `crc32(game_name) % 2**32` — Python's `hash()` is process-salted and
+>   is therefore not used). The reservoir code paths stay bit-identical to v1.
+
+**Replacement (frozen):** exactly two code changes are permitted before
+launch, both now on record: (1) `--agent null` as quoted above — unchanged;
+(2) **budget wiring fix** in `arc_batch_runner.py`: the reservoir loop
+called `run_game(arc, g, args.steps, …)` — the flat `--steps` — and never
+called `_steps_for()`, so `--steps-from-baseline` (documented default-on)
+and `--baseline-fraction` were silently ignored for every non-qwen arm.
+That is the mechanism by which v1 ran flat 60. The loop now calls
+`_steps_for(g, args)` and logs `steps_budget` / `human_baseline_total` per
+CSV row. **This change is policy-inert:** reservoir dynamics, action
+selection, seeds, telemetry, and scoring are untouched — only the loop's
+step budget varies, via flags.
+
+### Superseded: three-way instrument-check expectation (old text, verbatim)
+
+> A `null` (random-action) batch runs alongside both arms at the same budget.
+> Expected per the docstring: `levels_completed = 0` everywhere, confirming
+> the v1 floor was budget, not agent quality. The null column enters the
+> paper's methods table (null / reservoir / reservoir_profile); it never
+> enters the gate.
+
+**Replacement (frozen):** the `levels_completed = 0` prediction applied only
+under flat 60 — the floor proof is arithmetic (60 < 171 everywhere) and is
+already on record from v1; it does not need re-running. At 2× budget the
+null arm is now expected to complete **some** levels on easy games (a random
+walk given a human-scale budget) — that is its new role: behavioral floor
+column of the methods table, still **never entering the gate**.
+
+### Arm-1 invocation resolved
+
+Launch drafts used `--agent qwen --forebrain random --seed 42` for arm 1.
+Executed instead: `--agent null`. Reasons: (a) the frozen instrument for the
+null column is `--agent null` (argparse help: "C1-v2 floor instrument"),
+determinism-validated via crc32 per-game seeds; (b) `modal_qwen_harness.py`
+contains **zero** occurrences of `qutrit_total_reward` — the frozen primary
+metric — so a qwen-path arm could not join the three-way comparison;
+(c) `--forebrain/--seed/--model/--gpu` are qwen-path-only flags. Intents
+agree: "null (random forebrain, seeded)" == `--agent null`.
+
+### Frozen launch commands (executed only after this commit is pushed)
+
+```bash
+# arm 1 — floor instrument (null / random forebrain, crc32-seeded)
+python3 arc_batch_runner.py --steps-from-baseline --baseline-fraction 2.0 \
+    --steps 342 --agent null
+# arm 2 — reservoir baseline
+python3 arc_batch_runner.py --steps-from-baseline --baseline-fraction 2.0 \
+    --steps 342 --agent reservoir
+# arm 3 — reservoir + frozen neighbor-profile channel
+python3 arc_batch_runner.py --steps-from-baseline --baseline-fraction 2.0 \
+    --steps 342 --agent reservoir_profile
+```
+
+Run strictly in order (1 → 2 → 3), one process at a time; logs
+`/tmp/c1v2_arm{1,2,3}.log`, orchestrator `tmp/c1v2_run_all.sh`. No flags
+outside this block may be added at launch time. In particular `--seed`,
+`--forebrain`, `--model`, `--gpu` are qwen-path-only and are **not** part of
+any of these three arms (see Arm-1 resolution above).
+
+### Unchanged and re-affirmed
+
+Primary metric `qutrit_total_reward`; gate PASS iff mean(profile arm) >
+mean(baseline arm) over the 25 games; identical games/order/seeds; A2 =
+open anomaly (explain, do not count, do not report as support); A1 =
+must be explained before any dynamics metric is trusted (quiescence scan
+still pending, scheduled after launch).
+
 ## Frozen design
 
 - **Arms:** `reservoir` (baseline) vs `reservoir_profile` (treatment);
   identical games, identical order (sorted `ENV_DIR`), identical reservoir
   seed (42; `W_prof` drawn after `W_spatial`, so the baseline arm is
   bit-identical to v1 — validated by T5).
-- **Instrument change:** the only code change permitted before these runs
-  is the addition of `--agent null` (random valid actions, per-game stable
-  seed `crc32(game_name) % 2**32` — Python's `hash()` is process-salted and
-  is therefore not used). The reservoir code paths stay bit-identical to v1.
-- **Budget:** `--no-steps-from-baseline --steps 60` — flat 60, the same
-  budget as v1, so **the metric is the only thing that changes** between v1
-  and v2. The full-completion budget (human baseline 171..1843 actions,
-  reachable via `--steps-from-baseline` / `--baseline-fraction`) is recorded
-  here as future arm **C1-full** and is out of scope for v2.
+- **Instrument change (as amended; old text quoted in AMENDMENT 1):**
+  permitted pre-launch code changes are (1) `--agent null` (random valid
+  actions, per-game stable seed `crc32(game_name) % 2**32` — Python's
+  `hash()` is process-salted and is therefore not used) and (2) the budget
+  wiring fix (`arc_batch_runner.py` calls `_steps_for()` instead of the
+  flat `args.steps`; policy-inert). Reservoir dynamics, selection, seeds
+  and telemetry remain bit-identical to v1.
+- **Budget (amended — superseded flat-60 text quoted in AMENDMENT 1):**
+  `--steps-from-baseline --baseline-fraction 2.0 --steps 342` — per-game
+  budget = 2× that game's human baseline; total **34,270 actions per arm**
+  (range 342 cd82 … 3,686 wa30).
 - **Games:** the same 25 public ARC-AGI-3 games.
 
 ## Primary metric (frozen)
@@ -78,10 +189,11 @@ switching after the fact.
 ## Three-way instrument check (reported, not gating)
 
 A `null` (random-action) batch runs alongside both arms at the same budget.
-Expected per the docstring: `levels_completed = 0` everywhere, confirming
-the v1 floor was budget, not agent quality. The null column enters the
-paper's methods table (null / reservoir / reservoir_profile); it never
-enters the gate.
+At 2× budget the null arm is expected to complete some levels on easy games
+(random walk, human-scale budget); under the superseded flat-60 budget it
+was expected at zero everywhere — old text and rationale quoted in
+**AMENDMENT 1**. The null column enters the paper's methods table
+(null / reservoir / reservoir_profile); it never enters the gate.
 
 ## Out of scope
 

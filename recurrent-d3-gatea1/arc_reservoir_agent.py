@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import zlib
 from datetime import datetime, timezone
 import numpy as np
 
@@ -51,6 +52,23 @@ ACTION_DIM = 7
 FRAME_DIM = 64 * 64
 GRID = 64
 
+# B2 profile channel -- default OFF.  arc_batch_runner --agent
+# reservoir_profile sets these before calling run_game; with PROFILE_DIM == 0
+# the reservoir draws are bit-identical to the pre-B2 code (W_prof is drawn
+# after W_spatial, so the baseline tensors never see the extra entropy).
+PROFILE_FEATURE_FN = None
+PROFILE_DIM = 0
+
+# C1-v2 floor instrument -- default OFF.  arc_batch_runner --agent null sets
+# this to True before calling run_game.  When on, the action policy is a
+# per-game seeded uniform draw over available_actions (seed =
+# crc32(game_id) % 2**32, stable across processes; Python's hash() is
+# process-salted and must not be used).  All telemetry (reservoir, scanner,
+# tuner, qutrit reward) runs unchanged so the three-way arm table shares one
+# instrument; forebrain, escape reflex, choose_action and the compartment-11
+# sieve are bypassed -- a null agent is pure random valid actions.
+NULL_AGENT = False
+
 
 class FadingMemoryReservoir:
     """Leaky echo-state reservoir: x' = (1-leak)*x + leak*tanh(carry*x + gain*(W_in@u))."""
@@ -61,6 +79,7 @@ class FadingMemoryReservoir:
         frame_dim: int = FRAME_DIM,
         action_dim: int = ACTION_DIM,
         seed: int = 42,
+        prof_dim: int = 0,
     ) -> None:
         rng = np.random.default_rng(seed)
         self.W_in = rng.standard_normal((res, frame_dim)).astype(np.float32)
@@ -71,11 +90,19 @@ class FadingMemoryReservoir:
         # Spatial readout: transposed linear layer 729 -> 64x64 for ACTION6 argmax
         self.W_spatial = rng.standard_normal((GRID * GRID, res)).astype(np.float32)
         self.W_spatial /= np.sqrt(res)
+        # B2 profile channel: drawn AFTER W_spatial and only when prof_dim > 0,
+        # so prof_dim == 0 leaves the rng stream untouched (bit-identical baseline).
+        if prof_dim > 0:
+            self.W_prof = (rng.standard_normal((res, prof_dim))
+                           / np.sqrt(prof_dim)).astype(np.float32)
+        else:
+            self.W_prof = None
         self.x = np.zeros(res, dtype=np.float32)
         self.history: list[np.ndarray] = []
 
-    def step(self, drive: np.ndarray, action_id: int | None = None) -> np.ndarray:
-        """Closed-loop step: frame drive + efference copy of the last action."""
+    def step(self, drive: np.ndarray, action_id: int | None = None,
+             prof: np.ndarray | None = None) -> np.ndarray:
+        """Closed-loop step: frame drive + efference copy + optional profile channel."""
         eff = np.zeros(self.action_dim, dtype=np.float32)
         if action_id is not None and 0 <= action_id < self.action_dim:
             eff[action_id] = 1.0
@@ -84,6 +111,10 @@ class FadingMemoryReservoir:
             + INPUT_GAIN * (self.W_in @ drive)
             + EFFERENCE_GAIN * (self.W_action @ eff)
         )
+        if prof is not None and self.W_prof is not None:
+            # Same INPUT_GAIN as the frame drive: the C1 ablation adds a frozen
+            # feature pathway, it does not retune the existing one.
+            pre = pre + INPUT_GAIN * (self.W_prof @ prof)
         act = np.tanh(pre.astype(np.float64)).astype(np.float32)
         self.x = (1.0 - LEAK_LAMBDA) * self.x + LEAK_LAMBDA * act
         self.history.append(self.x.copy())
@@ -197,7 +228,7 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     if env is None:
         return {"game": game_id, "error": "env not found"}
 
-    res = FadingMemoryReservoir(seed=42)
+    res = FadingMemoryReservoir(seed=42, prof_dim=PROFILE_DIM)
     scanner = AgencySpectralScanner(state_dim=RES, action_dim=ACTION_DIM, p_pole=0.92, seed=42)
     tuner = BandTuner(tones=31)
     heading_dir = UP
@@ -231,10 +262,17 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
     escape_count = 0
     previous_state_vec: np.ndarray | None = None
     STUCK_THRESHOLD = 0.005
+    # C1-v2 floor instrument: one draw-stream per game, keyed by crc32(game_id)
+    # so the same game always replays the same action sequence across processes
+    # (Python's hash() is process-salted -- never use it for a seed).
+    null_rng = (np.random.default_rng(zlib.crc32(game_id.encode()) % (1 << 32))
+                if NULL_AGENT else None)
     for t in range(steps):
 
         drive = frame_to_drive(fd.frame)
-        state_vec = res.step(drive, last_action_id)
+        prof = (PROFILE_FEATURE_FN(fd.frame)
+                if (PROFILE_FEATURE_FN is not None and PROFILE_DIM) else None)
+        state_vec = res.step(drive, last_action_id, prof=prof)
 
         # Agency residual + Koopman spectral scan (efference-copy based self-model)
         agency_surprise, signature = scanner.record_transition_and_evaluate(state_vec, last_action_id)
@@ -280,7 +318,20 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         should_deliberate, trigger = bridge.should_deliberate(
             t, phase_velocity, orphan_score, pending_level_delta, state_perturbation
         )
-        if should_deliberate:
+        if NULL_AGENT:
+            # C1-v2 floor instrument: uniform draw over the valid set.
+            # Forebrain, hold, escape reflex and choose_action are all
+            # bypassed -- this arm measures the budget floor, not a policy.
+            _acts = [GameAction.from_id(a) for a in fd.available_actions]
+            if not _acts:
+                action, data = GameAction.RESET, None
+            else:
+                action = _acts[int(null_rng.integers(len(_acts)))]
+                data = ({"x": int(null_rng.integers(64)),
+                         "y": int(null_rng.integers(64))}
+                        if action.is_complex() else None)
+            escape_mode = "null_random"
+        elif should_deliberate:
             hypothesis = bridge.deliberate(
                 game_name=game_id,
                 step=t,
@@ -326,11 +377,15 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
             action, data = choose_action(state_vec, fd.available_actions, res)
             escape_mode = "none"
 
-        action, data, sieve_changed = action_sieve(
-            action, data, fatal_signatures, fd.available_actions, res
-        )
-        if sieve_changed:
-            sieve_count += 1
+        if NULL_AGENT:
+            # Fatal-signature rerouting is a policy; the null arm has none.
+            sieve_changed = False
+        else:
+            action, data, sieve_changed = action_sieve(
+                action, data, fatal_signatures, fd.available_actions, res
+            )
+            if sieve_changed:
+                sieve_count += 1
 
         if action.is_complex():
             if not isinstance(data, dict) or "x" not in data or "y" not in data:

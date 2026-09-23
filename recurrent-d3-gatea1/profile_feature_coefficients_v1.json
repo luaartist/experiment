@@ -1,0 +1,480 @@
+{
+  "version": 1,
+  "stamp": "20260923_043031Z",
+  "provenance": {
+    "builder": "tmp/paper_track/profile_algebra/s1_build_coefficients.py",
+    "exactform_artifact": "/home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/tmp/paper_track/profile_algebra/artifacts/s0_exactform_20260923_024509Z.json",
+    "constants_artifact": "/home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/tmp/paper_track/profile_algebra/artifacts/s0_constants_20260923_024353Z.json",
+    "library": "/home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/729_FLAVOR_MATHEMATICAL_PROFILES",
+    "field": "dimensional_coordinates"
+  },
+  "index_convention": {
+    "phi_frame": "id",
+    "frame_decision": {
+      "method": "hand_identities",
+      "hand_max_err": {
+        "id": 2.446576274905965e-11,
+        "id_minus_min": 0.07399567160250031
+      },
+      "fit_sum_max_err": {
+        "id": 0.4076664138581576,
+        "id_minus_min": 0.407666413858154
+      },
+      "chosen": "id"
+    },
+    "arc_cell_to_index": "id = cell_value + 1; Phi evaluates at id or id - id_min per phi_frame",
+    "id_min": 1,
+    "id_max": 729,
+    "n_profiles": 729,
+    "ids_contiguous": true
+  },
+  "phi": {
+    "0": {
+      "form": "literal",
+      "intercept": -6.86774094384014e-12,
+      "terms": [
+        {
+          "omega": 0.021000000000557895,
+          "a_cos": -4.00175892423249e-10,
+          "b_sin": 2.000000000089357
+        },
+        {
+          "omega": 0.02690900370930046,
+          "a_cos": 1.7238002691932763e-10,
+          "b_sin": 1.0896962499007401e-10
+        },
+        {
+          "omega": 0.013524931300438033,
+          "a_cos": 3.950953453291106e-11,
+          "b_sin": -7.065459328714496e-11
+        },
+        {
+          "omega": 0.034206731851908694,
+          "a_cos": 6.298375709867798e-11,
+          "b_sin": 5.305326490623319e-12
+        }
+      ],
+      "r2_fit": 1.0,
+      "max_abs_err_vs_library": 1.270352573135014e-10,
+      "artifact_final_r2": 1.0,
+      "phi_frame": "id",
+      "trig": "sin",
+      "omega": 0.021,
+      "amplitude": 1.9999999999999993,
+      "max_abs_err_literal": 3.608224830031759e-15,
+      "drop_from_features": true,
+      "drop_reason": "exact single sinusoid; linearly redundant in any Fourier basis of the index (F3)"
+    },
+    "1": {
+      "form": "literal",
+      "intercept": -4.1143467233984695e-12,
+      "terms": [
+        {
+          "omega": 0.036999999998570454,
+          "a_cos": 2.000000000204145,
+          "b_sin": -1.0822287510592332e-09
+        },
+        {
+          "omega": 0.031265411683174656,
+          "a_cos": 2.9085878150425515e-10,
+          "b_sin": 4.2948222755967436e-10
+        },
+        {
+          "omega": 0.04409149072827543,
+          "a_cos": -2.2472246286042719e-10,
+          "b_sin": 1.0867837185735141e-10
+        },
+        {
+          "omega": 0.023996138928606185,
+          "a_cos": 2.968048029572401e-11,
+          "b_sin": 1.5662204866373486e-10
+        }
+      ],
+      "r2_fit": 1.0,
+      "max_abs_err_vs_library": 2.7782220968219917e-10,
+      "artifact_final_r2": 1.0,
+      "phi_frame": "id",
+      "trig": "cos",
+      "omega": 0.037,
+      "amplitude": 2.0,
+      "max_abs_err_literal": 1.4155343563970746e-14,
+      "drop_from_features": true,
+      "drop_reason": "exact single sinusoid; linearly redundant in any Fourier basis of the index (F3)"
+    },
+    "2": {
+      "form": "terms",
+      "intercept": -0.00016903806982118788,
+      "terms": [
+        {
+          "omega": 0.03390947484001261,
+          "a_cos": 0.03260094388072077,
+          "b_sin": 0.9943248120750036
+        },
+        {
+          "omega": 0.07198897884491963,
+          "a_cos": 0.003879871257020176,
+          "b_sin": 0.9999553095135594
+        },
+        {
+          "omega": 0.039706008874478095,
+          "a_cos": -0.013075822987415511,
+          "b_sin": -0.006944283144977914
+        },
+        {
+          "omega": 0.026725306095282793,
+          "a_cos": -0.004112556846723847,
+          "b_sin": 0.007396356883098268
+        }
+      ],
+      "r2_fit": 0.999981342934962,
+      "max_abs_err_vs_library": 0.018731284634997167,
+      "artifact_final_r2": 0.999981342934962,
+      "phi_frame": "id",
+      "drop_from_features": false,
+      "drop_reason": "active: multi-term structure carries non-trivial residual (F3)"
+    },
+    "3": {
+      "form": "terms",
+      "intercept": 1.0423609425739624,
+      "terms": [
+        {
+          "omega": 0.015729954151670732,
+          "a_cos": -0.368066208322557,
+          "b_sin": -0.033489806620190826
+        },
+        {
+          "omega": 0.021594806194122608,
+          "a_cos": -0.2735866811686432,
+          "b_sin": 0.22742019730419616
+        },
+        {
+          "omega": 0.028069146133789857,
+          "a_cos": -0.059183032200458674,
+          "b_sin": 0.17622468653817192
+        },
+        {
+          "omega": 0.0037513874030810604,
+          "a_cos": 0.04088547165781481,
+          "b_sin": 1.10869099694274
+        }
+      ],
+      "r2_fit": 0.9572680012814597,
+      "max_abs_err_vs_library": 0.36203500516870374,
+      "artifact_final_r2": 0.9572680012814597,
+      "phi_frame": "id",
+      "drop_from_features": false,
+      "drop_reason": "active: multi-term structure carries non-trivial residual (F3)"
+    },
+    "4": {
+      "form": "terms",
+      "intercept": 0.00020097494436687878,
+      "terms": [
+        {
+          "omega": 0.0941066785836225,
+          "a_cos": -0.05829630484672932,
+          "b_sin": 1.505862557794774
+        },
+        {
+          "omega": 0.04799855562630212,
+          "a_cos": 6.443262663757832e-05,
+          "b_sin": 1.4996453702139212
+        },
+        {
+          "omega": 0.09984642475155235,
+          "a_cos": 0.02104761464974239,
+          "b_sin": 0.012971485641062819
+        },
+        {
+          "omega": 0.08693979888453396,
+          "a_cos": 0.009187002448086762,
+          "b_sin": -0.013891685253851031
+        }
+      ],
+      "r2_fit": 0.9999790361315576,
+      "max_abs_err_vs_library": 0.02690012364959926,
+      "artifact_final_r2": 0.9999790361315576,
+      "phi_frame": "id",
+      "drop_from_features": false,
+      "drop_reason": "active: multi-term structure carries non-trivial residual (F3)"
+    }
+  },
+  "fields": {
+    "n_variable_in_artifact": 54,
+    "n_kept": 36,
+    "dropped": {
+      "phi_itself_F3": [
+        "mathematical_properties/dimensional_coordinates[0]",
+        "mathematical_properties/dimensional_coordinates[1]",
+        "mathematical_properties/dimensional_coordinates[2]",
+        "mathematical_properties/dimensional_coordinates[3]",
+        "mathematical_properties/dimensional_coordinates[4]"
+      ],
+      "duplicate_of:interaction_coefficients/consciousness_correlation": [
+        "mathematical_properties/interaction_coefficients/consciousness_correlation",
+        "mathematical_properties/mathematical_properties/consciousness_projection"
+      ],
+      "duplicate_of:interaction_coefficients/electromagnetic": [
+        "mathematical_properties/interaction_coefficients/electromagnetic"
+      ],
+      "duplicate_of:interaction_coefficients/gravitational": [
+        "mathematical_properties/interaction_coefficients/gravitational"
+      ],
+      "duplicate_of:interaction_coefficients/strong_dimensional": [
+        "mathematical_properties/interaction_coefficients/strong_dimensional"
+      ],
+      "duplicate_of:interaction_coefficients/weak_nuclear": [
+        "mathematical_properties/interaction_coefficients/weak_nuclear"
+      ],
+      "duplicate_of:mathematical_properties/resonance_data/fundamental_frequency": [
+        "mathematical_properties/resonance_data/harmonic_series[0]"
+      ],
+      "duplicate_of:mathematical_properties/quantum_numbers/color_dimension": [
+        "quantum_numbers/color_dimension"
+      ],
+      "duplicate_of:mathematical_properties/quantum_numbers/dimensional_parity": [
+        "quantum_numbers/dimensional_parity"
+      ],
+      "duplicate_of:mathematical_properties/quantum_numbers/flavor_charge": [
+        "quantum_numbers/flavor_charge"
+      ],
+      "duplicate_of:mathematical_properties/quantum_numbers/flavor_spin": [
+        "quantum_numbers/flavor_spin"
+      ],
+      "duplicate_of:mathematical_properties/quantum_numbers/hypercharge": [
+        "quantum_numbers/hypercharge"
+      ],
+      "duplicate_of:mathematical_properties/quantum_numbers/weak_isospin": [
+        "quantum_numbers/weak_isospin"
+      ]
+    },
+    "specs": [
+      {
+        "path": "interaction_coefficients/consciousness_correlation",
+        "mean": 0.4712810113281184,
+        "std": 0.21798150826097304,
+        "n_unique": 729
+      },
+      {
+        "path": "interaction_coefficients/electromagnetic",
+        "mean": 0.007409016099145323,
+        "std": 0.0006057053127964562,
+        "n_unique": 729
+      },
+      {
+        "path": "interaction_coefficients/gravitational",
+        "mean": 6.038735461589709e-39,
+        "std": 5.709794069298078e-40,
+        "n_unique": 729
+      },
+      {
+        "path": "interaction_coefficients/strong_dimensional",
+        "mean": 0.12017525728843674,
+        "std": 0.016259495999162876,
+        "n_unique": 729
+      },
+      {
+        "path": "interaction_coefficients/weak_nuclear",
+        "mean": 1.1795283117236213e-05,
+        "std": 2.9384654655243025e-07,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/boson_equivalents/gluon",
+        "mean": 0.6112482853223594,
+        "std": 0.25236267384462613,
+        "n_unique": 6
+      },
+      {
+        "path": "mathematical_properties/boson_equivalents/higgs",
+        "mean": 0.3831275720164609,
+        "std": 0.28879977052712347,
+        "n_unique": 7
+      },
+      {
+        "path": "mathematical_properties/boson_equivalents/photon",
+        "mean": 0.234156378600823,
+        "std": 0.1879771247094868,
+        "n_unique": 5
+      },
+      {
+        "path": "mathematical_properties/boson_equivalents/weak_boson",
+        "mean": 0.45967078189300414,
+        "std": 0.13060123176637656,
+        "n_unique": 3
+      },
+      {
+        "path": "mathematical_properties/mathematical_properties/dimensional_magnitude",
+        "mean": 3.2766007696365844,
+        "std": 0.5371900317689644,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/mathematical_properties/interaction_strength_sum",
+        "mean": 0.5988770799988178,
+        "std": 0.21870802848952176,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/mathematical_properties/quantum_coherence",
+        "mean": 0.883091136858631,
+        "std": 0.07509225679973586,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/mathematical_properties/spatial_density",
+        "mean": 1.324246649839298,
+        "std": 1.7253778147312282,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/mathematical_properties/temporal_factor",
+        "mean": 1.889506775743019,
+        "std": 0.3312774949511927,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/quantum_numbers/color_dimension",
+        "mean": 2.646090534979424,
+        "std": 2.3757725934255007,
+        "n_unique": 8
+      },
+      {
+        "path": "mathematical_properties/quantum_numbers/dimensional_parity",
+        "mean": 0.05075445816186557,
+        "std": 0.9987111619365708,
+        "n_unique": 2
+      },
+      {
+        "path": "mathematical_properties/quantum_numbers/flavor_charge",
+        "mean": 0.10122025377656671,
+        "std": 0.7646311307221324,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/quantum_numbers/flavor_spin",
+        "mean": 0.39874883932294114,
+        "std": 0.34762633754362343,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/quantum_numbers/hypercharge",
+        "mean": 0.06417065124727721,
+        "std": 0.3887652905556075,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/quantum_numbers/weak_isospin",
+        "mean": -0.027121048717987713,
+        "std": 0.1358064753833035,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/dimensional_resonances/consciousness",
+        "mean": 4.323320085791263,
+        "std": 1.9163203033552236,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/dimensional_resonances/spatial_x",
+        "mean": 4.32382209618173,
+        "std": 0.6033919640347816,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/dimensional_resonances/spatial_y",
+        "mean": 4.249095696597992,
+        "std": 0.6160223995652458,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/dimensional_resonances/spatial_z",
+        "mean": 4.22892899017072,
+        "std": 0.40777585044986037,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/dimensional_resonances/temporal",
+        "mean": 5.810945264185183,
+        "std": 0.2896510587354056,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/fundamental_frequency",
+        "mean": 4.217269393800759,
+        "std": 0.05686773451145055,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[1]",
+        "mean": 8.434538787601518,
+        "std": 0.1137354690229011,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[2]",
+        "mean": 12.651808181402275,
+        "std": 0.17060320353435166,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[3]",
+        "mean": 16.869077575203036,
+        "std": 0.2274709380458022,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[4]",
+        "mean": 21.086346969003795,
+        "std": 0.28433867255725276,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[5]",
+        "mean": 25.30361636280455,
+        "std": 0.3412064070687033,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[6]",
+        "mean": 29.520885756605313,
+        "std": 0.39807414158015386,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[7]",
+        "mean": 33.73815515040607,
+        "std": 0.4549418760916044,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[8]",
+        "mean": 37.955424544206835,
+        "std": 0.5118096106030551,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/harmonic_series[9]",
+        "mean": 42.17269393800759,
+        "std": 0.5686773451145055,
+        "n_unique": 729
+      },
+      {
+        "path": "mathematical_properties/resonance_data/stability_factor",
+        "mean": 0.5977048388677135,
+        "std": 0.24425407418118011,
+        "n_unique": 729
+      }
+    ]
+  },
+  "feature_layout": {
+    "active_phi_coords": [
+      2,
+      3,
+      4
+    ],
+    "neighborhood": "8 Moore neighbors, out-of-bounds value = 0",
+    "k_per_neighbor": 39,
+    "frame_pool": "mean and max over all cells and all 8 neighbors -> 2k",
+    "profile_dim": 78
+  }
+}
