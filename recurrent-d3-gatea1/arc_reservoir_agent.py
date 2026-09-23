@@ -518,11 +518,19 @@ def run_game(arc: Arcade, game_id: str, steps: int, trial_dir: Path) -> dict:
         # board sha256 delta = productive-vs-null discriminator.
         # full_reset observer = H3 runtime check (base_game.py:321).
         try:
-            _i1_n = int(getattr(env, "_action_count", -1))
+            _inner = (getattr(env, "game", None) or
+                      getattr(env, "_game", None) or
+                      getattr(env, "_env", None) or
+                      getattr(env, "fd", None))
+            _i1_n = int(getattr(_inner, "_action_count", -1)) if _inner is not None else int(getattr(env, "_action_count", -1))
         except Exception:
             _i1_n = -1
         try:
-            _i1_deadline = int(getattr(env, "iewrsdwok", -1))
+            _inner2 = (getattr(env, "game", None) or
+                       getattr(env, "_game", None) or
+                       getattr(env, "_env", None) or
+                       getattr(env, "fd", None))
+            _i1_deadline = int(getattr(_inner2, "iewrsdwok", -1)) if _inner2 is not None else int(getattr(env, "iewrsdwok", -1))
         except Exception:
             _i1_deadline = -1
         try:
