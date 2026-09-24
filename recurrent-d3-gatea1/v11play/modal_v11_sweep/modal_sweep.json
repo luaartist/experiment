@@ -1,0 +1,407 @@
+{
+  "config": {
+    "games": [
+      "ar25",
+      "bp35",
+      "cd82",
+      "cn04",
+      "dc22",
+      "ft09",
+      "g50t",
+      "ka59",
+      "lf52",
+      "lp85",
+      "ls20",
+      "m0r0",
+      "r11l",
+      "re86",
+      "s5i5",
+      "sb26",
+      "sc25",
+      "sk48",
+      "sp80",
+      "su15",
+      "tn36",
+      "tr87",
+      "tu93",
+      "vc33",
+      "wa30"
+    ],
+    "fraction": 4.0,
+    "v1_butce": 6000,
+    "engine": "competition wheels: arc_agi 0.9.8 / arcengine 0.9.3",
+    "agent": "KASIF HIBRIT v11 (MIT-0)"
+  },
+  "summary": {
+    "levels_completed": 17,
+    "win_levels_total": 183,
+    "games_with_any_level": 16,
+    "n_games": 25,
+    "rhae_total": 16.406,
+    "rhae_max_total": 61.0244,
+    "errors": 0,
+    "wall_clock_sec": 188.7
+  },
+  "rows": [
+    {
+      "game": "ar25",
+      "budget": 2992,
+      "levels_completed": 2,
+      "win_levels": 8,
+      "actions_taken": 2993,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 25.3,
+      "rhae_score": 2.6892,
+      "rhae_max_possible": 8.3333,
+      "error": "",
+      "actions_per_level": [
+        534,
+        72
+      ]
+    },
+    {
+      "game": "bp35",
+      "budget": 2604,
+      "levels_completed": 0,
+      "win_levels": 9,
+      "actions_taken": 2605,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 65.1,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "cd82",
+      "budget": 684,
+      "levels_completed": 1,
+      "win_levels": 6,
+      "actions_taken": 685,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 11.4,
+      "rhae_score": 0.1163,
+      "rhae_max_possible": 4.7619,
+      "error": "",
+      "actions_per_level": [
+        352
+      ]
+    },
+    {
+      "game": "cn04",
+      "budget": 3156,
+      "levels_completed": 0,
+      "win_levels": 6,
+      "actions_taken": 3157,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 38.5,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "dc22",
+      "budget": 4912,
+      "levels_completed": 0,
+      "win_levels": 6,
+      "actions_taken": 4913,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 86.2,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "ft09",
+      "budget": 832,
+      "levels_completed": 1,
+      "win_levels": 6,
+      "actions_taken": 833,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 7.4,
+      "rhae_score": 0.1479,
+      "rhae_max_possible": 4.7619,
+      "error": "",
+      "actions_per_level": [
+        244
+      ]
+    },
+    {
+      "game": "g50t",
+      "budget": 3516,
+      "levels_completed": 1,
+      "win_levels": 7,
+      "actions_taken": 3517,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 70.6,
+      "rhae_score": 0.3901,
+      "rhae_max_possible": 3.5714,
+      "error": "",
+      "actions_per_level": [
+        236
+      ]
+    },
+    {
+      "game": "ka59",
+      "budget": 2920,
+      "levels_completed": 0,
+      "win_levels": 7,
+      "actions_taken": 2921,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 37.0,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "lf52",
+      "budget": 5356,
+      "levels_completed": 1,
+      "win_levels": 10,
+      "actions_taken": 1014,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 19.9,
+      "rhae_score": 0.0115,
+      "rhae_max_possible": 1.8182,
+      "error": "",
+      "actions_per_level": [
+        403
+      ]
+    },
+    {
+      "game": "lp85",
+      "budget": 1552,
+      "levels_completed": 1,
+      "win_levels": 8,
+      "actions_taken": 193,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 5.0,
+      "rhae_score": 2.7778,
+      "rhae_max_possible": 2.7778,
+      "error": "",
+      "actions_per_level": [
+        10
+      ]
+    },
+    {
+      "game": "ls20",
+      "budget": 3104,
+      "levels_completed": 1,
+      "win_levels": 7,
+      "actions_taken": 3105,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 90.1,
+      "rhae_score": 0.0004,
+      "rhae_max_possible": 3.5714,
+      "error": "",
+      "actions_per_level": [
+        2163
+      ]
+    },
+    {
+      "game": "m0r0",
+      "budget": 4428,
+      "levels_completed": 1,
+      "win_levels": 6,
+      "actions_taken": 1063,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 17.6,
+      "rhae_score": 3.9355,
+      "rhae_max_possible": 4.7619,
+      "error": "",
+      "actions_per_level": [
+        33
+      ]
+    },
+    {
+      "game": "r11l",
+      "budget": 932,
+      "levels_completed": 1,
+      "win_levels": 6,
+      "actions_taken": 933,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 5.1,
+      "rhae_score": 0.0397,
+      "rhae_max_possible": 4.7619,
+      "error": "",
+      "actions_per_level": [
+        241
+      ]
+    },
+    {
+      "game": "re86",
+      "budget": 5020,
+      "levels_completed": 0,
+      "win_levels": 8,
+      "actions_taken": 5021,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 96.5,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "s5i5",
+      "budget": 2552,
+      "levels_completed": 1,
+      "win_levels": 8,
+      "actions_taken": 2553,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 18.2,
+      "rhae_score": 0.1285,
+      "rhae_max_possible": 2.7778,
+      "error": "",
+      "actions_per_level": [
+        93
+      ]
+    },
+    {
+      "game": "sb26",
+      "budget": 852,
+      "levels_completed": 1,
+      "win_levels": 8,
+      "actions_taken": 853,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 6.9,
+      "rhae_score": 0.0093,
+      "rhae_max_possible": 2.7778,
+      "error": "",
+      "actions_per_level": [
+        311
+      ]
+    },
+    {
+      "game": "sc25",
+      "budget": 1400,
+      "levels_completed": 0,
+      "win_levels": 6,
+      "actions_taken": 1401,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 20.0,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "sk48",
+      "budget": 4280,
+      "levels_completed": 0,
+      "win_levels": 8,
+      "actions_taken": 4281,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 57.0,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "sp80",
+      "budget": 2072,
+      "levels_completed": 1,
+      "win_levels": 6,
+      "actions_taken": 151,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 3.4,
+      "rhae_score": 4.7619,
+      "rhae_max_possible": 4.7619,
+      "error": "",
+      "actions_per_level": [
+        33
+      ]
+    },
+    {
+      "game": "su15",
+      "budget": 1444,
+      "levels_completed": 1,
+      "win_levels": 9,
+      "actions_taken": 1445,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 12.7,
+      "rhae_score": 0.0006,
+      "rhae_max_possible": 2.2222,
+      "error": "",
+      "actions_per_level": [
+        1352
+      ]
+    },
+    {
+      "game": "tn36",
+      "budget": 1268,
+      "levels_completed": 1,
+      "win_levels": 7,
+      "actions_taken": 1269,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 8.7,
+      "rhae_score": 0.0211,
+      "rhae_max_possible": 3.5714,
+      "error": "",
+      "actions_per_level": [
+        416
+      ]
+    },
+    {
+      "game": "tr87",
+      "budget": 1656,
+      "levels_completed": 0,
+      "win_levels": 6,
+      "actions_taken": 1657,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 50.5,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    },
+    {
+      "game": "tu93",
+      "budget": 1848,
+      "levels_completed": 1,
+      "win_levels": 9,
+      "actions_taken": 234,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 6.6,
+      "rhae_score": 0.8914,
+      "rhae_max_possible": 2.2222,
+      "error": "",
+      "actions_per_level": [
+        30
+      ]
+    },
+    {
+      "game": "vc33",
+      "budget": 1788,
+      "levels_completed": 1,
+      "win_levels": 7,
+      "actions_taken": 1787,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 13.9,
+      "rhae_score": 0.4848,
+      "rhae_max_possible": 3.5714,
+      "error": "",
+      "actions_per_level": [
+        19,
+        35,
+        58
+      ]
+    },
+    {
+      "game": "wa30",
+      "budget": 7372,
+      "levels_completed": 0,
+      "win_levels": 9,
+      "actions_taken": 6054,
+      "final_state": "GameState.NOT_FINISHED",
+      "elapsed_sec": 133.7,
+      "rhae_score": 0.0,
+      "rhae_max_possible": 0.0,
+      "error": "",
+      "actions_per_level": []
+    }
+  ]
+}

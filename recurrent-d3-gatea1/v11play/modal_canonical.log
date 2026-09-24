@@ -1,0 +1,159 @@
+nohup: ignoring input
+✓ Initialized. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-TTTLTtlOwIwyfylBeEpdev
+✓ Created objects.
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/arc_rhae.py
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/v11play/modal_
+│   v11_sweep.py
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/v11play
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/kaggle_arc_agi3/environment_files
+├── 🔨 Created mount 
+│   /home/ai-conceptions/workspace/kaggle_arc_agi3/arc_agi_3_wheels
+└── 🔨 Created function run_game.
+=== CANONICAL MODAL V11 SWEEP ===
+games=25  fraction=4.0x human baseline  V1_BUTCE=6000
+engine pinned to competition wheels (arc_agi 0.9.8 / arcengine 0.9.3)
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:32 | INFO | Created new scorecard: 239e6ba8-23a3-4810-a7a3-27a97a1774ea
+2026-09-24 01:08:32 | INFO | Found latest version of cd82: cd82-fb555c5d (downloaded: 2026-04-08 20:07:49.045128+00:00)
+2026-09-24 01:08:32 | INFO | Successfully loaded game class Cd82 from /root/games/cd82/fb555c5d/cd82.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:32 | INFO | Created new scorecard: 710c4de9-7d11-4abc-888a-b46d6ebf0b26
+2026-09-24 01:08:32 | INFO | Found latest version of ar25: ar25-0c556536 (downloaded: 2026-04-08 20:07:48.460282+00:00)
+2026-09-24 01:08:32 | INFO | Successfully loaded game class Ar25 from /root/games/ar25/0c556536/ar25.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:32 | INFO | Created new scorecard: 43ae0bd3-fd09-4af7-aedc-45d0a8b416cb
+2026-09-24 01:08:32 | INFO | Found latest version of bp35: bp35-0a0ad940 (downloaded: 2026-04-08 20:07:48.891045+00:00)
+2026-09-24 01:08:32 | INFO | Successfully loaded game class Bp35 from /root/games/bp35/0a0ad940/bp35.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:32 | INFO | Created new scorecard: ddeedf96-84ae-4f61-99f6-14a82af4c286
+2026-09-24 01:08:32 | INFO | Found latest version of g50t: g50t-5849a774 (downloaded: 2026-04-08 20:07:49.106051+00:00)
+2026-09-24 01:08:33 | INFO | Successfully loaded game class G50t from /root/games/g50t/5849a774/g50t.py
+2026-09-24 01:08:33 | INFO | Created new scorecard: 207443e7-cc4b-4b8d-bed4-4767fdb85b63
+2026-09-24 01:08:33 | INFO | Found latest version of cn04: cn04-2fe56bfb (downloaded: 2026-04-08 20:07:49.199835+00:00)
+2026-09-24 01:08:33 | INFO | Successfully loaded game class Cn04 from /root/games/cn04/2fe56bfb/cn04.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:33 | INFO | Created new scorecard: 4f05960e-4d21-43ef-82cd-bec9266de3b0
+2026-09-24 01:08:33 | INFO | Found latest version of ka59: ka59-38d34dbb (downloaded: 2026-04-08 20:07:48.716889+00:00)
+2026-09-24 01:08:33 | INFO | Successfully loaded game class Ka59 from /root/games/ka59/38d34dbb/ka59.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:34 | INFO | Created new scorecard: 2efb0637-bf44-406c-a569-3bfbaa01882e
+2026-09-24 01:08:34 | INFO | Found latest version of ft09: ft09-0d8bbf25 (downloaded: 2026-04-08 20:07:48.508616+00:00)
+2026-09-24 01:08:34 | INFO | Successfully loaded game class Ft09 from /root/games/ft09/0d8bbf25/ft09.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:34 | INFO | Created new scorecard: b664d513-e75e-49e2-a9dd-3894c18880e8
+2026-09-24 01:08:34 | INFO | Found latest version of lp85: lp85-305b61c3 (downloaded: 2026-04-08 20:07:48.414687+00:00)
+2026-09-24 01:08:34 | INFO | Successfully loaded game class Lp85 from /root/games/lp85/305b61c3/lp85.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:35 | INFO | Created new scorecard: 23a91346-e252-4b65-91d1-ae67c8a2003d
+2026-09-24 01:08:35 | INFO | Found latest version of dc22: dc22-fdcac232 (downloaded: 2026-04-08 20:07:48.341428+00:00)
+2026-09-24 01:08:35 | INFO | Successfully loaded game class Dc22 from /root/games/dc22/fdcac232/dc22.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:35 | INFO | Created new scorecard: d18d8513-3cc5-480d-8c42-2d4ea8070d3c
+2026-09-24 01:08:35 | INFO | Found latest version of lf52: lf52-271a04aa (downloaded: 2026-04-08 20:07:48.931954+00:00)
+2026-09-24 01:08:35 | INFO | Successfully loaded game class Lf52 from /root/games/lf52/271a04aa/lf52.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:37 | INFO | Created new scorecard: 6c1e298c-b048-4889-9d65-8e78e9ed944d
+2026-09-24 01:08:37 | INFO | Found latest version of ls20: ls20-9607627b (downloaded: 2026-04-08 20:07:48.377805+00:00)
+2026-09-24 01:08:37 | INFO | Successfully loaded game class Ls20 from /root/games/ls20/9607627b/ls20.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:38 | INFO | Created new scorecard: 415fb890-54f9-4e37-b5aa-120728a0e97b
+2026-09-24 01:08:38 | INFO | Found latest version of m0r0: m0r0-492f87ba (downloaded: 2026-04-08 20:07:48.602424+00:00)
+2026-09-24 01:08:38 | INFO | Successfully loaded game class M0r0 from /root/games/m0r0/492f87ba/m0r0.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:42 | INFO | Created new scorecard: 634360cd-4b58-4153-83e8-4c7bcc8780bf
+2026-09-24 01:08:42 | INFO | Found latest version of r11l: r11l-495a7899 (downloaded: 2026-04-08 20:07:49.059979+00:00)
+2026-09-24 01:08:42 | INFO | Successfully loaded game class R11l from /root/games/r11l/495a7899/r11l.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:47 | INFO | Created new scorecard: cd70ce58-7857-40c6-b686-9e91575a561e
+2026-09-24 01:08:47 | INFO | Found latest version of re86: re86-8af5384d (downloaded: 2026-04-08 20:07:48.836769+00:00)
+2026-09-24 01:08:47 | INFO | Successfully loaded game class Re86 from /root/games/re86/8af5384d/re86.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:51 | INFO | Created new scorecard: cfd78984-9cdf-4d0b-8074-b2831ecef7b7
+2026-09-24 01:08:51 | INFO | Found latest version of s5i5: s5i5-18d95033 (downloaded: 2026-04-08 20:07:48.660921+00:00)
+2026-09-24 01:08:51 | INFO | Successfully loaded game class S5i5 from /root/games/s5i5/18d95033/s5i5.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:55 | INFO | Created new scorecard: c6c90d01-5cfa-4da7-892f-464a086e9a32
+2026-09-24 01:08:55 | INFO | Found latest version of sb26: sb26-7fbdac44 (downloaded: 2026-04-08 20:07:48.635198+00:00)
+2026-09-24 01:08:55 | INFO | Successfully loaded game class Sb26 from /root/games/sb26/7fbdac44/sb26.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:08:56 | INFO | Created new scorecard: 7bee7dff-bb62-4a14-b84d-85931bff9245
+2026-09-24 01:08:56 | INFO | Found latest version of sc25: sc25-635fd71a (downloaded: 2026-04-08 20:07:48.528260+00:00)
+2026-09-24 01:08:56 | INFO | Successfully loaded game class Sc25 from /root/games/sc25/635fd71a/sc25.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:02 | INFO | Created new scorecard: 53e0c860-6f1c-4c4c-9125-53350e49d3b0
+2026-09-24 01:09:02 | INFO | Found latest version of sk48: sk48-d8078629 (downloaded: 2026-04-08 20:07:48.618059+00:00)
+2026-09-24 01:09:02 | INFO | Successfully loaded game class Sk48 from /root/games/sk48/d8078629/sk48.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:08 | INFO | Created new scorecard: 6d6cbcac-923d-4cf6-939b-6121f562210e
+2026-09-24 01:09:08 | INFO | Found latest version of sp80: sp80-589a99af (downloaded: 2026-04-08 20:07:49.027130+00:00)
+2026-09-24 01:09:08 | INFO | Successfully loaded game class Sp80 from /root/games/sp80/589a99af/sp80.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:09 | INFO | Created new scorecard: e98f2d88-0913-4d3a-b17f-74d50b3548a7
+2026-09-24 01:09:09 | INFO | Found latest version of su15: su15-1944f8ab (downloaded: 2026-04-08 20:07:48.483135+00:00)
+2026-09-24 01:09:09 | INFO | Successfully loaded game class Su15 from /root/games/su15/1944f8ab/su15.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:10 | INFO | Created new scorecard: 2199d424-173d-455e-808f-ffdf9248e72f
+2026-09-24 01:09:10 | INFO | Found latest version of tn36: tn36-ef4dde99 (downloaded: 2026-04-08 20:07:49.155679+00:00)
+2026-09-24 01:09:10 | INFO | Successfully loaded game class Tn36 from /root/games/tn36/ef4dde99/tn36.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:12 | INFO | Created new scorecard: 78065eab-7ee0-4ec8-a5d0-7aeb63b446c3
+2026-09-24 01:09:12 | INFO | Found latest version of tr87: tr87-cd924810 (downloaded: 2026-04-08 20:07:48.580272+00:00)
+2026-09-24 01:09:12 | INFO | Successfully loaded game class Tr87 from /root/games/tr87/cd924810/tr87.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:16 | INFO | Created new scorecard: 0121db05-0818-406e-9b9a-a8b48d76aa59
+2026-09-24 01:09:16 | INFO | Found latest version of tu93: tu93-0768757b (downloaded: 2026-04-08 20:07:48.812498+00:00)
+2026-09-24 01:09:16 | INFO | Successfully loaded game class Tu93 from /root/games/tu93/0768757b/tu93.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:18 | INFO | Created new scorecard: cd4bc370-c1d5-4649-96d8-3d0d2806189a
+2026-09-24 01:09:18 | INFO | Found latest version of vc33: vc33-5430563c (downloaded: 2026-04-08 20:07:48.794691+00:00)
+2026-09-24 01:09:18 | INFO | Successfully loaded game class Vc33 from /root/games/vc33/5430563c/vc33.py
+INFO:arc_agi.scorecard:Initialized ScorecardManager with idle_for=0:15:00 and max_open_for=3 days, 0:00:00
+2026-09-24 01:09:22 | INFO | Created new scorecard: 8ae14af4-1ae7-4dbd-8ecf-fbfb6c3693b0
+2026-09-24 01:09:22 | INFO | Found latest version of wa30: wa30-ee6fef47 (downloaded: 2026-04-08 20:07:48.770199+00:00)
+2026-09-24 01:09:22 | INFO | Successfully loaded game class Wa30 from /root/games/wa30/ee6fef47/wa30.py
+
+game    lv   n    act  budget     rhae  state
+ar25     2   8   2993    2992    2.689  GameState.NOT_FINISHED
+cd82     1   6    685     684    0.116  GameState.NOT_FINISHED
+ft09     1   6    833     832    0.148  GameState.NOT_FINISHED
+g50t     1   7   3517    3516    0.390  GameState.NOT_FINISHED
+lf52     1  10   1014    5356    0.011  GameState.NOT_FINISHED
+lp85     1   8    193    1552    2.778  GameState.NOT_FINISHED
+ls20     1   7   3105    3104    0.000  GameState.NOT_FINISHED
+m0r0     1   6   1063    4428    3.936  GameState.NOT_FINISHED
+r11l     1   6    933     932    0.040  GameState.NOT_FINISHED
+s5i5     1   8   2553    2552    0.129  GameState.NOT_FINISHED
+sb26     1   8    853     852    0.009  GameState.NOT_FINISHED
+sp80     1   6    151    2072    4.762  GameState.NOT_FINISHED
+su15     1   9   1445    1444    0.001  GameState.NOT_FINISHED
+tn36     1   7   1269    1268    0.021  GameState.NOT_FINISHED
+tu93     1   9    234    1848    0.891  GameState.NOT_FINISHED
+vc33     1   7   1787    1788    0.485  GameState.NOT_FINISHED
+bp35     0   9   2605    2604    0.000  GameState.NOT_FINISHED
+cn04     0   6   3157    3156    0.000  GameState.NOT_FINISHED
+dc22     0   6   4913    4912    0.000  GameState.NOT_FINISHED
+ka59     0   7   2921    2920    0.000  GameState.NOT_FINISHED
+re86     0   8   5021    5020    0.000  GameState.NOT_FINISHED
+sc25     0   6   1401    1400    0.000  GameState.NOT_FINISHED
+sk48     0   8   4281    4280    0.000  GameState.NOT_FINISHED
+tr87     0   6   1657    1656    0.000  GameState.NOT_FINISHED
+wa30     0   9   6054    7372    0.000  GameState.NOT_FINISHED
+
+=== CANONICAL RESULT (Modal) ===
+levels_completed      = 17/183
+success_proxy         = 0.0929
+games_with_any_level  = 16/25
+RHAE score (official) = 16.406 / 61.024 (26.88% of attainable)
+errors                = 0
+wall_clock            = 188.7s
+
+artifact: /home/ai-conceptions/workspace/experiment/recurrent-d3-gatea1/v11play/modal_v11_sweep/modal_sweep.json
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/wallacelebrun/main/ap-TTTLTtlOwIwyfylBeEpdev
