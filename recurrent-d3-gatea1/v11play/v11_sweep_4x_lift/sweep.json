@@ -1,0 +1,252 @@
+[
+  {
+    "game": "ar25",
+    "budget": 2992,
+    "levels_completed": 2,
+    "win_levels": 8,
+    "actions_taken": 2993,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 15.8,
+    "error": ""
+  },
+  {
+    "game": "bp35",
+    "budget": 2604,
+    "levels_completed": 0,
+    "win_levels": 9,
+    "actions_taken": 2605,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 45.3,
+    "error": ""
+  },
+  {
+    "game": "cd82",
+    "budget": 684,
+    "levels_completed": 1,
+    "win_levels": 6,
+    "actions_taken": 685,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 9.3,
+    "error": ""
+  },
+  {
+    "game": "cn04",
+    "budget": 3156,
+    "levels_completed": 0,
+    "win_levels": 6,
+    "actions_taken": 3157,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 25.7,
+    "error": ""
+  },
+  {
+    "game": "dc22",
+    "budget": 4912,
+    "levels_completed": 0,
+    "win_levels": 6,
+    "actions_taken": 4913,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 52.8,
+    "error": ""
+  },
+  {
+    "game": "ft09",
+    "budget": 832,
+    "levels_completed": 1,
+    "win_levels": 6,
+    "actions_taken": 833,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 3.1,
+    "error": ""
+  },
+  {
+    "game": "g50t",
+    "budget": 3516,
+    "levels_completed": 1,
+    "win_levels": 7,
+    "actions_taken": 3517,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 49.7,
+    "error": ""
+  },
+  {
+    "game": "ka59",
+    "budget": 2920,
+    "levels_completed": 0,
+    "win_levels": 7,
+    "actions_taken": 2921,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 25.3,
+    "error": ""
+  },
+  {
+    "game": "lf52",
+    "budget": 5356,
+    "levels_completed": 1,
+    "win_levels": 10,
+    "actions_taken": 1014,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 11.8,
+    "error": ""
+  },
+  {
+    "game": "lp85",
+    "budget": 1552,
+    "levels_completed": 1,
+    "win_levels": 8,
+    "actions_taken": 193,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 2.4,
+    "error": ""
+  },
+  {
+    "game": "ls20",
+    "budget": 3104,
+    "levels_completed": 1,
+    "win_levels": 7,
+    "actions_taken": 3105,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 60.0,
+    "error": ""
+  },
+  {
+    "game": "m0r0",
+    "budget": 4428,
+    "levels_completed": 1,
+    "win_levels": 6,
+    "actions_taken": 1063,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 12.2,
+    "error": ""
+  },
+  {
+    "game": "r11l",
+    "budget": 932,
+    "levels_completed": 1,
+    "win_levels": 6,
+    "actions_taken": 933,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 5.3,
+    "error": ""
+  },
+  {
+    "game": "re86",
+    "budget": 5020,
+    "levels_completed": 0,
+    "win_levels": 8,
+    "actions_taken": 5021,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 90.8,
+    "error": ""
+  },
+  {
+    "game": "s5i5",
+    "budget": 2552,
+    "levels_completed": 1,
+    "win_levels": 8,
+    "actions_taken": 2553,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 11.0,
+    "error": ""
+  },
+  {
+    "game": "sb26",
+    "budget": 852,
+    "levels_completed": 1,
+    "win_levels": 8,
+    "actions_taken": 853,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 5.3,
+    "error": ""
+  },
+  {
+    "game": "sc25",
+    "budget": 1400,
+    "levels_completed": 0,
+    "win_levels": 6,
+    "actions_taken": 1401,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 13.3,
+    "error": ""
+  },
+  {
+    "game": "sk48",
+    "budget": 4280,
+    "levels_completed": 0,
+    "win_levels": 8,
+    "actions_taken": 4281,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 38.6,
+    "error": ""
+  },
+  {
+    "game": "sp80",
+    "budget": 2072,
+    "levels_completed": 1,
+    "win_levels": 6,
+    "actions_taken": 151,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 2.6,
+    "error": ""
+  },
+  {
+    "game": "su15",
+    "budget": 1444,
+    "levels_completed": 1,
+    "win_levels": 9,
+    "actions_taken": 1445,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 9.0,
+    "error": ""
+  },
+  {
+    "game": "tn36",
+    "budget": 1268,
+    "levels_completed": 1,
+    "win_levels": 7,
+    "actions_taken": 1269,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 6.0,
+    "error": ""
+  },
+  {
+    "game": "tr87",
+    "budget": 1656,
+    "levels_completed": 0,
+    "win_levels": 6,
+    "actions_taken": 1657,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 33.4,
+    "error": ""
+  },
+  {
+    "game": "tu93",
+    "budget": 1848,
+    "levels_completed": 1,
+    "win_levels": 9,
+    "actions_taken": 234,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 4.5,
+    "error": ""
+  },
+  {
+    "game": "vc33",
+    "budget": 1788,
+    "levels_completed": 1,
+    "win_levels": 7,
+    "actions_taken": 1787,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 10.6,
+    "error": ""
+  },
+  {
+    "game": "wa30",
+    "budget": 7372,
+    "levels_completed": 0,
+    "win_levels": 9,
+    "actions_taken": 6054,
+    "final_state": "GameState.NOT_FINISHED",
+    "elapsed_sec": 87.5,
+    "error": ""
+  }
+]
