@@ -125,6 +125,27 @@ def test_segment_hashes_repeat():
     assert len(set(h1["top_hashes"]) & set(h2["top_hashes"])) >= 1
 
 
+def test_frame_introspection_patterns():
+    """Introspection vocabulary discriminates known failure signatures."""
+    from arc_sdk_bridge import frame_introspection, PATTERNS
+    # UP-lock: same action, ~0 change -> perseveration
+    f = frame_introspection(8, "UP", 0.0, 7, 0.08, 0.0, 0, 16.0, 10, 10, 0.0,
+                            recent_rewards=(52.0,) * 7,
+                            recent_actions=("UP",) * 7)
+    assert f.pattern == "perseveration"
+    assert "least-sampled" in f.intervention
+    # flat rewards over window -> reward_flat
+    f2 = frame_introspection(5, "DOWN", 52.0, 1, 0.33, 0.0, 0, 16.0, 10, 10,
+                             0.0, recent_rewards=(52.0,) * 4,
+                             recent_actions=("UP", "DOWN", "LEFT", "RIGHT"))
+    assert f2.pattern == "reward_flat"
+    # fresh exploring step -> exploring
+    f3 = frame_introspection(1, "UP", 52.0, 0, 0.0, 0.0, 0, 16.0, 10, 10, 0.0)
+    assert f3.pattern == "exploring"
+    assert set(PATTERNS) == {"exploring", "perseveration", "incumbency_lock",
+                             "wall_bounce", "state_freeze", "reward_flat"}
+
+
 def test_change_stats_unit():
     """change_stats: count + centroid + audit-only dx/dy."""
     from arc_sdk_bridge import change_stats

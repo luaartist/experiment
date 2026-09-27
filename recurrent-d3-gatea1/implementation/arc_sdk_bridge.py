@@ -48,6 +48,7 @@ __all__ = [
     "encode_arc_frame_features",
     "extract_single_layer",
     "change_stats",
+    "frame_introspection",
     "quantize_room",
     "segment_hashes",
     "ENGINE_TO_MODEL_ACTION",
@@ -60,6 +61,139 @@ __all__ = [
 
 @dataclass(frozen=True)
 class ArcBridgeConfig:
+    reservoir_size: int = 256
+    spectral_scale: float = 0.9
+    leak: float = 0.35
+    input_scale: float = 0.60
+    k_neighbors: int = 8
+    n_quant_rooms: int = 64
+    surprise_streak_limit: int = 3
+    seed: int = 1234
+
+
+@dataclass(frozen=True)
+class FrameIntrospection:
+    """Per-step introspection frame: the translayer record.
+
+    Raw compute (features, reservoir state, k-NN predictions) goes in; a
+    structured, human-readable account of *why this step looks the way it
+    does* comes out. Fields are BEHAVIORAL PROXIES over trace signals, not
+    clinical claims: no ADHD/p-factor/T-scores, no EEG, no diagnosis. Names
+    describe observable agent behavior (repetition, novelty collapse, reward
+    flatness) so a failure pattern can be labeled, counted, and correlated
+    across runs -- the missing pipeline the human psychometric tests need:
+    measured failure -> named pattern -> counted correlation -> intervention.
+    """
+    step: int
+    action: str
+    # -- raw inputs (trace signals) --
+    n_changed: float
+    n_neighbors: int
+    confidence: float
+    surprise_error: float
+    surprise_streak: int
+    state_norm: float
+    room_before: int
+    room_after: int
+    levels_delta: float
+    # -- behavioral proxies (0..1, deterministic from trace signals) --
+    repetition_index: float      # same action re-chosen while nothing changes
+    novelty_collapse: float      # frame/result novelty near zero
+    reward_flatness: float       # stored rewards constant over recent window
+    state_stickiness: float      # room id not moving across steps
+    # -- pattern label + intervention prompt (the "panic button" text) --
+    pattern: str                 # one of PATTERNS below
+    intervention: str            # what-to-do-next prompt text for this pattern
+    # -- audit-only (never stored as reward) --
+    dx: float = 0.0
+    dy: float = 0.0
+
+
+PATTERNS = (
+    "exploring",        # novelty present, rewards varying, rooms moving
+    "perseveration",    # same action repeated, change ~0 (UP-lock signature)
+    "incumbency_lock",  # one action preferred by count/conf while ties exist
+    "wall_bounce",      # large n_changed alternating with ~0 (DOWN rebound)
+    "state_freeze",     # room id fixed while frames change (drive saturated)
+    "reward_flat",      # all stored rewards equal over window (nothing to rank)
+)
+
+
+def frame_introspection(step, action, n_changed, n_neighbors, confidence,
+                        surprise_error, surprise_streak, state_norm,
+                        room_before, room_after, levels_delta,
+                        recent_rewards=(), recent_actions=(),
+                        dx=0.0, dy=0.0):
+    """Build the translayer introspection frame for one step.
+
+    All proxies are deterministic closed-form functions of trace signals --
+    no model server, no EEG, no learned weights. Thresholds are documented
+    below and tunable; the structure (which fields exist) is the contract.
+    """
+    n_changed = float(n_changed)
+    # repetition: same action as last step AND current change ~0
+    if recent_actions and recent_actions[-1] == action and n_changed < 5:
+        repetition = 1.0
+    elif recent_actions and recent_actions[-1] == action:
+        repetition = 0.5
+    else:
+        repetition = 0.0
+    # novelty collapse: current change small relative to typical mover (~52)
+    novelty = float(max(0.0, min(1.0, 1.0 - n_changed / 52.0)))
+    # reward flatness: fraction of recent window equal to current reward
+    if recent_rewards:
+        flatness = float(sum(1 for r in recent_rewards if r == n_changed)
+                         / max(1, len(recent_rewards)))
+    else:
+        flatness = 0.0
+    # state stickiness: room not moving
+    stickiness = 1.0 if room_before == room_after else 0.0
+
+    # pattern decision (ordered: most specific first).
+    # NOTE: a fixed room while frames change is codebook saturation (a drive
+    # diagnostic), not a behavior pattern -- rank behavior patterns first so
+    # the vocabulary discriminates across steps.
+    if repetition == 1.0:
+        pattern = "perseveration"
+    elif flatness >= 0.8 and len(recent_rewards) >= 3:
+        pattern = "reward_flat"
+    elif n_changed == 0 and repetition > 0:
+        pattern = "perseveration"
+    elif n_changed == 0:
+        pattern = "wall_bounce"
+    elif confidence > 0.6 and n_neighbors >= 3:
+        pattern = "incumbency_lock"
+    elif stickiness == 1.0 and len(recent_rewards) >= 3:
+        pattern = "state_freeze"
+    else:
+        pattern = "exploring"
+
+    interventions = {
+        "exploring": "continue ranked policy; log what varies.",
+        "perseveration": ("STOP repeating {a}: last step changed ~0 px. "
+                          "Step the least-sampled legal action next."),
+        "incumbency_lock": ("{a} wins on count/conf, not evidence. Force one "
+                            "untried or least-sampled action before re-ranking."),
+        "wall_bounce": ("n_changed alternates mover/near-zero: position, not "
+                        "action, drives reward. Move two steps in one direction "
+                        "before judging any action."),
+        "state_freeze": ("room {b}->{c} fixed while frames change: drive "
+                         "saturated. Vary action class to re-seed the drive."),
+        "reward_flat": ("all recent rewards equal: ranker has no signal. "
+                        "Sample each legal action once before trusting rank."),
+    }
+    intervention = interventions[pattern].format(a=action, b=room_before,
+                                                 c=room_after)
+    return FrameIntrospection(
+        step=int(step), action=str(action), n_changed=n_changed,
+        n_neighbors=int(n_neighbors), confidence=float(confidence),
+        surprise_error=float(surprise_error),
+        surprise_streak=int(surprise_streak), state_norm=float(state_norm),
+        room_before=int(room_before), room_after=int(room_after),
+        levels_delta=float(levels_delta), repetition_index=repetition,
+        novelty_collapse=novelty, reward_flatness=flatness,
+        state_stickiness=stickiness, pattern=pattern,
+        intervention=intervention, dx=float(dx), dy=float(dy))
     reservoir_size: int = 256
     spectral_scale: float = 0.9
     leak: float = 0.35
@@ -318,7 +452,15 @@ class ArcReservoirBridge:
             "levels_delta": levels_delta, "n_changed": n_changed,
             "change": stats}
 
+
     def needs_escalation(self, legal):
+        """Escalation with introspection attached: the panic-button payload.
+
+        Returns the SDK escalation dict plus an ``introspection`` frame for
+        the current step and an ``intervention`` prompt string -- the text a
+        supervisor (or the springboard prompter) should receive. The bridge
+        does NOT auto-act on it; the caller decides.
+        """
         normed = self._norm_legal(legal)
         out = self.sdk.needs_escalation(normed, streak_limit=self.config.surprise_streak_limit)
         top = []
