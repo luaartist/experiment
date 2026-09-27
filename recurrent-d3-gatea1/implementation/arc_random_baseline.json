@@ -1,0 +1,32 @@
+{
+  "game": "ls20-9607627b",
+  "policy": "random",
+  "seed": 7,
+  "n_passes": 20,
+  "max_steps_per_pass": 400,
+  "levels_per_pass": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "levels_mean": 0.0,
+  "levels_sd": 0.0,
+  "nonzero_passes": 0
+}
