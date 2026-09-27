@@ -69,17 +69,26 @@ def main() -> None:
     for i in range(1, N_STEPS + 1):
         legal_now = [int(a) for a in obs.available_actions] or legal_reset
         ranked = bridge.rank_actions(legal_now)
-        # Tie-break (widened): among the tied top predicted rewards, pick the
-        # least-sampled action -- not only when every prediction is 0.0.
-        # Otherwise one 52-px mover locks the same way DOWN did.
-        best_r = max(p.predicted_reward for p in ranked)
-        tied = [p for p in ranked if p.predicted_reward == best_r]
-        if len(tied) > 1:
-            top = min(tied, key=lambda p: (p.n_neighbors, bridge.engine_id_for(p.action)))
-            tiebreak = f"tied@{best_r:.0f}->least-sampled(n={top.n_neighbors})"
+        # One-time sample prefix: while any legal action is untried (n == 0),
+        # step the least-sampled untried action. Expires after each legal
+        # action has been stepped once; afterwards the tied-top rule runs
+        # unmodified and the ranker may lock -- report the lock, don't patch.
+        untried = [p for p in ranked if p.n_neighbors == 0]
+        if untried:
+            top = min(untried, key=lambda p: bridge.engine_id_for(p.action))
+            tiebreak = f"sample-prefix(n={top.n_neighbors})"
         else:
-            top = ranked[0]
-            tiebreak = "ranked-top"
+            # Tie-break (widened): among the tied top predicted rewards, pick the
+            # least-sampled action -- not only when every prediction is 0.0.
+            # Otherwise one 52-px mover locks the same way DOWN did.
+            best_r = max(p.predicted_reward for p in ranked)
+            tied = [p for p in ranked if p.predicted_reward == best_r]
+            if len(tied) > 1:
+                top = min(tied, key=lambda p: (p.n_neighbors, bridge.engine_id_for(p.action)))
+                tiebreak = f"tied@{best_r:.0f}->least-sampled(n={top.n_neighbors})"
+            else:
+                top = ranked[0]
+                tiebreak = "ranked-top"
         engine_id = bridge.engine_id_for(top.action)
         assert engine_id in legal_now, f"ranked {top.action} not legal in {legal_now}"
         # NOTE: arcengine GameAction is tuple-valued; value lookup fails, so use name.
