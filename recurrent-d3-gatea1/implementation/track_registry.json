@@ -132,6 +132,18 @@
       "evidence": "source_backed_incomplete_training_path",
       "deliberately_not_current": true,
       "description": "5D DynamicFlux/bidirectional/morphing/token-collapse path; config exists, but no verified ARC-capable checkpoint or durable ledger integration."
+    },
+    "reservoir_sdk_controller": {
+      "status": "implemented_and_tested_local",
+      "evidence": "tests: 9 SDK invariant tests (rollback exact, escalation only via diagnostics, ledger rule rank-feeds-decision, hidden regime never in features); closed_loop_results/ artifacts + CLOSED_LOOP_RESULTS.md; suite 127 passed",
+      "deliberately_not_current": false,
+      "description": "Typed fast-controller SDK: update/predict(k-NN memory over reservoir states)/rank_actions/observe_error/needs_escalation(commit+rollback, diagnostics). Paired closed-loop experiment: hidden-regime game, control (flat memory) 8.0 reward vs treatment 22.0\u00b14.56 over 5 seeds, wins every seed, adaptation ~3-4 steps per flip with exactly 3 supervisor escalations per 60-step episode. Local synthetic ONLY, NOT competition evidence."
+    },
+    "qwen_orchestrator_seat": {
+      "status": "stub_interface_local",
+      "evidence": "typed Supervisor.decide seat interface + deterministic ExplorationSupervisor in closed_loop_paired_run.py; no LLM bound yet",
+      "deliberately_not_current": true,
+      "description": "Qwen occupies the supervisory seat: same typed interface, may call SDK tools, intervenes only when reservoir diagnostics fire. Locally exercised by a deterministic stub; binding modal_qwen_harness to the seat is TODO (G1). compile_hypothesis/replay_history/simulate_plan/execute_verified_prefix tools not yet implemented."
     }
   },
   "notebook_use": {

@@ -1,0 +1,223 @@
+{
+  "schema": "closed_loop_paired_v1",
+  "steps": 60,
+  "seeds": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "rows": [
+    {
+      "seed": 7,
+      "control": {
+        "arm": "control",
+        "seed": 7,
+        "steps": 60,
+        "total_reward": 8.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 52.0,
+        "optimal_post_flip": 19,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.5,
+        "adaptation_latency": 23,
+        "first_flip_step": 20,
+        "escalations": 0,
+        "diagnostics": {
+          "memory_size": 60
+        }
+      },
+      "treatment": {
+        "arm": "treatment",
+        "seed": 7,
+        "steps": 60,
+        "total_reward": 28.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 32.0,
+        "optimal_post_flip": 30,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.7894736842105263,
+        "adaptation_latency": 9,
+        "first_flip_step": 20,
+        "escalations": 3,
+        "diagnostics": {
+          "state_norm": 7.999999523162842,
+          "memory_size": 60,
+          "surprise_streak": 0,
+          "last_prediction_error": 1.2811240956978054e-10,
+          "calls_total": 480,
+          "calls_fed_decision": 207
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "control": {
+        "arm": "control",
+        "seed": 8,
+        "steps": 60,
+        "total_reward": 8.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 52.0,
+        "optimal_post_flip": 19,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.5,
+        "adaptation_latency": 23,
+        "first_flip_step": 20,
+        "escalations": 0,
+        "diagnostics": {
+          "memory_size": 60
+        }
+      },
+      "treatment": {
+        "arm": "treatment",
+        "seed": 8,
+        "steps": 60,
+        "total_reward": 14.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 46.0,
+        "optimal_post_flip": 23,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.6052631578947368,
+        "adaptation_latency": 11,
+        "first_flip_step": 20,
+        "escalations": 3,
+        "diagnostics": {
+          "state_norm": 8.0,
+          "memory_size": 60,
+          "surprise_streak": 0,
+          "last_prediction_error": 1.3032019907655013e-10,
+          "calls_total": 480,
+          "calls_fed_decision": 207
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "control": {
+        "arm": "control",
+        "seed": 9,
+        "steps": 60,
+        "total_reward": 8.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 52.0,
+        "optimal_post_flip": 19,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.5,
+        "adaptation_latency": 23,
+        "first_flip_step": 20,
+        "escalations": 0,
+        "diagnostics": {
+          "memory_size": 60
+        }
+      },
+      "treatment": {
+        "arm": "treatment",
+        "seed": 9,
+        "steps": 60,
+        "total_reward": 22.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 38.0,
+        "optimal_post_flip": 27,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.7105263157894737,
+        "adaptation_latency": 10,
+        "first_flip_step": 20,
+        "escalations": 3,
+        "diagnostics": {
+          "state_norm": 8.0,
+          "memory_size": 60,
+          "surprise_streak": 0,
+          "last_prediction_error": 1.2976053564983658e-10,
+          "calls_total": 480,
+          "calls_fed_decision": 207
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "control": {
+        "arm": "control",
+        "seed": 10,
+        "steps": 60,
+        "total_reward": 8.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 52.0,
+        "optimal_post_flip": 19,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.5,
+        "adaptation_latency": 23,
+        "first_flip_step": 20,
+        "escalations": 0,
+        "diagnostics": {
+          "memory_size": 60
+        }
+      },
+      "treatment": {
+        "arm": "treatment",
+        "seed": 10,
+        "steps": 60,
+        "total_reward": 22.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 38.0,
+        "optimal_post_flip": 27,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.7105263157894737,
+        "adaptation_latency": 9,
+        "first_flip_step": 20,
+        "escalations": 3,
+        "diagnostics": {
+          "state_norm": 8.0,
+          "memory_size": 60,
+          "surprise_streak": 0,
+          "last_prediction_error": 1.3106560281528346e-10,
+          "calls_total": 480,
+          "calls_fed_decision": 207
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "control": {
+        "arm": "control",
+        "seed": 11,
+        "steps": 60,
+        "total_reward": 8.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 52.0,
+        "optimal_post_flip": 19,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.5,
+        "adaptation_latency": 23,
+        "first_flip_step": 20,
+        "escalations": 0,
+        "diagnostics": {
+          "memory_size": 60
+        }
+      },
+      "treatment": {
+        "arm": "treatment",
+        "seed": 11,
+        "steps": 60,
+        "total_reward": 24.0,
+        "oracle_reward": 60.0,
+        "regret_vs_oracle": 36.0,
+        "optimal_post_flip": 28,
+        "post_flip_steps": 38,
+        "optimal_rate_post_flip": 0.7368421052631579,
+        "adaptation_latency": 10,
+        "first_flip_step": 20,
+        "escalations": 3,
+        "diagnostics": {
+          "state_norm": 7.999999523162842,
+          "memory_size": 60,
+          "surprise_streak": 0,
+          "last_prediction_error": 1.2906964386161235e-10,
+          "calls_total": 480,
+          "calls_fed_decision": 207
+        }
+      }
+    }
+  ]
+}

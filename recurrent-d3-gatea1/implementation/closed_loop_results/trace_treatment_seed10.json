@@ -1,0 +1,624 @@
+{
+  "arm": "treatment",
+  "seed": 10,
+  "steps": 60,
+  "total_reward": 22.0,
+  "oracle_reward": 60.0,
+  "regret_vs_oracle": 38.0,
+  "optimal_post_flip": 27,
+  "post_flip_steps": 38,
+  "optimal_rate_post_flip": 0.7105263157894737,
+  "adaptation_latency": 9,
+  "first_flip_step": 20,
+  "escalations": 3,
+  "diagnostics": {
+    "state_norm": 8.0,
+    "memory_size": 60,
+    "surprise_streak": 0,
+    "last_prediction_error": 1.3106560281528346e-10,
+    "calls_total": 480,
+    "calls_fed_decision": 207
+  },
+  "trace": [
+    {
+      "t": 0,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 1,
+      "room": 1,
+      "action": "B",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 2,
+      "room": 0,
+      "action": "C",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 3,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 4,
+      "room": 1,
+      "action": "B",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 5,
+      "room": 0,
+      "action": "C",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 6,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 7,
+      "room": 1,
+      "action": "B",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 8,
+      "room": 0,
+      "action": "C",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "warmup"
+    },
+    {
+      "t": 9,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 10,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 11,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 12,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 13,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 14,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 15,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 16,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 17,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 18,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 19,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 20,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": true,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 21,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 22,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 23,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "supervisor:explore_least_sampled:contradiction_streak"
+    },
+    {
+      "t": 24,
+      "room": 3,
+      "action": "C",
+      "next_room": 3,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "supervisor:explore_least_sampled:contradiction_streak"
+    },
+    {
+      "t": 25,
+      "room": 3,
+      "action": "A",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 26,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 27,
+      "room": 1,
+      "action": "B",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 28,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 29,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 30,
+      "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 31,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 32,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 33,
+      "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 34,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 35,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 36,
+      "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 37,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 38,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 39,
+      "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 40,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 1,
+      "flipped": true,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 41,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 42,
+      "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 43,
+      "room": 0,
+      "action": "C",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "supervisor:explore_least_sampled:contradiction_streak"
+    },
+    {
+      "t": 44,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 45,
+      "room": 2,
+      "action": "B",
+      "next_room": 3,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 46,
+      "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 47,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 48,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 49,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 50,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 51,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 52,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 53,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 54,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 55,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 56,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 57,
+      "room": 1,
+      "action": "A",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 58,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 59,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    }
+  ]
+}
