@@ -64,7 +64,17 @@ def main() -> None:
     for i in range(1, N_STEPS + 1):
         legal_now = [int(a) for a in obs.available_actions] or legal_reset
         ranked = bridge.rank_actions(legal_now)
-        top = ranked[0]
+        # Tie-break: when every stored levels-delta is 0, no action looks
+        # better than any other and confidence just rewards incumbency
+        # (DOWN lock: n=0->19, conf 0.000->0.905). Pick least-sampled legal
+        # action instead so all of 1..4 get tried with own changed/levels.
+        all_zero = all(p.predicted_reward == 0.0 for p in ranked)
+        if all_zero:
+            top = min(ranked, key=lambda p: (p.n_neighbors, bridge.engine_id_for(p.action)))
+            tiebreak = f"all-zero->least-sampled(n={top.n_neighbors})"
+        else:
+            top = ranked[0]
+            tiebreak = "ranked-top"
         engine_id = bridge.engine_id_for(top.action)
         assert engine_id in legal_now, f"ranked {top.action} not legal in {legal_now}"
         # NOTE: arcengine GameAction is tuple-valued; value lookup fails, so use name.
@@ -86,7 +96,7 @@ def main() -> None:
             f"nodes={seg['n_nodes']}/uniq={seg['n_unique']} | "
             f"legal={legal_now} | "
             f"top={top.action}(conf={top.confidence:.3f},n={top.n_neighbors}) "
-            f"-> engine={engine_id} | "
+            f"-> engine={engine_id} [{tiebreak}] | "
             f"changed={changed} | "
             f"levels {res['levels_before']}->{res['levels_after']}"
             f"({res['levels_delta']:+.0f}) | "
