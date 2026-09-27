@@ -47,6 +47,7 @@ __all__ = [
     "ArcReservoirBridge",
     "encode_arc_frame_features",
     "extract_single_layer",
+    "change_stats",
     "quantize_room",
     "segment_hashes",
     "ENGINE_TO_MODEL_ACTION",
@@ -140,6 +141,33 @@ def segment_hashes(grid, top_k=8):
                 "n_unique": len(set(hashes))}
     except Exception as exc:
         return {"n_nodes": 0, "top_hashes": [], "n_unique": 0, "error": str(exc)}
+
+
+def change_stats(before, after):
+    """Pixel diff between two frames: count + centroid shift of the change mass.
+
+    Returns dict with n_changed, centroid (row, col), dx, dy (offset of the
+    mode-new-color centroid from the overall changed centroid), and bbox.
+    dx/dy are audit columns only -- the stored SDK reward is n_changed.
+    """
+    b = extract_single_layer(before).astype(np.int32)
+    a = extract_single_layer(after).astype(np.int32)
+    mask = b != a
+    n_changed = int(mask.sum())
+    if not n_changed:
+        return {"n_changed": 0, "centroid": (float("nan"), float("nan")),
+                "dx": 0.0, "dy": 0.0, "bbox": "-"}
+    ys, xs = np.nonzero(mask)
+    cy, cx = float(ys.mean()), float(xs.mean())
+    new_vals = a[mask]
+    vals, counts = np.unique(new_vals, return_counts=True)
+    mode = int(vals[int(np.argmax(counts))])
+    my, mx = np.nonzero(mask & (a == mode))
+    dy = float(my.mean() - cy)
+    dx = float(mx.mean() - cx)
+    bbox = f"rows[{int(ys.min())}:{int(ys.max()) + 1}] cols[{int(xs.min())}:{int(xs.max()) + 1}]"
+    return {"n_changed": n_changed, "centroid": (cy, cx),
+            "dx": dx, "dy": dy, "bbox": bbox}
 
 
 def quantize_room(features, n_rooms, seed=1234):
@@ -246,35 +274,49 @@ class ArcReservoirBridge:
     def rank_actions(self, legal):
         return self.sdk.rank_actions(self._norm_legal(legal))
 
-    def step_transition(self, action, next_grid, reward, level, done):
+    def step_transition(self, action, next_grid, reward, level, done,
+                        prev_grid=None):
         """Record one official transition.
 
-        Stores levels-completed delta (official field) as the SDK reward so the
-        memory consequence is a real observation (usually 0.0) rather than a
-        placeholder constant. ``level`` here is levels_completed AFTER the step;
-        the delta is computed against the bridge's pre-step level.
+        Stored SDK reward is ``reward`` -- the caller passes the measured
+        ``n_changed`` pixel count for this step (scalar evidence: movers ~52,
+        near-inert ACTION2 ~2). Levels delta is computed from the official
+        ``level`` field and logged beside it, NOT stored (it was 0 on all 20
+        prior steps and carries no ranking signal). dx/dy stay audit-only:
+        a signed shift would misrank RIGHT's -3.2 below smaller positives.
+        ``prev_grid`` enables the bridge to compute change_stats itself when
+        the caller has the pre-step frame; otherwise the caller passes the
+        already-measured n_changed as ``reward``.
         """
         model_act = to_model_action(action)
         pre_room = self.last_room
         levels_before = self.current_level
+        if prev_grid is not None:
+            stats = change_stats(prev_grid, next_grid)
+            n_changed = float(stats["n_changed"])
+        else:
+            stats = None
+            n_changed = float(reward)
         self.observe_frame(next_grid)
         next_room = self.last_room
         levels_after = int(level)
         levels_delta = float(levels_after - levels_before)
         self.current_step += 1
         self.current_level = levels_after
-        err = self.sdk.observe_error(model_act, levels_delta)
-        self.sdk.remember(pre_room, model_act, next_room, levels_delta)
-        upd = self.sdk.update(pre_room, model_act, next_room, levels_delta)
+        err = self.sdk.observe_error(model_act, n_changed)
+        self.sdk.remember(pre_room, model_act, next_room, n_changed)
+        upd = self.sdk.update(pre_room, model_act, next_room, n_changed)
         self._transitions.append({"action": model_act, "before": pre_room,
-            "after": next_room, "reward": levels_delta, "level": levels_after,
-            "levels_before": levels_before, "raw_reward": float(reward)})
-        return {"step": self.current_step, "level": levels_after, "reward": levels_delta,
+            "after": next_room, "reward": n_changed, "level": levels_after,
+            "levels_before": levels_before, "levels_delta": levels_delta,
+            "change": stats})
+        return {"step": self.current_step, "level": levels_after, "reward": n_changed,
             "surprise_error": float(err), "surprise_streak": self.sdk.surprise_streak,
             "state_norm": float(upd.get("state_norm", 0.0)),
             "before_room": pre_room, "after_room": next_room,
             "levels_before": levels_before, "levels_after": levels_after,
-            "levels_delta": levels_delta, "raw_reward": float(reward)}
+            "levels_delta": levels_delta, "n_changed": n_changed,
+            "change": stats}
 
     def needs_escalation(self, legal):
         normed = self._norm_legal(legal)

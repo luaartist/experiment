@@ -79,23 +79,25 @@ def test_bridge_lifecycle_and_escalation():
     assert esc["escalate"] is True
     assert esc["reason"] == "untried_top_action"
 
-    # Step transition with levels delta stored as reward
+    # Step transition stores n_changed as reward, logs levels delta beside it
     grid2 = grid.copy()
     grid2[5:10, 5:10] = 2
-    res = bridge.step_transition("UP", grid2, reward=0.0, level=2, done=False)
+    res = bridge.step_transition("UP", grid2, reward=0.0, level=2, done=False,
+                                 prev_grid=grid)
     assert res["step"] == 1
     assert res["level"] == 2
     assert res["levels_before"] == 1
     assert res["levels_after"] == 2
     assert res["levels_delta"] == 1.0
-    assert res["reward"] == 1.0
+    assert res["n_changed"] == 25
+    assert res["reward"] == 25.0
     assert np.isfinite(res["state_norm"])
 
-    # Subsequent prediction for UP reflects remembered outcome
+    # Subsequent prediction for UP reflects remembered n_changed outcome
     p_up = bridge.predict("UP")
     assert p_up.action == "UP"
     assert p_up.n_neighbors == 1
-    assert p_up.predicted_reward == 1.0
+    assert p_up.predicted_reward == 25.0
     assert p_up.confidence > 0.0
 
 
@@ -121,6 +123,20 @@ def test_segment_hashes_repeat():
     h2 = segment_hashes(grid2)
     assert h1["n_nodes"] >= 2
     assert len(set(h1["top_hashes"]) & set(h2["top_hashes"])) >= 1
+
+
+def test_change_stats_unit():
+    """change_stats: count + centroid + audit-only dx/dy."""
+    from arc_sdk_bridge import change_stats
+    grid = np.zeros((64, 64), dtype=np.int32)
+    grid2 = grid.copy()
+    grid2[5:10, 5:10] = 2
+    s = change_stats(grid, grid2)
+    assert s["n_changed"] == 25
+    assert s["bbox"] == "rows[5:10] cols[5:10]"
+    assert np.isfinite(s["dx"]) and np.isfinite(s["dy"])
+    s0 = change_stats(grid, grid.copy())
+    assert s0["n_changed"] == 0
 
 
 def test_bridge_commit_and_rollback():
