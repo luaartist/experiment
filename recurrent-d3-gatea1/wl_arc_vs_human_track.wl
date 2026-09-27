@@ -56,16 +56,28 @@ Print["  total score = ", N[tot, 3]];
 Print["  share of total from levels scoring >=10: ", N[100 nearHuman/tot, 2], "%"];
 
 (* --- chart ------------------------------------------------------------ *)
-rTheory = Log[Subdivide[Log[0.5], Log[120.0], 400]];
-sTheory = levelScore /@ Exp[rTheory];
+(* BUG (caught by LOOKING at the rendered PDF, not by the exit code):
+   Subdivide[Log[0.5], Log[120], 400] ALREADY yields log(r) values. Taking Log
+   of those again double-logs, and every element with r < 1 has a negative
+   log(r), so Log returned complex numbers; Min on complex raised Min::nord;
+   ListPlot then silently drew an EMPTY frame and still exited 0.
+   Fix: logR is the axis directly, rVals = Exp[logR] is the ratio. *)
+logR = Subdivide[Log[0.5], Log[120.0], 400];
+rVals = Exp[logR];
+sTheory = levelScore /@ rVals;
+
+Print["sanity theory  x ", N[Min[logR], 3], " .. ", N[Max[logR], 3],
+      "   y ", N[Min[sTheory], 3], " .. ", N[Max[sTheory], 3]];
+Print["sanity measured x ", N[Min[Log[rs]], 3], " .. ", N[Max[Log[rs]], 3],
+      "   y ", N[Min[ss], 3], " .. ", N[Max[ss], 3]];
 
 Export["arc_vs_human_score.pdf",
   ListPlot[
     {
-      ListLine[Transpose[{rTheory, sTheory}],
+      ListLine[Transpose[{logR, sTheory}],
         PlotStyle -> Directive[Thick, Red], PlotLegends -> {"scoring law"}],
       ListPointPlot[Transpose[{Log[rs], ss}],
-        PlotStyle -> Directive[PointSize[0.018], RGBColor[0, 0, 1]],
+        PlotStyle -> Directive[PointSize[0.02], RGBColor[0, 0, 1]],
         PlotLegends -> {"measured levels"}]
     },
     AxesLabel -> {"ln(our actions / human baseline)  --  r=1 is human parity",

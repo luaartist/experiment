@@ -17,7 +17,8 @@ import sys
 # and the import resolves from the project directory instead.
 sys.path.insert(0, "/root/lib")
 
-from modal_qwen_harness import DEFAULT_MODEL, GPU_KIND, code_vol, hf_cache, image
+from modal_qwen_harness import (DEFAULT_MODEL, GPU_KIND, MAX_MODEL_LEN,
+                                code_vol, hf_cache, image)
 
 app = modal.App("arc-qwen-server")
 
@@ -39,12 +40,15 @@ class QwenServe:
     print(f"🚀 QwenServe vLLM init: {self.model_id}")
     self.llm = LLM(
         model=self.model_id,
-        max_model_len=8192,
+        max_model_len=MAX_MODEL_LEN,
         gpu_memory_utilization=0.80,
         enforce_eager=True,
     )
     self.sampling_params = SamplingParams(
-        temperature=0.2, top_p=0.9, max_tokens=512, stop=["<|im_end|>"]
+        temperature=0.2, top_p=0.9, max_tokens=768, stop=["<|im_end|>"]
+    )
+    self.feedback_params = SamplingParams(
+        temperature=0.4, top_p=0.9, max_tokens=1024
     )
     print("✅ QwenServe ready on GPU.")
 
@@ -59,7 +63,7 @@ class QwenServe:
     from modal_qwen_harness import _FEEDBACK_SYSTEM, _feedback_prompt
 
     raw = self.llm.generate(
-        [_feedback_prompt(transcript)], self.sampling_params
+        [_feedback_prompt(transcript)], self.feedback_params
     )[0].outputs[0].text.strip()
     clean = raw.replace("```json", "").replace("```", "").strip()
     start, end = clean.find("{"), clean.rfind("}")

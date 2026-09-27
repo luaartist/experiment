@@ -1,4 +1,4 @@
-# PLAN — Modal Notebook (GPU) for ARC-AGI-3
+CH THA# PLAN — Modal Notebook (GPU) for ARC-AGI-3
 
 Goal: run the offline game in a notebook, but route the **LLM to a Modal GPU**
 server, so the notebook is a thin interactive front-end and model inference never

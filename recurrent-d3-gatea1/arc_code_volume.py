@@ -19,9 +19,13 @@ PROJECT = Path(__file__).parent
 app = modal.App("arc-code-volume")
 
 # Mount the whole project directory into the writer container (one shot,
-# no per-file scripting), then copy it onto the volume.
+# no per-file scripting), then copy it onto the volume. The springboard module
+# lives OUTSIDE the project dir and is included explicitly.
 image = modal.Image.debian_slim(python_version="3.12").add_local_dir(
     str(PROJECT), "/src"
+).add_local_file(
+    "/home/ai-conceptions/workspace/springboard/reservoir_springboard.py",
+    "/src_springboard/reservoir_springboard.py",
 )
 
 # NEVER persist these on the volume. A persistent volume is not a secret
@@ -41,6 +45,10 @@ def sync_all() -> dict:
 
   src, dst = P("/src"), P("/root/lib")
   shutil.copytree(src, dst, dirs_exist_ok=True)
+  # Springboard module lives outside the project dir; place it at volume root.
+  sb_src = P("/src_springboard/reservoir_springboard.py")
+  if sb_src.exists():
+    shutil.copy(sb_src, P("/root/lib/reservoir_springboard.py"))
 
   # Strip denylisted files/dirs from the volume.
   matches = [

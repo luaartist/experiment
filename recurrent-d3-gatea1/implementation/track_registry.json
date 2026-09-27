@@ -1,0 +1,159 @@
+{
+  "track_id": "ARC_RESERVOIR_COMPUTING",
+  "track_name": "Reservoir-assisted ARC computing with TPH/Epoch-2/IBM/Qwen/EEG adapters",
+  "status": "active_build",
+  "claim_policy": "one track; every component visible; no component silently omitted",
+  "components": {
+    "strict_arc_harness": {
+      "status": "implemented_but_unvalidated",
+      "evidence": "phase1_unit_tests_5_pass",
+      "deliberately_not_current": false,
+      "description": "Implemented schema, classic JSON loader with test-output leakage rejection, exact evaluator, deterministic baselines, CLI, and five unit tests; no benchmark dataset result yet."
+    },
+    "symbolic_operator_dsl": {
+      "status": "implemented_but_unvalidated",
+      "evidence": "phase2_unit_tests_pass",
+      "deliberately_not_current": false,
+      "description": "Core typed operators and bounded signatures implemented; no benchmark result yet."
+    },
+    "bounded_program_search": {
+      "status": "implemented_but_unvalidated",
+      "evidence": "phase2_unit_tests_pass",
+      "deliberately_not_current": false,
+      "description": "Bounded search, verifier, budget accounting, and candidate records implemented; no held-out benchmark yet."
+    },
+    "reservoir_729_game_core": {
+      "status": "existing_not_current_for_solver",
+      "evidence": "verified_in_arc_agi_3_game_loop",
+      "deliberately_not_current": true,
+      "description": "729-d temporal reservoir from arc_reservoir_agent.py; reusable equation, not yet a classic-ARC solver."
+    },
+    "task_reservoir": {
+      "status": "implemented_but_unvalidated",
+      "evidence": "phase2_reservoir_tests_pass",
+      "deliberately_not_current": false,
+      "description": "Fixed task reservoir, trace features, normalization, and explicit lag extraction implemented; no ranking benchmark yet."
+    },
+    "tph_lineage": {
+      "status": "existing_standalone",
+      "evidence": "source_and_modal_history",
+      "deliberately_not_current": true,
+      "description": "TPH checkpoint/head-surgery lineage; included in the track registry but not yet attached to ARC task search."
+    },
+    "epoch2_lineage": {
+      "status": "existing_standalone",
+      "evidence": "source_and_modal_probe",
+      "deliberately_not_current": true,
+      "description": "Epoch-2 1536-to-729 probe; included for future adapter work, not silently claimed as ARC solver input."
+    },
+    "qwen_adapter": {
+      "status": "existing_optional_lane",
+      "evidence": "live_arc_agi_3_harness",
+      "deliberately_not_current": true,
+      "description": "Qwen action/forebrain controller; not required for the first strict solver result."
+    },
+    "ibm_hardware": {
+      "status": "verified_smoke",
+      "evidence": "done",
+      "deliberately_not_current": false,
+      "job_id": "daqspuuekp0c73ar8o80",
+      "backend": "ibm_fez",
+      "shots": 256,
+      "description": "One TPH-derived circuit completed on IBM hardware. Full solver/ARC hardware adapter remains TODO."
+    },
+    "ibm_arc_integration": {
+      "status": "todo",
+      "evidence": "not_implemented",
+      "deliberately_not_current": false,
+      "description": "Use IBM backend for solver-generated circuit validation after the symbolic candidate path exists."
+    },
+    "eeg_feature_inference": {
+      "status": "existing_heuristic_lane",
+      "evidence": "prototype_features",
+      "deliberately_not_current": true,
+      "description": "Experimental EEG feature inference only; not a clinical diagnostic and not ARC proof."
+    },
+    "go_red_sniper_paper_framework": {
+      "status": "existing_framework",
+      "evidence": "source_reviewed",
+      "deliberately_not_current": true,
+      "description": "Execution, gating, model-swap, and feedback infrastructure; not yet one verified ARC call graph."
+    },
+    "brain_paper_monitor": {
+      "status": "implemented_and_tested",
+      "evidence": "unit_tests_pass",
+      "deliberately_not_current": false,
+      "description": "Paper-trading monitor and DynamicFlux risk aggregator adapted from Coinbase L2/TPH sniper; insulates model outputs, evaluates multi-candidate heads with F-stop regulation, and provides extensible VLIW 5D slot metrics."
+    },
+    "go_gate_orchestrator": {
+      "status": "compiled_and_tested",
+      "evidence": "binary_built_and_live_http_verified",
+      "deliberately_not_current": false,
+      "description": "Compiled Go baseline orchestrator (go_gate/bin/orchestrator) adapted from Go_Red/QMCP consent gate. Provides single baseline HTTP entry point (:8444/v1/tick and /health), evaluates DynamicFlux risk, manages F-stop halt/run state, tracks VLIW 5D slot telemetry, and writes append-only SHA256 hashed JSONL audit logs."
+    },
+
+
+    "arc_sieve": {
+      "status": "todo",
+      "evidence": "not_implemented",
+      "deliberately_not_current": false,
+      "description": "Candidate generation \u2192 reservoir trace \u2192 ranker ordering \u2192 verifier \u2192 pruning; orchestration remains TODO."
+    },
+    "candidate_ranker": {
+      "status": "implemented_but_unvalidated",
+      "evidence": "ridge_unit_tests_pass",
+      "deliberately_not_current": false,
+      "description": "Deterministic ridge ranker exists; not yet integrated into full search or benchmark evaluation."
+    },
+    "particle_ledger_time_series": {
+      "status": "todo",
+      "evidence": "design_hypothesis",
+      "deliberately_not_current": false,
+      "description": "Proposed append-only checkpoint/state event ledger with byte/tensor digests, GPU scalar metrics, temporal parentage, retrieval, and replay; not yet implemented or benchmarked."
+    },
+    "quant_mesh_prototype": {
+      "status": "existing_standalone",
+      "evidence": "plank_mesh_core_and_tests_source_backed",
+      "deliberately_not_current": true,
+      "description": "Executable 3\u00d727\u00d727 mesh state substrate, model drive adapter, bidirectional safety consumer, and Site_Access visualization manifests; not yet one verified TPH/Epoch-2/ARC call graph."
+    },
+    "quant_movement_prototypes": {
+      "status": "existing_standalone",
+      "evidence": "source_backed_prototype_family",
+      "deliberately_not_current": true,
+      "description": "Quant-inspired bridges, tesseract mapping, chunked data movement, redundancy/error detection, checkpoints, and resource-aware dispatch; no durable particle ledger or neural adapter yet."
+    },
+    "dynallm_transformer_baseline": {
+      "status": "existing_standalone",
+      "evidence": "source_backed_733m_transformer",
+      "deliberately_not_current": true,
+      "description": "Traditional 20-block multi-head-attention DynaLLM with optional quant projections; retain as a labeled baseline, not as the transformerless model."
+    },
+    "dynoflux_transformerless_core": {
+      "status": "existing_standalone",
+      "evidence": "source_backed_incomplete_training_path",
+      "deliberately_not_current": true,
+      "description": "5D DynamicFlux/bidirectional/morphing/token-collapse path; config exists, but no verified ARC-capable checkpoint or durable ledger integration."
+    }
+  },
+  "notebook_use": {
+    "show_all_components": true,
+    "show_status_flags": true,
+    "do_not_filter_unfinished_components": true,
+    "do_not_call_placeholder_results_success": true,
+    "full_corpus_only": true,
+    "hide_local_test_results": true
+  },
+  "competition_policy": {
+    "track_1_scope": "entire_corpus",
+    "local_tests_are_competition_evidence": false,
+    "local_fixture_or_slice_allowed": false,
+    "execution_environment": "Modal cloud",
+    "amd_local_path_required": false,
+    "next_competition_artifacts": [
+      "corpus_manifest.json",
+      "model_manifest.json",
+      "kaggle_submission.json"
+    ]
+  }
+}

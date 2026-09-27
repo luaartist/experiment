@@ -970,6 +970,11 @@ def experiment(run_id: str):
 ROOT = Path('/home/ai-conceptions/workspace/springboard')
 app = modal.App('springboard-recurrent-d3')
 
+# Anchor build-context paths to this launcher's directory so `modal run` works
+# from any cwd (Modal resolves add_local_* relative paths against the CWD,
+# which silently breaks when launched from elsewhere).
+HERE = Path(__file__).resolve().parent
+
 image = (modal.Image.debian_slim(python_version='3.11')
            .pip_install(
                'torch==2.4.1',
@@ -979,10 +984,10 @@ image = (modal.Image.debian_slim(python_version='3.11')
                'requests==2.32.0',
                'pytest==8.3.2')
            .run_commands("echo 'Image rebuilt at $(date)'")
-           .add_local_file("stitched_native_head.py", "/root/stitched_native_head.py", copy=True)
-           .add_local_file("active_reservoir_params.json", "/root/active_reservoir_params.json", copy=True)
-           .add_local_dir("Grok_Research_Tool/typesafe_addons", "/root/typesafe_addons", copy=True)
-           .add_local_dir("models", "/root/models", copy=True))
+           .add_local_file(str(HERE / 'stitched_native_head.py'), "/root/stitched_native_head.py", copy=True)
+           .add_local_file(str(HERE / 'active_reservoir_params.json'), "/root/active_reservoir_params.json", copy=True)
+           .add_local_dir(str(HERE / 'Grok_Research_Tool' / 'typesafe_addons'), "/root/typesafe_addons", copy=True)
+           .add_local_dir(str(HERE / 'models'), "/root/models", copy=True))
 # Rebuild to bust cache after adding .modalignore
 
 volumes = {f'/{alias}': modal.Volume.from_name(name, create_if_missing=False)

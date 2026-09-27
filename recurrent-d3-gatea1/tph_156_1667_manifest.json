@@ -1,0 +1,45 @@
+{
+  "repository_root": "/home/ai-conceptions/workspace/vessel-production",
+  "method": "TPH-156-1667",
+  "qwen_used": false,
+  "ibm_secret_name": "ibm-quantum-api",
+  "ibm_secret_value_never_read": true,
+  "modal_volumes": [
+    "TPH_1667",
+    "156_epoch2",
+    "Quantum_Mesh",
+    "Quantum_PT"
+  ],
+  "expected_tph_checkpoint_count": 1667,
+  "historical_clone_count": 156,
+  "full_sweep_requirement": "all checkpoint files in one function invocation; load/release individually on GPU",
+  "source_files": {
+    "Prologue/05_Scripts/governance_tokens/iter_006/modal_quimb_ray_test.py": true,
+    "Prologue/05_Scripts/governance_tokens/iter_006/qubit_clone_ray_cluster.py": true,
+    "Prologue/05_Scripts/governance_tokens/iter_006/folder_surgery.py": true,
+    "Prologue/05_Scripts/governance_tokens/iter_006/vliw_5d_router.py": true,
+    "Prologue/05_Scripts/governance_tokens/iter_006/constant_seq_prototype.py": true,
+    "backend/internal/cloud/modal_full_1667_a100_sieve.py": true,
+    "Prologue/05_Scripts/governance_tokens/iter_006/modal_ibm_tph_hardware_smoke.py": true
+  },
+  "source_sha256": {
+    "Prologue/05_Scripts/governance_tokens/iter_006/modal_quimb_ray_test.py": "505ff96d9d97e394153c9d8cc636d201932dea7690bb5fa61b2e4a1018fe2f86",
+    "Prologue/05_Scripts/governance_tokens/iter_006/qubit_clone_ray_cluster.py": "578fa9c0c77918bb6bf3312faa7fb7a7df5bda2247c1c61e25ffe62bd9f380ab",
+    "Prologue/05_Scripts/governance_tokens/iter_006/folder_surgery.py": "af37699fe6ad5cdfbe59a6080d38afb49b68d7a0bf849a35bec8310dee2da374",
+    "Prologue/05_Scripts/governance_tokens/iter_006/vliw_5d_router.py": "7eac6b3b9b886c9d733ad0eb5b2dc2c4450155d56a85fad5fa15f50d0f58486d",
+    "Prologue/05_Scripts/governance_tokens/iter_006/constant_seq_prototype.py": "9ed3957f9933b1a00620a2ce62ebac32ae7f2a49cc785abc6746cc1760b08d69",
+    "backend/internal/cloud/modal_full_1667_a100_sieve.py": "d9fccc6d9dcccdbd54a7e8f4f3e1d52edc198f8a1ced54823a071a1c25d22b56",
+    "Prologue/05_Scripts/governance_tokens/iter_006/modal_ibm_tph_hardware_smoke.py": "cae0888ee393c799ecc20ae0daa2f97588c7b4d6cd5a2182f233b854b5f1629f"
+  },
+  "stages": {
+    "clone_validation": "modal run modal_quimb_ray_test.py::run_ray_cluster_test --num-clones 156 --steps 5 --mode unbound --tph-strategy sequential",
+    "full_spectral_sieve": "modal run backend/internal/cloud/modal_full_1667_a100_sieve.py",
+    "ibm_smoke": "modal run modal_ibm_tph_hardware_smoke.py::run_ibm_smoke --no-dry-run --backend-name ibm_fez --shots 256"
+  },
+  "limitations": [
+    "156 is a site/actor topology, not a TPH hidden width",
+    "1667 is a checkpoint-library count, not a proven 1667-layer model",
+    "full sieve is spectral checkpoint forensics, not ARC policy evaluation",
+    "nearest PDG mass labels are diagnostic annotations, not physical particle detections"
+  ]
+}

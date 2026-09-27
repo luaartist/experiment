@@ -12,5 +12,11 @@ tmp/*
 springboard/runs/
 *.pt
 *.safetensors
+# Go binaries and audit logs
+implementation/go_gate/bin/
+implementation/go_gate/*.jsonl
+gate_audit.jsonl
+model_audit.jsonl
+
 .DS_Store
 dist/

@@ -1,0 +1,21 @@
+=== Safe baseline (0.35 / 0.60 / 0.35 / rms_only) ===
+{
+  "diag": {
+    "lag1_cosine_mean": 0.9860984861850739
+  },
+  "finite": true,
+  "rms_ok": true,
+  "last_rms": 2.3499999046325684
+}
+
+=== Old overdamped (0.06 / 0.15 / 0.10 / standard_norm) for comparison ===
+{
+  "diag": {
+    "lag1_cosine_mean": 0.9961566150188446
+  },
+  "finite": true,
+  "rms_ok": true,
+  "last_rms": 0.9993138909339905
+}
+
+Local math test complete. High lag1 + finite + rms_ok is the target before Modal runs.

@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-09-21T20:53:04.345455+00:00",
+  "git_sha": "eac8fba",
+  "model": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+  "gpu": "A100-80GB",
+  "forebrain": "qwen",
+  "seed": 0,
+  "steps": 20,
+  "hold": 17,
+  "max_model_len": 8192,
+  "python": "3.14.6",
+  "prompt_template_sha256": "f8fa9648c36fe810d063dd18cb5beaf18a8198c8a7dcc73ba88afb8749322886",
+  "key_files_sha256": {
+    "modal_qwen_harness.py": "4606fdbb6c0328783301d3fa3d91d6bcf57da1988af4ef1c1309621055175bcf",
+    "modal_qwen_preflight.py": "cda17ab221e6487ff84bba519817fe25814372269acaa005cfaf583d61a33596",
+    "arc_beliefs.py": "355efdd446ae364976c1ec334a817a3b3cd21264a2fe975edd07843562af366c",
+    "arc_spatial_orphans.py": "e60957e4a1d066ac5a1d43717449934998d856c8a239ef5e3d9822be85aae302",
+    "arc_band.py": "e9265608dd3eeb9496b774b3ed5a926f53df8132145bdd0c87a29a76b4db8c53",
+    "arc_spectral_agency.py": "80224523e3f5afab585bb3d0fb67404151f1bd30833feb414c3e03fbde350a6a"
+  }
+}
