@@ -1,0 +1,37 @@
+{
+  "schema": "arc_sieve_frozen_split_v1",
+  "created": "2026-09-27",
+  "created_before_ranker_fit": true,
+  "purpose": "Controlled paired test: reservoir ranking vs enumeration order. Frozen BEFORE fitting. Local synthetic evidence ONLY - not competition evidence per competition_policy.",
+  "generator_version": "arc_operators.SPECS + arc_program_search._steps depth<=1",
+  "seeds": {
+    "reservoir_seed": 7,
+    "search_seed": 0,
+    "ranker_ridge": 0.001
+  },
+  "budgets": {
+    "candidate_pool_max_nodes": 160,
+    "verifier_budget_per_arm": 40,
+    "max_program_depth": 1
+  },
+  "train_families": {
+    "recolor": ["recolor-1-2", "recolor-3-4"],
+    "rotate90": ["rot90-a"],
+    "reflect_vertical": ["refl-a"]
+  },
+  "heldout_in_family": {
+    "recolor": ["recolor-7-8"],
+    "rotate90": ["rot90-b"]
+  },
+  "heldout_out_family": {
+    "translate": ["translate-01", "translate-11"]
+  },
+  "disjointness_guarantee": "Held-out task IDs are disjoint from train task IDs; held-out out-family rule (translate) never appears as a train positive label.",
+  "metrics_frozen": [
+    "order_changed (intervention)",
+    "first_correct_rank per arm",
+    "verifier_calls per arm",
+    "solved_within_budget per arm"
+  ],
+  "claim_policy": "No-effect on any held-out task is a valid result and will be reported as such."
+}

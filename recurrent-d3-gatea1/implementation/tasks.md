@@ -91,7 +91,7 @@ Status values: `TODO`, `IN PROGRESS`, `BLOCKED`, `DONE`.
 - **DONE — E1/E2/E3/E4**: task reservoir, grid/object features, candidate-prefix features, lag extraction.
 - **DONE — E5**: deterministic ridge ranker.
 - **DONE — validation**: all 10 local ARC tests pass.
-- **TODO — ARC sieve**: integrate ranker ordering into search.
+- **DONE — ARC sieve (minimal paired form, 2026-09-27)**: `arc_sieve.py` + `arc_sieve_paired_run.py` + frozen split + 7 invariant tests. Control (enumeration order) vs treatment (reservoir ranker) on identical 118-program pools, identical 40-call budget. Held-out: intervention 8/8; utility 3 wins / 0 losses / 1 mutual failure. See `SIEVE_RESULTS.md`. Local synthetic only; multi-seed sweep + mechanism ablation remain TODO.
 - **TODO — generators**: add versioned rule-family and composition splits.
 - **TODO — experiment arms**: no-reservoir vs reservoir-guided under identical budgets.
 - **TODO — IBM ARC integration**: IBM TPH circuit smoke is verified; solver-generated circuit submission is not yet implemented.

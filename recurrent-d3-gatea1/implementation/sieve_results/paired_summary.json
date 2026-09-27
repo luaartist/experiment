@@ -1,0 +1,120 @@
+{
+  "candidate_pool_size": 118,
+  "fit_info": {
+    "candidate_pool_size": 118,
+    "feature_dim": 79,
+    "negatives": 468,
+    "positives": 4,
+    "train_families": [
+      "recolor",
+      "reflect_vertical",
+      "rotate90"
+    ],
+    "train_tasks": [
+      "recolor-1-2",
+      "recolor-3-4",
+      "rot90-a",
+      "refl-a"
+    ]
+  },
+  "rows": [
+    {
+      "control_calls": 31,
+      "control_first_correct": 31,
+      "control_solved": true,
+      "family": "recolor",
+      "group": "train_diag_in_sample",
+      "order_changed": true,
+      "task_id": "recolor-1-2",
+      "treatment_calls": 16,
+      "treatment_first_correct": 16,
+      "treatment_solved": true
+    },
+    {
+      "control_calls": 40,
+      "control_first_correct": null,
+      "control_solved": false,
+      "family": "recolor",
+      "group": "train_diag_in_sample",
+      "order_changed": true,
+      "task_id": "recolor-3-4",
+      "treatment_calls": 35,
+      "treatment_first_correct": 35,
+      "treatment_solved": true
+    },
+    {
+      "control_calls": 6,
+      "control_first_correct": 6,
+      "control_solved": true,
+      "family": "rotate90",
+      "group": "train_diag_in_sample",
+      "order_changed": true,
+      "task_id": "rot90-a",
+      "treatment_calls": 1,
+      "treatment_first_correct": 1,
+      "treatment_solved": true
+    },
+    {
+      "control_calls": 9,
+      "control_first_correct": 9,
+      "control_solved": true,
+      "family": "reflect_vertical",
+      "group": "train_diag_in_sample",
+      "order_changed": true,
+      "task_id": "refl-a",
+      "treatment_calls": 1,
+      "treatment_first_correct": 1,
+      "treatment_solved": true
+    },
+    {
+      "control_calls": 40,
+      "control_first_correct": null,
+      "control_solved": false,
+      "family": "recolor",
+      "group": "heldout_in_family",
+      "order_changed": true,
+      "task_id": "recolor-7-8",
+      "treatment_calls": 40,
+      "treatment_first_correct": null,
+      "treatment_solved": false
+    },
+    {
+      "control_calls": 6,
+      "control_first_correct": 6,
+      "control_solved": true,
+      "family": "rotate90",
+      "group": "heldout_in_family",
+      "order_changed": true,
+      "task_id": "rot90-b",
+      "treatment_calls": 1,
+      "treatment_first_correct": 1,
+      "treatment_solved": true
+    },
+    {
+      "control_calls": 40,
+      "control_first_correct": null,
+      "control_solved": false,
+      "family": "translate",
+      "group": "heldout_out_family",
+      "order_changed": true,
+      "task_id": "translate-01",
+      "treatment_calls": 11,
+      "treatment_first_correct": 11,
+      "treatment_solved": true
+    },
+    {
+      "control_calls": 40,
+      "control_first_correct": null,
+      "control_solved": false,
+      "family": "translate",
+      "group": "heldout_out_family",
+      "order_changed": true,
+      "task_id": "translate-11",
+      "treatment_calls": 14,
+      "treatment_first_correct": 14,
+      "treatment_solved": true
+    }
+  ],
+  "split_sha256": "b096f211593251a5e7e0f4d325f3095d12fa794a8ab245c600472a1b22e0cb32",
+  "verifier_budget": 40
+}

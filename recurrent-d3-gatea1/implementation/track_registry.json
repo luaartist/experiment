@@ -91,13 +91,11 @@
       "deliberately_not_current": false,
       "description": "Compiled Go baseline orchestrator (go_gate/bin/orchestrator) adapted from Go_Red/QMCP consent gate. Provides single baseline HTTP entry point (:8444/v1/tick and /health), evaluates DynamicFlux risk, manages F-stop halt/run state, tracks VLIW 5D slot telemetry, and writes append-only SHA256 hashed JSONL audit logs."
     },
-
-
     "arc_sieve": {
-      "status": "todo",
-      "evidence": "not_implemented",
+      "status": "implemented_paired_local_synthetic",
+      "evidence": "tests: 7 new sieve invariants, full suite 118 passed; artifacts: sieve_results/paired_results.json, sieve_results/paired_summary.json, SIEVE_RESULTS.md; frozen split SIEVE_FROZEN_SPLIT.json committed before ranker fit",
       "deliberately_not_current": false,
-      "description": "Candidate generation \u2192 reservoir trace \u2192 ranker ordering \u2192 verifier \u2192 pruning; orchestration remains TODO."
+      "description": "Controlled paired test: fixed 118-program generator (no early exit), control (enumeration order) vs treatment (reservoir ridge ranker fit on frozen train families only), identical candidate IDs asserted for both arms, identical 40-call verifier budget. Held-out measured: intervention 8/8 order changes; utility 3 wins (rot90-b 6->1, translate-01 FAIL->11, translate-11 FAIL->14), 0 losses, 1 mutual failure (recolor-7-8). Local synthetic evidence ONLY, single seed, NOT competition evidence. Next: multi-seed sweep, mechanism ablation for out-family translate promotion."
     },
     "candidate_ranker": {
       "status": "implemented_but_unvalidated",
