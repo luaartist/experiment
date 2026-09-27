@@ -83,19 +83,30 @@ class ConsequenceGame:
 
 
 class FlatMemory:
-    """CONTROL arm: state-independent per-action averages. Same call surface."""
+    """CONTROL arm: state-independent per-action averages.
+    Shares the exact same escalation trigger contract, prediction tracking,
+    and surprise calculation as ReservoirSDK, isolating reservoir state memory
+    as the sole independent variable."""
 
-    def __init__(self) -> None:
-        self.totals = {a: 0.0 for a in ACTIONS}
-        self.counts = {a: 0 for a in ACTIONS}
+    def __init__(self, actions=ACTIONS) -> None:
+        self.actions = tuple(actions)
+        self.totals = {a: 0.0 for a in self.actions}
+        self.counts = {a: 0 for a in self.actions}
+        self.last_prediction: dict[str, dict] = {}
+        self.last_prediction_error: float | None = None
+        self.surprise_streak = 0
+        self.calls: list[dict] = []
 
-    def predict(self, action: str):
+    def predict(self, action: str) -> dict:
         n = self.counts[action]
         avg = self.totals[action] / n if n else 0.0
         conf = n / (n + 2.0)
-        return {"action": action, "predicted_reward": avg, "confidence": conf, "n": n}
+        p = {"action": action, "predicted_reward": avg, "confidence": conf, "n": n,
+             "n_neighbors": n, "uncertainty": 1.0 / (1.0 + n)}
+        self.last_prediction[action] = p
+        return p
 
-    def rank_actions(self, legal):
+    def rank_actions(self, legal: tuple) -> list[dict]:
         return sorted((self.predict(a) for a in legal),
                       key=lambda p: (-p["predicted_reward"], -p["confidence"], p["action"]))
 
@@ -103,11 +114,36 @@ class FlatMemory:
         self.totals[action] += reward
         self.counts[action] += 1
 
+    def observe_error(self, action: str, observed_reward: float) -> float:
+        pred = self.last_prediction.get(action)
+        err = abs(observed_reward - pred["predicted_reward"]) if pred is not None else 0.0
+        self.last_prediction_error = float(err)
+        if err > 1.0:
+            self.surprise_streak += 1
+        else:
+            self.surprise_streak = 0
+        return float(err)
+
+    def needs_escalation(self, legal: tuple, streak_limit: int = 3, **_ignored) -> dict:
+        ranked = self.rank_actions(legal)
+        reason = None
+        if ranked and ranked[0]["n_neighbors"] == 0:
+            reason = "untried_top_action"
+        elif self.surprise_streak >= streak_limit:
+            reason = "contradiction_streak"
+        return {"escalate": reason is not None, "reason": reason,
+                "top": ranked[:3], "surprise_streak": self.surprise_streak}
+
+    def diagnostics(self) -> dict:
+        return {"memory_size": sum(self.counts.values()),
+                "surprise_streak": self.surprise_streak,
+                "last_prediction_error": self.last_prediction_error}
+
 
 class ExplorationSupervisor:
     """Qwen's chair (deterministic stub). Implements the typed seat interface:
     decide(sdk, escalation_view, legal) -> (action, reason).
-    The real Qwen orchestrator adapter must implement the same interface and
+    The real Qwen orchestrator adapter implements the same interface and
     may call sdk.predict / sdk.rollback / sdk.diagnostics before deciding."""
 
     def __init__(self, hold_steps: int = 3) -> None:
@@ -129,14 +165,18 @@ class ExplorationSupervisor:
         if isinstance(sdk, ReservoirSDK):
             cid = sdk.commit(f"explore-{action}", self.hold_steps)
             self.last_option = {"checkpoint_id": cid, "action": action, "hold": self.hold_steps}
+        else:
+            self.last_option = {"checkpoint_id": None, "action": action, "hold": self.hold_steps}
         return action, reason
 
 
 def run_arm(arm: str, seed: int, steps: int = 60, warmup: int = 9,
-            conf_threshold: float = 0.5, streak_limit: int = 3) -> dict:
-    """Run one arm through the hidden-regime game. Deterministic given (arm, seed)."""
-    game = ConsequenceGame(start_regime=0)
-    supervisor = ExplorationSupervisor()
+            conf_threshold: float = 0.5, streak_limit: int = 3,
+            flip_period: int = 20, hold_steps: int = 3) -> dict:
+    """Run one arm through the hidden-regime game. Deterministic given (arm, seed).
+    Both arms share identical escalation contracts and option execution semantics."""
+    game = ConsequenceGame(start_regime=0, flip_period=flip_period)
+    supervisor = ExplorationSupervisor(hold_steps=hold_steps)
     reservoir_cfg = ReservoirConfig(reservoir_size=64, seed=seed, leak=0.35, spectral_scale=0.9)
     sdk = ReservoirSDK(reservoir_cfg, n_rooms=4, actions=ACTIONS) if arm == "treatment" else FlatMemory()
 
@@ -149,38 +189,45 @@ def run_arm(arm: str, seed: int, steps: int = 60, warmup: int = 9,
     flip_step = None
     escalations = 0
     trace = []
+    active_option = None  # (name, action, steps_remaining, checkpoint_id)
 
     for t in range(steps):
         legal = game.legal_actions()
+
+        # Option termination / interruption check
+        if active_option is not None:
+            name, opt_act, rem, ckpt_id = active_option
+            if opt_act not in legal or rem <= 0:
+                active_option = None
+
         if t < warmup:  # identical warmup for both arms: rotate A,B,C
             action = ACTIONS[t % 3]
             source = "warmup"
-        elif isinstance(sdk, ReservoirSDK):
+        elif active_option is not None:
+            name, opt_act, rem, ckpt_id = active_option
+            action = opt_act
+            source = f"option:{name}:{rem}"
+            active_option = (name, opt_act, rem - 1, ckpt_id)
+        else:
             esc = sdk.needs_escalation(legal, streak_limit)
             if esc["escalate"]:
                 action, reason = supervisor.decide(sdk, esc, legal)
                 source = f"supervisor:{reason}"
                 escalations += 1
+                cid = supervisor.last_option.get("checkpoint_id") if supervisor.last_option else None
+                if hold_steps > 1:
+                    active_option = (f"explore-{action}", action, hold_steps - 1, cid)
             else:
-                action = esc["top"][0]["action"]  # SDK ranking FED the decision
-                source = "reservoir_rank"
-        else:
-            ranked = sdk.rank_actions(legal)
-            if ranked[0]["n"] == 0:              # control escalation rule: untried only
-                action, reason = supervisor.decide(sdk, ranked, legal)
-                source = f"supervisor:{reason}"
-                escalations += 1
-            else:
-                action = ranked[0]["action"]
-                source = "flat_rank"
+                top = esc["top"][0]
+                action = top.action if hasattr(top, "action") else top["action"]
+                source = "reservoir_rank" if arm == "treatment" else "flat_rank"
 
         prev_room = game.room
         prev_regime = game.regime
         flipped = game.maybe_flip(t)          # deterministic hidden toggle
         if flipped and flip_step is None:
             flip_step = t
-        if isinstance(sdk, ReservoirSDK):
-            sdk.predict(action)  # memory read at decision time (for surprise)
+        sdk.predict(action)  # memory read at decision time (for surprise)
         nxt, reward = game.step(action)
 
         if isinstance(sdk, ReservoirSDK):
@@ -189,6 +236,7 @@ def run_arm(arm: str, seed: int, steps: int = 60, warmup: int = 9,
             sdk.update(prev_room, action, nxt, reward)
         else:
             sdk.remember(action, reward)
+            sdk.observe_error(action, reward)
 
         total_reward += reward
         oracle_reward += 1  # oracle always +1 (optimal action exists every step)
@@ -205,7 +253,7 @@ def run_arm(arm: str, seed: int, steps: int = 60, warmup: int = 9,
                       "reward": reward, "regime": prev_regime, "flipped": flipped,
                       "source": source})
 
-    diag = sdk.diagnostics() if isinstance(sdk, ReservoirSDK) else {"memory_size": sum(sdk.counts.values())}
+    diag = sdk.diagnostics()
     return {
         "arm": arm, "seed": seed, "steps": steps,
         "total_reward": total_reward, "oracle_reward": oracle_reward,

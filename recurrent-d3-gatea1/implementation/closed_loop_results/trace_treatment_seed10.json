@@ -2,22 +2,22 @@
   "arm": "treatment",
   "seed": 10,
   "steps": 60,
-  "total_reward": 22.0,
+  "total_reward": 16.0,
   "oracle_reward": 60.0,
-  "regret_vs_oracle": 38.0,
-  "optimal_post_flip": 27,
+  "regret_vs_oracle": 44.0,
+  "optimal_post_flip": 24,
   "post_flip_steps": 38,
-  "optimal_rate_post_flip": 0.7105263157894737,
-  "adaptation_latency": 9,
+  "optimal_rate_post_flip": 0.631578947368421,
+  "adaptation_latency": 5,
   "first_flip_step": 20,
   "escalations": 3,
   "diagnostics": {
     "state_norm": 8.0,
     "memory_size": 60,
     "surprise_streak": 0,
-    "last_prediction_error": 1.3106560281528346e-10,
-    "calls_total": 480,
-    "calls_fed_decision": 207
+    "last_prediction_error": 0.0,
+    "calls_total": 438,
+    "calls_fed_decision": 183
   },
   "trace": [
     {
@@ -263,68 +263,68 @@
     {
       "t": 24,
       "room": 3,
-      "action": "C",
-      "next_room": 3,
-      "reward": -1,
-      "regime": 1,
-      "flipped": false,
-      "source": "supervisor:explore_least_sampled:contradiction_streak"
-    },
-    {
-      "t": 25,
-      "room": 3,
-      "action": "A",
-      "next_room": 0,
-      "reward": -1,
-      "regime": 1,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
-      "t": 26,
-      "room": 0,
-      "action": "A",
-      "next_room": 1,
-      "reward": -1,
-      "regime": 1,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
-      "t": 27,
-      "room": 1,
       "action": "B",
       "next_room": 0,
       "reward": 1,
       "regime": 1,
       "flipped": false,
-      "source": "reservoir_rank"
+      "source": "option:explore-B:2"
     },
     {
-      "t": 28,
+      "t": 25,
       "room": 0,
       "action": "B",
       "next_room": 2,
       "reward": 1,
       "regime": 1,
       "flipped": false,
-      "source": "reservoir_rank"
+      "source": "option:explore-B:1"
+    },
+    {
+      "t": 26,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "supervisor:explore_least_sampled:contradiction_streak"
+    },
+    {
+      "t": 27,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "option:explore-C:2"
+    },
+    {
+      "t": 28,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 1,
+      "flipped": false,
+      "source": "option:explore-C:1"
     },
     {
       "t": 29,
       "room": 2,
-      "action": "B",
-      "next_room": 3,
-      "reward": 1,
+      "action": "A",
+      "next_room": 0,
+      "reward": -1,
       "regime": 1,
       "flipped": false,
       "source": "reservoir_rank"
     },
     {
       "t": 30,
-      "room": 3,
+      "room": 0,
       "action": "B",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -332,9 +332,9 @@
     },
     {
       "t": 31,
-      "room": 0,
+      "room": 2,
       "action": "B",
-      "next_room": 2,
+      "next_room": 3,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -342,9 +342,9 @@
     },
     {
       "t": 32,
-      "room": 2,
+      "room": 3,
       "action": "B",
-      "next_room": 3,
+      "next_room": 0,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -352,9 +352,9 @@
     },
     {
       "t": 33,
-      "room": 3,
+      "room": 0,
       "action": "B",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -362,9 +362,9 @@
     },
     {
       "t": 34,
-      "room": 0,
+      "room": 2,
       "action": "B",
-      "next_room": 2,
+      "next_room": 3,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -372,9 +372,9 @@
     },
     {
       "t": 35,
-      "room": 2,
+      "room": 3,
       "action": "B",
-      "next_room": 3,
+      "next_room": 0,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -382,9 +382,9 @@
     },
     {
       "t": 36,
-      "room": 3,
+      "room": 0,
       "action": "B",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -392,9 +392,9 @@
     },
     {
       "t": 37,
-      "room": 0,
+      "room": 2,
       "action": "B",
-      "next_room": 2,
+      "next_room": 3,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -402,9 +402,9 @@
     },
     {
       "t": 38,
-      "room": 2,
+      "room": 3,
       "action": "B",
-      "next_room": 3,
+      "next_room": 0,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -412,9 +412,9 @@
     },
     {
       "t": 39,
-      "room": 3,
+      "room": 0,
       "action": "B",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 1,
       "flipped": false,
@@ -422,9 +422,9 @@
     },
     {
       "t": 40,
-      "room": 0,
+      "room": 2,
       "action": "B",
-      "next_room": 2,
+      "next_room": 3,
       "reward": -1,
       "regime": 1,
       "flipped": true,
@@ -432,9 +432,9 @@
     },
     {
       "t": 41,
-      "room": 2,
+      "room": 3,
       "action": "B",
-      "next_room": 3,
+      "next_room": 0,
       "reward": -1,
       "regime": 0,
       "flipped": false,
@@ -442,26 +442,6 @@
     },
     {
       "t": 42,
-      "room": 3,
-      "action": "B",
-      "next_room": 0,
-      "reward": -1,
-      "regime": 0,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
-      "t": 43,
-      "room": 0,
-      "action": "C",
-      "next_room": 0,
-      "reward": -1,
-      "regime": 0,
-      "flipped": false,
-      "source": "supervisor:explore_least_sampled:contradiction_streak"
-    },
-    {
-      "t": 44,
       "room": 0,
       "action": "B",
       "next_room": 2,
@@ -471,7 +451,37 @@
       "source": "reservoir_rank"
     },
     {
+      "t": 43,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "supervisor:explore_least_sampled:contradiction_streak"
+    },
+    {
+      "t": 44,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "option:explore-C:2"
+    },
+    {
       "t": 45,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
+      "regime": 0,
+      "flipped": false,
+      "source": "option:explore-C:1"
+    },
+    {
+      "t": 46,
       "room": 2,
       "action": "B",
       "next_room": 3,
@@ -481,7 +491,7 @@
       "source": "reservoir_rank"
     },
     {
-      "t": 46,
+      "t": 47,
       "room": 3,
       "action": "B",
       "next_room": 0,
@@ -491,21 +501,11 @@
       "source": "reservoir_rank"
     },
     {
-      "t": 47,
-      "room": 0,
-      "action": "A",
-      "next_room": 1,
-      "reward": 1,
-      "regime": 0,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
       "t": 48,
-      "room": 1,
-      "action": "A",
+      "room": 0,
+      "action": "B",
       "next_room": 2,
-      "reward": 1,
+      "reward": -1,
       "regime": 0,
       "flipped": false,
       "source": "reservoir_rank"

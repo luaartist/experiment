@@ -25,23 +25,63 @@ def make_sdk(seed: int = 7) -> ReservoirSDK:
 
 
 class SdkCoreTests(unittest.TestCase):
-    def test_update_drives_state_and_rollback_restores_exactly(self):
+    def test_update_drives_state_and_rollback_restores_decision_complete_state(self):
         sdk = make_sdk()
         s0 = sdk.state.copy()
         for i in range(6):
             sdk.remember(0, "A", 1, 1.0)
             sdk.update(0, "A", 1, 1.0)
         self.assertFalse(np.array_equal(sdk.state, s0))          # state moved
+        sdk.predict("A")
+        sdk.observe_error("A", 1.0)
+        self.assertEqual(sdk.last_prediction_error, 0.0)
+        self.assertEqual(sdk.surprise_streak, 0)
+        pred_before = sdk.last_prediction["A"]
+
+        # Commit checkpoint
         cid = sdk.commit("probe", 3)
-        for i in range(4):                                        # keep drifting
+
+        # Drift state, memory, predictions, error, streak
+        for i in range(4):
             sdk.update(1, "B", 0, -1.0)
             sdk.remember(1, "B", 0, -1.0)
+        sdk.predict("B")
+        sdk.observe_error("B", 10.0)  # pred was -1.0, observed is 10.0, diff is 11.0
+        self.assertGreater(sdk.surprise_streak, 0)
+        self.assertEqual(sdk.last_prediction_error, 11.0)
         n_before = len(sdk.memory)
+
+        # Rollback
         info = sdk.rollback(cid)
         self.assertEqual(info["option"], "probe")                 # option metadata back
         self.assertEqual(len(sdk.memory), 6)                     # memory restored exactly
         self.assertEqual(n_before, 10)                           # and it HAD grown before rollback
         self.assertEqual(sdk.diagnostics()["memory_size"], 6)
+        self.assertEqual(sdk.surprise_streak, 0)                 # streak restored
+        self.assertEqual(sdk.last_prediction_error, 0.0)         # error restored
+        self.assertEqual(sdk.last_prediction["A"], pred_before)   # decision-relevant prediction restored
+
+        # Check subsequent error calculation does not leak post-checkpoint state
+        err = sdk.observe_error("A", 1.0)
+        self.assertEqual(err, 0.0)
+        self.assertEqual(sdk.surprise_streak, 0)
+
+    def test_similarity_nonnegative_weights_and_zero_sum_fallback(self):
+        sdk = make_sdk()
+        # Seed two memories for action A with opposite states
+        sdk.state = np.ones(64, dtype=np.float32)
+        opp_state_1 = -np.ones(64, dtype=np.float32)
+        opp_state_2 = -np.ones(64, dtype=np.float32)
+        from reservoir_sdk import Experience
+        sdk.memory.append(Experience(opp_state_1, "A", 0, 1.0))
+        sdk.memory.append(Experience(opp_state_2, "A", 1, 3.0))
+
+        # Cosine similarity will be negative (-1.0). Nonnegative mapping (sim+1)/2 yields 0.0 for both.
+        # Fallback ensures non-zero, normalized, stable weights.
+        p = sdk.predict("A")
+        self.assertTrue(np.isfinite(p.predicted_reward))
+        self.assertAlmostEqual(p.predicted_reward, 2.0)  # average of 1.0 and 3.0 under fallback uniform weights
+        self.assertGreater(p.confidence, 0.0)
 
     def test_surprise_streak_and_escalation_trigger(self):
         sdk = make_sdk()
@@ -109,13 +149,22 @@ class PairedExperimentTests(unittest.TestCase):
     def test_supervisor_only_acts_via_escalation(self):
         t = run_arm("treatment", 7, steps=60)
         sources = {s["source"].split(":")[0] for s in t["trace"]}
-        self.assertTrue(sources <= {"warmup", "reservoir_rank", "supervisor"})
+        self.assertTrue(sources <= {"warmup", "reservoir_rank", "supervisor", "option"})
         # every supervisor action traces to a logged escalation reason
         allowed = {"untried_top_action", "contradiction_streak"}
         for s in t["trace"]:
             if s["source"].startswith("supervisor"):
                 reason = s["source"].split("explore_least_sampled:")[1]
                 self.assertIn(reason, allowed)
+
+    def test_option_execution_step_bounds(self):
+        # Hold steps = 3 means supervisor action on step 0, then 2 option steps, totaling 3 steps
+        t = run_arm("treatment", 7, steps=60, hold_steps=3)
+        option_steps = [s for s in t["trace"] if s["source"].startswith("option:")]
+        self.assertGreater(len(option_steps), 0)
+        # Check option label format
+        for s in option_steps:
+            self.assertTrue(s["source"].startswith("option:explore-"))
 
 
 if __name__ == "__main__":

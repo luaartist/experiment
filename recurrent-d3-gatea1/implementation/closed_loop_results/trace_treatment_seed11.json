@@ -2,22 +2,22 @@
   "arm": "treatment",
   "seed": 11,
   "steps": 60,
-  "total_reward": 24.0,
+  "total_reward": 22.0,
   "oracle_reward": 60.0,
-  "regret_vs_oracle": 36.0,
-  "optimal_post_flip": 28,
+  "regret_vs_oracle": 38.0,
+  "optimal_post_flip": 27,
   "post_flip_steps": 38,
-  "optimal_rate_post_flip": 0.7368421052631579,
-  "adaptation_latency": 10,
+  "optimal_rate_post_flip": 0.7105263157894737,
+  "adaptation_latency": 5,
   "first_flip_step": 20,
   "escalations": 3,
   "diagnostics": {
-    "state_norm": 7.999999523162842,
+    "state_norm": 8.0,
     "memory_size": 60,
     "surprise_streak": 0,
-    "last_prediction_error": 1.2906964386161235e-10,
-    "calls_total": 480,
-    "calls_fed_decision": 207
+    "last_prediction_error": 0.0,
+    "calls_total": 438,
+    "calls_fed_decision": 183
   },
   "trace": [
     {
@@ -263,59 +263,59 @@
     {
       "t": 24,
       "room": 3,
+      "action": "B",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "option:explore-B:2"
+    },
+    {
+      "t": 25,
+      "room": 0,
+      "action": "B",
+      "next_room": 2,
+      "reward": 1,
+      "regime": 1,
+      "flipped": false,
+      "source": "option:explore-B:1"
+    },
+    {
+      "t": 26,
+      "room": 2,
       "action": "C",
-      "next_room": 3,
+      "next_room": 2,
       "reward": -1,
       "regime": 1,
       "flipped": false,
       "source": "supervisor:explore_least_sampled:contradiction_streak"
     },
     {
-      "t": 25,
-      "room": 3,
-      "action": "A",
-      "next_room": 0,
-      "reward": -1,
-      "regime": 1,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
-      "t": 26,
-      "room": 0,
-      "action": "A",
-      "next_room": 1,
-      "reward": -1,
-      "regime": 1,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
       "t": 27,
-      "room": 1,
-      "action": "A",
+      "room": 2,
+      "action": "C",
       "next_room": 2,
       "reward": -1,
       "regime": 1,
       "flipped": false,
-      "source": "reservoir_rank"
+      "source": "option:explore-C:2"
     },
     {
       "t": 28,
       "room": 2,
-      "action": "B",
-      "next_room": 3,
-      "reward": 1,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
       "regime": 1,
       "flipped": false,
-      "source": "reservoir_rank"
+      "source": "option:explore-C:1"
     },
     {
       "t": 29,
-      "room": 3,
-      "action": "B",
+      "room": 2,
+      "action": "A",
       "next_room": 0,
-      "reward": 1,
+      "reward": -1,
       "regime": 1,
       "flipped": false,
       "source": "reservoir_rank"
@@ -463,28 +463,28 @@
     {
       "t": 44,
       "room": 2,
-      "action": "B",
-      "next_room": 3,
+      "action": "C",
+      "next_room": 2,
       "reward": -1,
       "regime": 0,
       "flipped": false,
-      "source": "reservoir_rank"
+      "source": "option:explore-C:2"
     },
     {
       "t": 45,
-      "room": 3,
-      "action": "A",
-      "next_room": 0,
-      "reward": 1,
+      "room": 2,
+      "action": "C",
+      "next_room": 2,
+      "reward": -1,
       "regime": 0,
       "flipped": false,
-      "source": "reservoir_rank"
+      "source": "option:explore-C:1"
     },
     {
       "t": 46,
-      "room": 0,
+      "room": 2,
       "action": "A",
-      "next_room": 1,
+      "next_room": 0,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -492,9 +492,9 @@
     },
     {
       "t": 47,
-      "room": 1,
+      "room": 0,
       "action": "A",
-      "next_room": 2,
+      "next_room": 1,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -502,9 +502,9 @@
     },
     {
       "t": 48,
-      "room": 2,
+      "room": 1,
       "action": "A",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -512,9 +512,9 @@
     },
     {
       "t": 49,
-      "room": 0,
+      "room": 2,
       "action": "A",
-      "next_room": 1,
+      "next_room": 0,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -522,9 +522,9 @@
     },
     {
       "t": 50,
-      "room": 1,
+      "room": 0,
       "action": "A",
-      "next_room": 2,
+      "next_room": 1,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -532,9 +532,9 @@
     },
     {
       "t": 51,
-      "room": 2,
+      "room": 1,
       "action": "A",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -542,9 +542,9 @@
     },
     {
       "t": 52,
-      "room": 0,
+      "room": 2,
       "action": "A",
-      "next_room": 1,
+      "next_room": 0,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -552,9 +552,9 @@
     },
     {
       "t": 53,
-      "room": 1,
+      "room": 0,
       "action": "A",
-      "next_room": 2,
+      "next_room": 1,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -562,9 +562,9 @@
     },
     {
       "t": 54,
-      "room": 2,
+      "room": 1,
       "action": "A",
-      "next_room": 0,
+      "next_room": 2,
       "reward": 1,
       "regime": 0,
       "flipped": false,
@@ -572,26 +572,6 @@
     },
     {
       "t": 55,
-      "room": 0,
-      "action": "A",
-      "next_room": 1,
-      "reward": 1,
-      "regime": 0,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
-      "t": 56,
-      "room": 1,
-      "action": "A",
-      "next_room": 2,
-      "reward": 1,
-      "regime": 0,
-      "flipped": false,
-      "source": "reservoir_rank"
-    },
-    {
-      "t": 57,
       "room": 2,
       "action": "A",
       "next_room": 0,
@@ -601,7 +581,7 @@
       "source": "reservoir_rank"
     },
     {
-      "t": 58,
+      "t": 56,
       "room": 0,
       "action": "A",
       "next_room": 1,
@@ -611,10 +591,30 @@
       "source": "reservoir_rank"
     },
     {
-      "t": 59,
+      "t": 57,
       "room": 1,
       "action": "A",
       "next_room": 2,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 58,
+      "room": 2,
+      "action": "A",
+      "next_room": 0,
+      "reward": 1,
+      "regime": 0,
+      "flipped": false,
+      "source": "reservoir_rank"
+    },
+    {
+      "t": 59,
+      "room": 0,
+      "action": "A",
+      "next_room": 1,
       "reward": 1,
       "regime": 0,
       "flipped": false,

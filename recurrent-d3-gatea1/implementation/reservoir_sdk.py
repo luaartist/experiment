@@ -110,8 +110,13 @@ class ReservoirSDK:
             states = np.stack([m.state for m in same])
             sims = self._similarity(self.state, states)
             top = np.argsort(-sims)[: self.k]
-            w = sims[top]
-            w = w / (w.sum() + 1e-9)
+            # Convert cosine similarities in [-1, 1] to non-negative weights in [0, 1]
+            raw_w = np.maximum(0.0, (sims[top] + 1.0) / 2.0)
+            w_sum = raw_w.sum()
+            if w_sum <= 1e-12 or not np.isfinite(w_sum):
+                w = np.ones_like(raw_w) / max(1, len(raw_w))
+            else:
+                w = raw_w / w_sum
             rewards = np.asarray([same[i].reward for i in top], dtype=np.float64)
             rooms = np.asarray([same[i].next_room for i in top])
             pred_r = float((w * rewards).sum())
@@ -169,23 +174,35 @@ class ReservoirSDK:
         return out
 
     def commit(self, option_name: str, hold_steps: int) -> str:
-        """Checkpoint state+memory and hold an option (initiation/policy/termination)."""
+        """Checkpoint state+memory and hold an option (initiation/policy/termination).
+        Captures all decision-relevant state for decision-complete rollback."""
         self._ckpt_counter += 1
         cid = f"ckpt-{self._ckpt_counter}"
-        self._checkpoints[cid] = {"state": self.state.copy(), "memory": list(self.memory),
-                                  "option": option_name, "hold_steps": int(hold_steps),
-                                  "surprise_streak": self.surprise_streak}
+        self._checkpoints[cid] = {
+            "state": self.state.copy(),
+            "memory": list(self.memory),
+            "option": option_name,
+            "hold_steps": int(hold_steps),
+            "surprise_streak": self.surprise_streak,
+            "last_prediction": dict(self.last_prediction),
+            "last_prediction_error": self.last_prediction_error,
+        }
         self.calls.append(SdkCall("commit", {"option": option_name, "hold": hold_steps},
                                   {"checkpoint_id": cid}, fed_decision=True))
         return cid
 
     def rollback(self, checkpoint_id: str) -> dict:
+        """Decision-complete rollback: restores state, experience memory, surprise streak,
+        last_prediction dict, and last_prediction_error so subsequent decisions and error
+        calculations do not leak information from steps after the checkpoint."""
         ck = self._checkpoints.get(checkpoint_id)
         if ck is None:
             raise KeyError(f"unknown checkpoint {checkpoint_id}")
         self.state = ck["state"].copy()
         self.memory = list(ck["memory"])
         self.surprise_streak = ck["surprise_streak"]
+        self.last_prediction = dict(ck.get("last_prediction", {}))
+        self.last_prediction_error = ck.get("last_prediction_error", None)
         self.calls.append(SdkCall("rollback", {"checkpoint_id": checkpoint_id},
                                   {"restored": True}, fed_decision=True))
         return {"restored": checkpoint_id, "option": ck["option"], "hold_steps": ck["hold_steps"]}
