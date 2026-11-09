@@ -1,7 +1,7 @@
 {
 	"engine":"Wolfram Language Kernel",
 	"wolfram_version":"14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)",
-	"pillar_1_symbolic_recurrence_and_cad_corridor":{
+	"pillar_1_symbolic_recurrence_and_non_orthogonal_pole_scaling":{
 		"rsolve_closed_form_xt":"(g*(-1 + (1 + (-1 + beta)*lam)^t)*u0)\/(-1 + beta)",
 		"symbolic_pole_expression":"1 + (-1 + beta)*lam",
 		"exact_rational_pole_at_corridor":"23\/25",
@@ -9,65 +9,131 @@
 		"universal_asymptotic_stability_forall_beta_lam_in_0_1":true,
 		"cad_corridor_condition_p_ge_9_10":"(Inequality[0, Less, beta, Less, 9\/10] && Inequality[0, Less, lam, LessEqual, -(-10 + 10*beta)^(-1)]) || (Inequality[9\/10, LessEqual, beta, Less, 1] && Inequality[0, Less, lam, Less, 1])",
 		"unconditional_rmsnorm_pole_inflation_forall_s":false,
-		"exact_rmsnorm_pole_inflation_bifurcation_theorem_proved":true,
-		"bifurcation_boundary_formula":"p < p_eff < 1  <==>  0 < s < r0 * Sqrt[1 - p^2]"
+		"orthogonal_expected_norm_conditional_pole_scaling_theorem_proved":true,
+		"orthogonal_bifurcation_boundary_formula":"p < p_eff(rho=0) < 1  <==>  0 < s < r0 * Sqrt[1 - p^2]",
+		"generalized_non_orthogonal_cross_term_formula":"p_eff(p, r0, s, rho, eps1, eps2) = (p * r0) \/ (Sqrt[p^2*r0^2 + 2*p*r0*s*rho + s^2 + eps1] + eps2)",
+		"naive_non_orthogonal_lower_bound_holds":false,
+		"generalized_non_orthogonal_bifurcation_theorem_proved":true,
+		"generalized_non_orthogonal_bifurcation_boundary":"0 < 2*p*r0*s*rho + s^2 < (1 - p^2) * r0^2",
+		"high_dim_concentration_std_rho_in_R729":"1\/27",
+		"p_eff_at_carrier_1A_rho_minus_1_over_27":"0.998769524728102857071818370436",
+		"p_eff_at_carrier_1A_rho_zero":"0.995136939640418481177354929034",
+		"p_eff_at_carrier_1A_rho_plus_1_over_27":"0.991543704198962850445459213249",
+		"universal_all_trajectory_rms_bound_lt_r0_proved_job1001":true
 	},
-	"pillar_2_certified_rational_counterexample_isotropic_vs_shift":{
-		"theorem":"For any isotropic scalar-pole carrier A = p*I, lag subspaces are collinear; FindInstance constructs exact rational trajectories with opposite lag-1 signs (u_{t-1}^A = +1 vs u_{t-1}^B = -1) and identical current input (u_t^A = u_t^B = +1) that yield 100% identical isotropic carrier state x_t^A == x_t^B, whereas the Shift-Mixed carrier separates them and recovers u_{t-1} with exact rational error 0.",
-		"find_instance_rational_witness":"{uA2 -> 0, uA1 -> 1, uA0 -> 1, uB2 -> 50\/23, uB1 -> -1, uB0 -> 1}",
-		"isotropic_state_A":"{72\/625, 0, 0, 0, 0, 0}",
-		"isotropic_state_B":"{72\/625, 0, 0, 0, 0, 0}",
-		"isotropic_l2_distance":"0",
-		"shift_mixed_state_A":"{3\/50, 0, 69\/1250, 0, 0, 0}",
-		"shift_mixed_state_B":"{3\/50, 0, -69\/1250, 0, 69\/625, 0}",
-		"shift_mixed_l2_distance":"(69*Sqrt[2])\/625",
-		"exact_rational_readout_recovered_lag1_A":1,
-		"exact_rational_readout_recovered_lag1_B":-1
+	"pillar_2_linear_and_nonlinear_729d_collision_witnesses":{
+		"preserved_counterexample_tanh_subspace_escape_diff_exact":"-2*Tanh[1] + Tanh[2]",
+		"preserved_counterexample_tanh_subspace_escape_diff_numeric":"-0.559160731835712892292502841109",
+		"preserved_counterexample_tanh_subspace_invariance_disproved":true,
+		"exact_production_drive_derivative_strictly_positive_proved":true,
+		"tier3_exact_symbolic_antipodal_prestep_residual":0,
+		"tier3_exact_symbolic_antipodal_sphere_norm_sq":"r0Sym^2",
+		"tier3_exact_symbolic_radial_unregularized_collision_residual":0,
+		"linear_rational_witness_findinstance":"{uA2 -> 0, uA1 -> 1, uA0 -> 1, uB2 -> 50\/23, uB1 -> -1, uB0 -> 1}",
+		"linear_isotropic_state_A":"{72\/625, 0, 0, 0, 0, 0}",
+		"linear_isotropic_state_B":"{72\/625, 0, 0, 0, 0, 0}",
+		"linear_isotropic_l2_distance":"0",
+		"linear_shift_mixed_l2_distance":"(69*Sqrt[2])\/625",
+		"linear_exact_rational_readout_recovered_lag1_A":1,
+		"linear_exact_rational_readout_recovered_lag1_B":-1,
+		"nonlinear_729d_rmsnorm_pre_state_A_rms_error":"     -48\n0. 10",
+		"nonlinear_729d_rmsnorm_pre_state_B_rms_error":"     -48\n0. 10",
+		"nonlinear_729d_rmsnorm_isotropic_collision_l2_distance_50digits":"0",
+		"nonlinear_729d_rmsnorm_shift_mixed_separation_l2_distance_50digits":"27.666000026659156364029361206924932692786593"
 	},
-	"pillar_3_symbolic_kalman_controllability_and_observability":{
+	"pillar_3_kalman_controllability_729d_and_stationary_lag_r2":{
 		"isotropic_6d_controllability_rank":2,
 		"shift_mixed_6d_controllability_rank":6,
 		"shift_mixed_6d_observability_rank":6,
-		"shift_mixed_reachability_determinant":"psym^6",
+		"shift_mixed_6d_reachability_determinant":"psym^6",
 		"exact_symbolic_left_inverse_readout":"{{1, 0, 0, 0, 0, 0}, {0, 1, 0, 0, 0, 0}, {0, 0, psym^(-1), 0, 0, 0}, {0, 0, 0, psym^(-1), 0, 0}, {0, 0, 0, 0, psym^(-2), 0}, {0, 0, 0, 0, 0, psym^(-2)}}",
-		"symbolic_left_inverse_identity_error":0
+		"symbolic_left_inverse_identity_error":0,
+		"isotropic_729d_controllability_ranks_k_1_to_6":[
+			4,
+			4,
+			4,
+			4,
+			4,
+			4
+		],
+		"shift_mixed_729d_controllability_ranks_k_1_to_6":[
+			4,
+			8,
+			12,
+			16,
+			20,
+			24
+		],
+		"stationary_linear_lag_k_r2_state_only_formula":"-(pStat^(2*kLag)*(-1 + pStat^2))",
+		"stationary_linear_lag_k_r2_state_plus_input_formula":"-(pStat^(-2 + 2*kLag)*(-1 + pStat^2))",
+		"stationary_linear_lag_1_r2_state_only_at_p_23_25_exact":"50784\/390625",
+		"stationary_linear_lag_1_r2_state_only_at_p_23_25_numeric":0.1300070400000000,
+		"stationary_linear_lag_1_r2_state_plus_input_at_p_23_25_exact":"96\/625",
+		"stationary_linear_lag_1_r2_state_plus_input_at_p_23_25_numeric":0.1536000000000000,
+		"rmsnorm_inflated_pole_lag_1_r2_state_only":0.0096083334125502881041,
+		"rmsnorm_inflated_pole_lag_1_r2_state_plus_input":0.0097024713631021045141
 	},
-	"pillar_4_checklist_11_8c_symbolic_periodic_orbit_separation":{
+	"pillar_4_checklist_11_8c_phase_matched_and_pooled_margin_separation":{
 		"stream_A_periodic_orbit_symbolic":"{(1 + p)^(-1), -(1 + p)^(-1), (1 + p)^(-1), -(1 + p)^(-1)}",
 		"stream_B_periodic_orbit_symbolic":"{(1 + p)\/(1 + p^2), (-1 + p)\/(1 + p^2), -((1 + p)\/(1 + p^2)), (1 - p)\/(1 + p^2)}",
 		"symbolic_state_difference_xA_minus_xB":"{(-2*p)\/((1 + p)*(1 + p^2)), (-2*p^2)\/((1 + p)*(1 + p^2)), (2*(1 + p + p^2))\/((1 + p)*(1 + p^2)), -2\/((1 + p)*(1 + p^2))}",
 		"coincidence_step_0_difference_formula":"(-2*p)\/((1 + p)*(1 + p^2))",
 		"coincidence_step_1_difference_formula":"(-2*p^2)\/((1 + p)*(1 + p^2))",
-		"universal_same_sign_separation_forall_p_in_0_1_proved":true,
+		"phase_matched_negative_ordering_forall_p_in_0_1_proved":true,
+		"single_coord_pooled_intervals_overlap_proved":true,
+		"certified_4cycle_pooled_readout_vector":"{-1, -1, 2, 2}",
+		"pooled_score_A0_symbolic":"-1",
+		"pooled_score_A1_symbolic":"-1",
+		"pooled_score_B0_symbolic":"-((1 - 3*p + p^2)\/(1 + p^2))",
+		"pooled_score_B1_symbolic":"(-1 + 2*p^2)\/(1 + p^2)",
+		"pooled_common_margin_formula_forall_p_in_0_1":"(3*p^2)\/(1 + p^2)",
+		"exact_rational_pooled_margin_at_p_23_25":"1587\/1154",
+		"universal_pooled_phase_common_margin_proved":true,
 		"exact_rational_separation_at_p_23_25_step0":"-14375\/27696",
 		"exact_rational_separation_at_p_23_25_step1":"-13225\/27696",
-		"numeric_separation_at_p_092_step0":-0.51902801848642403235,
-		"numeric_separation_at_p_092_step1":-0.47750577700751010976
+		"preserved_disproof_gcd_729_4":1,
+		"preserved_disproof_polynomial_gcd_z729_minus_1_z4_minus_1":"-1 + zSym",
+		"preserved_disproof_fixed_subspace_dim_P729_pow_4":1,
+		"preserved_disproof_autonomous_729_intertwining_possible":false,
+		"forced_4periodic_729d_orbit_recurrence_residual_A":"0",
+		"forced_4periodic_729d_orbit_recurrence_residual_B":"0",
+		"forced_4periodic_729d_coincidence_scores_A0_A1_B0_B1":"{0.3333103420794188912603216264390113428`20., 0.34990793225132099342043005551285215364`20., 1.32846020802746326486402949036799087223`20., 1.83018944474217016699955119571116759938`20.}",
+		"forced_4periodic_729d_pooled_margin_symbolic_formula":"p^2 * (1 + p) \/ (1 - p^2916)",
+		"forced_4periodic_729d_pooled_margin_numeric":0.9951498659480444,
+		"period_compatible_728_plus_1_intertwining_rank":4,
+		"period_compatible_728_plus_1_intertwining_residual":0
 	},
-	"pillar_5_delayed_temporal_xor_impossibility_and_bilinear_witness":{
-		"exists_linear_readout_over_reals_resolve":false,
-		"certified_bilinear_integer_readout_findinstance":"{w0 -> -1, w1 -> 2, w2 -> 2, w12 -> -4}"
+	"pillar_5_temporal_xor_odd_inseparability_and_biased_internal_xor":{
+		"exists_linear_readout_on_raw_booleans_resolve":false,
+		"certified_bilinear_integer_readout_findinstance":"{w0 -> -1, w1 -> 2, w2 -> 2, w12 -> -4}",
+		"odd_activation_tanh_xor_walsh_coefficient_symbolic":0,
+		"biased_activation_tanh_xor_walsh_coefficient_symbolic":"(Tanh[aSym - bSym - theta0] - Tanh[aSym + bSym - theta0] - Tanh[aSym - bSym + theta0] + Tanh[aSym + bSym + theta0])\/4",
+		"biased_activation_xor_walsh_coefficient_at_unit_params":-0.32243192854514105326
 	},
-	"pillar_6_symplectic_velocity_verlet_jacobian_and_energy_identity":{
-		"symbolic_jacobian_determinant":"(dt*gamma - 2*m)^2\/(4*m^2)",
+	"pillar_6_augmented_3state_verlet_jacobian_and_3part_energy_ledger":{
+		"augmented_3x3_jacobian_determinant":0,
+		"augmented_3x3_characteristic_polynomial":"-((lamEig*(-(dt*gamma) + dt*gamma*lamEig + dt^2*keff*lamEig + m - 2*lamEig*m + lamEig^2*m))\/m)",
+		"exact_invariant_manifold_f_t_formula":"(2*(gamma*pMom + keff*m*q - m*uCurr))\/(dt*gamma - 2*m)",
+		"true_reduced_2x2_jacobian_det_on_invariant_manifold":"-((dt*gamma - m)\/m)",
+		"true_reduced_2x2_jacobian_det_at_benchmark_params":"79\/80",
+		"naive_unreduced_2x2_jacobian_det_for_comparison":"(dt*gamma - 2*m)^2\/(4*m^2)",
 		"undamped_hamiltonian_jacobian_det_gamma_0":1,
-		"damped_jacobian_det_at_benchmark_params":"25281\/25600",
-		"exact_shadow_work_energy_residual_formula":"shadowPotentialCorrection",
-		"exact_midpoint_first_law_algebraic_residual":0
+		"explicit_shadow_potential_correction_formula":"(dt^2*keff*(4*dt*gamma*p0^2 + 4*dt^2*keff*p0^2 - 4*dt^2*gamma*keff*p0*q0 - 4*dt^3*keff^2*p0*q0 + 4*gamma*m*p0*q0 + 8*dt*keff*m*p0*q0 + dt^3*gamma*keff^2*q0^2 + dt^4*keff^3*q0^2 - 2*dt*gamma*keff*m*q0^2 - 4*dt^2*keff^2*m*q0^2 + 4*dt^2*gamma*p0*u0 + 4*dt^3*keff*p0*u0 - 2*dt^3*gamma*keff*q0*u0 - 2*dt^4*keff^2*q0*u0 + 2*dt*gamma*m*q0*u0 + 4*dt^2*keff*m*q0*u0 + 4*m^2*q0*u0 + dt^3*gamma*u0^2 + dt^4*keff*u0^2 - 4*dt*m*p0*u1 + 2*dt^2*keff*m*q0*u1 - 4*m^2*q0*u1 - 2*dt^2*m*u0*u1 - 4*dt^2*gamma^2*p0*vPrevHalf - 4*dt^3*gamma*keff*p0*vPrevHalf + 2*dt^3*gamma^2*keff*q0*vPrevHalf + 2*dt^4*gamma*keff^2*q0*vPrevHalf - 2*dt*gamma^2*m*q0*vPrevHalf - 4*dt^2*gamma*keff*m*q0*vPrevHalf - 4*gamma*m^2*q0*vPrevHalf - 2*dt^3*gamma^2*u0*vPrevHalf - 2*dt^4*gamma*keff*u0*vPrevHalf + 2*dt^2*gamma*m*u1*vPrevHalf + dt^3*gamma^3*vPrevHalf^2 + dt^4*gamma^2*keff*vPrevHalf^2))\/(32*m^3)",
+		"independent_three_part_first_law_algebraic_residual":0
 	},
-	"pillar_7_exact_combinatorics_and_50digit_binaural_null":{
+	"pillar_7_exact_combinatorics_and_finite_n_729_spherical_marginal":{
 		"tesseract_4x4x4x4_total_cells":256,
 		"tesseract_4x4x4x4_hidden_interior_2x2x2x2":16,
 		"tesseract_4x4x4x4_visible_boundary_cells_4pow4_minus_2pow4":240,
 		"e8_root_count_112_plus_128":240,
 		"euler_totient_phi_729":486,
-		"exact_symbolic_binaural_coherent_probability":"Erfc[(5*Sqrt[2])\/47]^2\/2",
-		"exact_symbolic_binaural_cancel_probability":"Erf[(5*Sqrt[2])\/47]^2 + Erfc[(5*Sqrt[2])\/47]^2\/2",
-		"expected_binaural_coherent_modes_50digits":"252.01824448690112202938246475714128374854305969568",
-		"std_binaural_coherent_modes_50digits":"12.841126097300216056145895038811610043016002979821",
-		"expected_binaural_cancelled_modes_50digits":"272.71385654216633953009530673893175995376257376673",
-		"z_score_of_240_coherent_modes_50digits":"-0.93591826727937039261245660328934482897789379993031",
-		"analytical_100step_verlet_sigma_q_bulk_50digits":"0.222060660655527558119076015975857282075636927181",
-		"analytical_100step_verlet_sigma_q_active_50digits":"2.22060660655527558119076015975857282075636927181"
+		"exact_finite_n_729_spherical_p_zero_symbolic":"BetaRegularized[100\/1610361, 1\/2, 364]",
+		"exact_finite_n_729_spherical_coherent_prob_symbolic":"(1 - BetaRegularized[100\/1610361, 1\/2, 364])^2\/2",
+		"exact_finite_n_729_spherical_expected_coherent_modes_50digits":"252.12023820794521566724592752634200756237701943802",
+		"exact_finite_n_729_spherical_expected_cancelled_modes_50digits":"272.77454068454134420866756089091070602015825888661",
+		"asymptotic_gaussian_expected_coherent_modes_50digits":"252.01824448690112202938246475714128374854305969568",
+		"asymptotic_gaussian_std_coherent_modes_50digits":"12.841126097300216056145895038811610043016002979821",
+		"finite_n_729_vs_gaussian_difference_modes_50digits":"0.10199372104409363786346276920072381383395974235",
+		"z_score_of_240_coherent_modes_50digits":"-0.935918267279370392612456603289344828977893799930"
 	}
 }
