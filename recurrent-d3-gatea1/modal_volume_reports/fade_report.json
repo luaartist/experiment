@@ -1,0 +1,119 @@
+{
+  "best_row": null,
+  "claim": "one split, single seed, small n: these are observed numbers on this run, not a benchmark. A zero or negative gain is a valid result and is reported as such. No fade method is preferred by construction.",
+  "events": 800,
+  "fades_beating_raw": 0,
+  "methods": [
+    {
+      "balanced_accuracy": null,
+      "coefficient": null,
+      "columns": 5,
+      "gain_vs_raw": null,
+      "half_life_steps": null,
+      "is_gain_positive": null,
+      "method": "raw",
+      "retention": 1.0,
+      "self_correlation_lag1": 0.938901,
+      "state_digest": "43e016b469cff00e1f35fe6652c90199031d5a260a971c63b59bc969767b71e5"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.1,
+      "columns": 64,
+      "gain_vs_raw": null,
+      "half_life_steps": 6.5788,
+      "is_gain_positive": null,
+      "method": "reservoir",
+      "retention": 0.9,
+      "self_correlation_lag1": 0.99973,
+      "state_digest": "9d3e6bde6c53ae5d43961e6e22f743a86536217bbccaec240bfc3669dec40a27"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.35,
+      "columns": 64,
+      "gain_vs_raw": null,
+      "half_life_steps": 1.609,
+      "is_gain_positive": null,
+      "method": "reservoir",
+      "retention": 0.65,
+      "self_correlation_lag1": 0.996032,
+      "state_digest": "39473774d517467ba241182f58cae711e967a4b3ea141a659266a65602de1810"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.6,
+      "columns": 64,
+      "gain_vs_raw": null,
+      "half_life_steps": 0.7565,
+      "is_gain_positive": null,
+      "method": "reservoir",
+      "retention": 0.4,
+      "self_correlation_lag1": 0.980628,
+      "state_digest": "dd6e4ec0739536e50b3f9323a2dc7bdab0014836177cb95805326ad71ab97544"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.85,
+      "columns": 64,
+      "gain_vs_raw": null,
+      "half_life_steps": 0.3654,
+      "is_gain_positive": null,
+      "method": "reservoir",
+      "retention": 0.15,
+      "self_correlation_lag1": 0.905118,
+      "state_digest": "e03528214bf184fb8fa24aaef5a88ea0a8585903b6e1dcba62b814ae372a68df"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.1,
+      "columns": 5,
+      "gain_vs_raw": null,
+      "half_life_steps": 0.301,
+      "is_gain_positive": null,
+      "method": "exponential_lane",
+      "retention": 0.1,
+      "self_correlation_lag1": 0.952158,
+      "state_digest": "c7636c6a787a15dba26ebfff00d27791469231f3bc12f37c68f32c9a9f672699"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.35,
+      "columns": 5,
+      "gain_vs_raw": null,
+      "half_life_steps": 0.6603,
+      "is_gain_positive": null,
+      "method": "exponential_lane",
+      "retention": 0.35,
+      "self_correlation_lag1": 0.9733,
+      "state_digest": "6762b0a6ca4ad1e978eb17d8f437eaff2409b424a7f5de28b78758609d60597b"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.6,
+      "columns": 5,
+      "gain_vs_raw": null,
+      "half_life_steps": 1.3569,
+      "is_gain_positive": null,
+      "method": "exponential_lane",
+      "retention": 0.6,
+      "self_correlation_lag1": 0.985857,
+      "state_digest": "3e6b49c66f8f64352a9d31ce3a52d27a5c615af8e7d83ab6dd87b69f25934530"
+    },
+    {
+      "balanced_accuracy": null,
+      "coefficient": 0.85,
+      "columns": 5,
+      "gain_vs_raw": null,
+      "half_life_steps": 4.265,
+      "is_gain_positive": null,
+      "method": "exponential_lane",
+      "retention": 0.85,
+      "self_correlation_lag1": 0.995991,
+      "state_digest": "f0a3d8481efae71450a09177051063fcffadd2366e4af02291da5c7c5d009fe5"
+    }
+  ],
+  "positive_labels": 0,
+  "raw_balanced_accuracy": null,
+  "status": "completed"
+}

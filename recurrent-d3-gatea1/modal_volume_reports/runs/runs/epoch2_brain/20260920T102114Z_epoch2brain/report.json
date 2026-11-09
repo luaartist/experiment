@@ -1,0 +1,465 @@
+{
+  "epoch2_keys": 290,
+  "epoch2_ckpt": "/weights/epoch2/quantum_epoch2_master.pt",
+  "epoch2_ckpt_sha": "86a5919c2e3d",
+  "encoder_mode": "epoch2_20block_real",
+  "coord_adapter": "documented_1536_to_729",
+  "arm_blocks": 20,
+  "arm_hidden": 1536,
+  "mesh_keys": 13248,
+  "mesh_hidden": 512,
+  "mesh_weight_key": "IDENTITY_FALLBACK",
+  "mesh_w_op_norm": 1.0,
+  "run_id": "20260920T102114Z_epoch2brain",
+  "gpu": "cpu",
+  "torch": "2.4.1+cu121",
+  "reservoir_config": {
+    "CARRY_BETA": 0.65,
+    "INPUT_GAIN": 0.6,
+    "LEAK_LAMBDA": 0.35,
+    "NORM_MODE": "rms_only",
+    "NUM_STEPS": 20
+  },
+  "steps": [
+    {
+      "tau": 0,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.171382427215576
+      }
+    },
+    {
+      "tau": 1,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.173121452331543
+      }
+    },
+    {
+      "tau": 2,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.172861099243164
+      }
+    },
+    {
+      "tau": 3,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.174484729766846
+      }
+    },
+    {
+      "tau": 4,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.174011707305908
+      }
+    },
+    {
+      "tau": 5,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.175532341003418
+      }
+    },
+    {
+      "tau": 6,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.174888610839844
+      }
+    },
+    {
+      "tau": 7,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.176324844360352
+      }
+    },
+    {
+      "tau": 8,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.175549030303955
+      }
+    },
+    {
+      "tau": 9,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.176919937133789
+      }
+    },
+    {
+      "tau": 10,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.176043510437012
+      }
+    },
+    {
+      "tau": 11,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.17736291885376
+      }
+    },
+    {
+      "tau": 12,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.1764116287231445
+      }
+    },
+    {
+      "tau": 13,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.177691459655762
+      }
+    },
+    {
+      "tau": 14,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.176684379577637
+      }
+    },
+    {
+      "tau": 15,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.177934169769287
+      }
+    },
+    {
+      "tau": 16,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.17688512802124
+      }
+    },
+    {
+      "tau": 17,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.178112983703613
+      }
+    },
+    {
+      "tau": 18,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.177032947540283
+      }
+    },
+    {
+      "tau": 19,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.178245544433594
+      }
+    },
+    {
+      "tau": 0,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.171382427215576
+      }
+    },
+    {
+      "tau": 1,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.173121452331543
+      }
+    },
+    {
+      "tau": 2,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.170794486999512
+      }
+    },
+    {
+      "tau": 3,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.16791296005249
+      }
+    },
+    {
+      "tau": 4,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.168346881866455
+      }
+    },
+    {
+      "tau": 5,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.170736312866211
+      }
+    },
+    {
+      "tau": 6,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.168948173522949
+      }
+    },
+    {
+      "tau": 7,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.166507244110107
+      }
+    },
+    {
+      "tau": 8,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.167049407958984
+      }
+    },
+    {
+      "tau": 9,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.169702529907227
+      }
+    },
+    {
+      "tau": 10,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.168137550354004
+      }
+    },
+    {
+      "tau": 11,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.165886402130127
+      }
+    },
+    {
+      "tau": 12,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.166450023651123
+      }
+    },
+    {
+      "tau": 13,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.16921854019165
+      }
+    },
+    {
+      "tau": 14,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.167755126953125
+      }
+    },
+    {
+      "tau": 15,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 5.165591716766357
+      }
+    },
+    {
+      "tau": 16,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.1661577224731445
+      }
+    },
+    {
+      "tau": 17,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.168980598449707
+      }
+    },
+    {
+      "tau": 18,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.167564868927002
+      }
+    },
+    {
+      "tau": 19,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 5.165444850921631
+      }
+    }
+  ],
+  "gate_a1": {
+    "all_finite": true,
+    "all_rms_in_range": true,
+    "all_entropy_below_threshold": true
+  },
+  "gate_a1_status": "GATE_A1_NUMERICAL_STABILITY_PASS",
+  "b1": {
+    "separation_by_step": [
+      0.0,
+      0.0,
+      7.7e-05,
+      0.000115,
+      8.4e-05,
+      6.1e-05,
+      0.000206,
+      0.000271,
+      0.000198,
+      0.000145,
+      0.000312,
+      0.000381,
+      0.000279,
+      0.000204,
+      0.000379,
+      0.000448,
+      0.000328,
+      0.00024,
+      0.000418,
+      0.000486
+    ],
+    "final_separation": 0.000486,
+    "mean_separation": 0.00023160000000000005
+  },
+  "fading_memory_diagnostics": {
+    "lag1_cosine_mean": 0.6510178446769714,
+    "memory_capacity_lag_1": 0.6510178446769714,
+    "memory_capacity_lag_2": 0.9927965998649597,
+    "memory_capacity_lag_3": 0.5473459362983704,
+    "memory_capacity_lag_4": 0.966877281665802
+  },
+  "elapsed_s": 30.3002
+}

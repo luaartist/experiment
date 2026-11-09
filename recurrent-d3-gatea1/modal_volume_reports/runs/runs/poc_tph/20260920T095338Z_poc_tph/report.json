@@ -1,0 +1,225 @@
+{
+  "tph_hidden": 1536,
+  "tph_keys": 5,
+  "mesh_w_op_norm": 1.0,
+  "run_id": "20260920T095338Z_poc_tph",
+  "gpu": "cpu",
+  "torch": "2.4.1+cu121",
+  "steps": [
+    {
+      "tau": 0,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.097156047821045
+      }
+    },
+    {
+      "tau": 1,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 4.9615373611450195
+      }
+    },
+    {
+      "tau": 2,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.999383926391602
+      }
+    },
+    {
+      "tau": 3,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.844127655029297
+      }
+    },
+    {
+      "tau": 4,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.897594928741455
+      }
+    },
+    {
+      "tau": 5,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.792966842651367
+      }
+    },
+    {
+      "tau": 6,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 4.838338851928711
+      }
+    },
+    {
+      "tau": 7,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 4.773834705352783
+      }
+    },
+    {
+      "tau": 8,
+      "stream": "A",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.8077392578125
+      }
+    },
+    {
+      "tau": 9,
+      "stream": "A",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.766654968261719
+      }
+    },
+    {
+      "tau": 0,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 5.097156047821045
+      }
+    },
+    {
+      "tau": 1,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3500001430511475,
+        "entropy": 4.9615373611450195
+      }
+    },
+    {
+      "tau": 2,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 4.738262176513672
+      }
+    },
+    {
+      "tau": 3,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499996662139893,
+        "entropy": 4.771590232849121
+      }
+    },
+    {
+      "tau": 4,
+      "stream": "B",
+      "byte": 85,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.853185176849365
+      }
+    },
+    {
+      "tau": 5,
+      "stream": "B",
+      "byte": 170,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.761692047119141
+      }
+    },
+    {
+      "tau": 6,
+      "stream": "B",
+      "byte": 255,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.612326145172119
+      }
+    },
+    {
+      "tau": 7,
+      "stream": "B",
+      "byte": 0,
+      "telemetry": {
+        "finite": true,
+        "rms": 2.3499999046325684,
+        "entropy": 4.526878833770752
+      }
+    }
+  ],
+  "gate_a1": {
+    "all_finite": true,
+    "all_rms_in_range": true,
+    "all_entropy_below_threshold": true
+  },
+  "reservoir_config": {
+    "CARRY_BETA": 0.65,
+    "INPUT_GAIN": 0.6,
+    "LEAK_LAMBDA": 0.5,
+    "NORM_MODE": "rms_only",
+    "NUM_STEPS": 10
+  },
+  "gate_a1_status": "GATE_A1_NUMERICAL_STABILITY_PASS",
+  "b1": {
+    "separation_by_step": [
+      0.0,
+      0.0,
+      0.037925,
+      0.07805,
+      0.050358,
+      0.040017,
+      0.11142,
+      0.1854
+    ],
+    "final_separation": 0.1854,
+    "mean_separation": 0.06289625
+  },
+  "fading_memory_diagnostics": {
+    "lag1_cosine_mean": 0.5451446771621704,
+    "memory_capacity_lag_1": 0.5451446771621704,
+    "memory_capacity_lag_2": 0.9850531220436096,
+    "memory_capacity_lag_3": 0.39364200830459595,
+    "memory_capacity_lag_4": 0.9387826323509216
+  },
+  "elapsed_s": 4.5272
+}

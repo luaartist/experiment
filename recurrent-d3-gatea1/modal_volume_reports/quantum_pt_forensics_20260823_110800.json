@@ -1,0 +1,1487 @@
+[
+  {
+    "index": 1,
+    "filename": "quantum_best.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 4,
+      "step": 1125,
+      "best_loss": 2.0294486217498777
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1564
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8396
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0327
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8429
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 183.3893
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.9822
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.137041091918945,
+        "lambda_max": 24.132654190063477,
+        "spectral_spread": 1.4954819679260254
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014818359166383743,
+        "lambda_max": 1.8562812805175781,
+        "spectral_spread": 125.2690200805664
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015912305563688278,
+        "lambda_max": 1.861370325088501,
+        "spectral_spread": 116.9767837524414
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.1904212087392807,
+        "lambda_max": 1.747953176498413,
+        "spectral_spread": 9.179404258728027
+      }
+    ],
+    "load_time_ms": 2073.85
+  },
+  {
+    "index": 2,
+    "filename": "quantum_epoch_2.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 2,
+      "step": 375,
+      "best_loss": Infinity
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.174
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8293
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0303
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8291
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 135.7658
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 6.2783
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.142667770385742,
+        "lambda_max": 24.141523361206055,
+        "spectral_spread": 1.4955101013183594
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.01487879827618599,
+        "lambda_max": 1.8500884771347046,
+        "spectral_spread": 124.34394836425781
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015912845730781555,
+        "lambda_max": 1.8588144779205322,
+        "spectral_spread": 116.81219482421875
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.18978016078472137,
+        "lambda_max": 1.7192223072052002,
+        "spectral_spread": 9.059020042419434
+      }
+    ],
+    "load_time_ms": 1364.5
+  },
+  {
+    "index": 3,
+    "filename": "quantum_epoch_3.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 3,
+      "step": 750,
+      "best_loss": 3.3377637713750206
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1583
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8395
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0326
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8427
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 179.642
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.7377
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.137651443481445,
+        "lambda_max": 24.133577346801758,
+        "spectral_spread": 1.4954826831817627
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014818793162703514,
+        "lambda_max": 1.855931043624878,
+        "spectral_spread": 125.24171447753906
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.01591152884066105,
+        "lambda_max": 1.861336350440979,
+        "spectral_spread": 116.98036193847656
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.1904769241809845,
+        "lambda_max": 1.7473392486572266,
+        "spectral_spread": 9.173495292663574
+      }
+    ],
+    "load_time_ms": 1414.5
+  },
+  {
+    "index": 4,
+    "filename": "quantum_epoch_4.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 4,
+      "step": 1125,
+      "best_loss": 2.046782023747762
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1564
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8396
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0327
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8429
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 183.3893
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.9822
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.137041091918945,
+        "lambda_max": 24.132654190063477,
+        "spectral_spread": 1.4954819679260254
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014818359166383743,
+        "lambda_max": 1.8562812805175781,
+        "spectral_spread": 125.2690200805664
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015912305563688278,
+        "lambda_max": 1.861370325088501,
+        "spectral_spread": 116.9767837524414
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.1904212087392807,
+        "lambda_max": 1.747953176498413,
+        "spectral_spread": 9.179404258728027
+      }
+    ],
+    "load_time_ms": 1424.78
+  },
+  {
+    "index": 5,
+    "filename": "quantum_step_100.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 2,
+      "step": 100,
+      "best_loss": Infinity
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1974
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.7942
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0329
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.784
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 51.8433
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 2.0882
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.150259017944336,
+        "lambda_max": 24.153289794921875,
+        "spectral_spread": 1.4955357313156128
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014855526387691498,
+        "lambda_max": 1.8395476341247559,
+        "spectral_spread": 123.82917785644531
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.01587122119963169,
+        "lambda_max": 1.8557170629501343,
+        "spectral_spread": 116.92339324951172
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.18977810442447662,
+        "lambda_max": 1.691995620727539,
+        "spectral_spread": 8.91565227508545
+      }
+    ],
+    "load_time_ms": 1686.82
+  },
+  {
+    "index": 6,
+    "filename": "quantum_step_1000.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 4,
+      "step": 1000,
+      "best_loss": 2.046782023747762
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1567
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8396
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0326
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8429
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 182.802
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.9435
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.13713836669922,
+        "lambda_max": 24.132793426513672,
+        "spectral_spread": 1.4954816102981567
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014815271832048893,
+        "lambda_max": 1.8564485311508179,
+        "spectral_spread": 125.30641174316406
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.01591188833117485,
+        "lambda_max": 1.861289143562317,
+        "spectral_spread": 116.97474670410156
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19042398035526276,
+        "lambda_max": 1.7480794191360474,
+        "spectral_spread": 9.179933547973633
+      }
+    ],
+    "load_time_ms": 1641.92
+  },
+  {
+    "index": 7,
+    "filename": "quantum_step_1100.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 4,
+      "step": 1100,
+      "best_loss": 2.046782023747762
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1566
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8396
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0327
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8429
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 183.1763
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.9682
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.13711166381836,
+        "lambda_max": 24.132755279541016,
+        "spectral_spread": 1.4954817295074463
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014815974049270153,
+        "lambda_max": 1.8563350439071655,
+        "spectral_spread": 125.29280853271484
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015911061316728592,
+        "lambda_max": 1.861258864402771,
+        "spectral_spread": 116.97892761230469
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.1904093325138092,
+        "lambda_max": 1.74796724319458,
+        "spectral_spread": 9.180049896240234
+      }
+    ],
+    "load_time_ms": 1557.04
+  },
+  {
+    "index": 8,
+    "filename": "quantum_step_200.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 2,
+      "step": 200,
+      "best_loss": Infinity
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.188
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.812
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0305
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8069
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 87.8828
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 3.8852
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.147146224975586,
+        "lambda_max": 24.148557662963867,
+        "spectral_spread": 1.4955309629440308
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.01489986665546894,
+        "lambda_max": 1.8463425636291504,
+        "spectral_spread": 123.91671752929688
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015963057056069374,
+        "lambda_max": 1.857720136642456,
+        "spectral_spread": 116.37621307373047
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19017979502677917,
+        "lambda_max": 1.7026498317718506,
+        "spectral_spread": 8.952842712402344
+      }
+    ],
+    "load_time_ms": 1682.36
+  },
+  {
+    "index": 9,
+    "filename": "quantum_step_300.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 2,
+      "step": 300,
+      "best_loss": Infinity
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1795
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.824
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0298
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.822
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 116.5929
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 5.3251
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.144372940063477,
+        "lambda_max": 24.144302368164062,
+        "spectral_spread": 1.495524287223816
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014938302338123322,
+        "lambda_max": 1.8488315343856812,
+        "spectral_spread": 123.7645034790039
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.01594449020922184,
+        "lambda_max": 1.8578951358795166,
+        "spectral_spread": 116.522705078125
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19008339941501617,
+        "lambda_max": 1.7086459398269653,
+        "spectral_spread": 8.988927841186523
+      }
+    ],
+    "load_time_ms": 1642.22
+  },
+  {
+    "index": 10,
+    "filename": "quantum_step_400.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 3,
+      "step": 400,
+      "best_loss": 3.3377637713750206
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1723
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8307
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0302
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8309
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 141.2461
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 6.5559
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.142114639282227,
+        "lambda_max": 24.140634536743164,
+        "spectral_spread": 1.4955062866210938
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.01490000169724226,
+        "lambda_max": 1.850943922996521,
+        "spectral_spread": 124.22441101074219
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.01589357852935791,
+        "lambda_max": 1.8602187633514404,
+        "spectral_spread": 117.04216003417969
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19017262756824493,
+        "lambda_max": 1.7246811389923096,
+        "spectral_spread": 9.069029808044434
+      }
+    ],
+    "load_time_ms": 1390.02
+  },
+  {
+    "index": 11,
+    "filename": "quantum_step_500.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 3,
+      "step": 500,
+      "best_loss": 3.3377637713750206
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1664
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8357
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0312
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8373
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 159.3647
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 7.5251
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.140287399291992,
+        "lambda_max": 24.137548446655273,
+        "spectral_spread": 1.495484471321106
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014849948696792126,
+        "lambda_max": 1.8531574010849,
+        "spectral_spread": 124.79217529296875
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015925711020827293,
+        "lambda_max": 1.8593900203704834,
+        "spectral_spread": 116.75397491455078
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19000402092933655,
+        "lambda_max": 1.7338799238204956,
+        "spectral_spread": 9.12549114227295
+      }
+    ],
+    "load_time_ms": 1493.27
+  },
+  {
+    "index": 12,
+    "filename": "quantum_step_600.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 3,
+      "step": 600,
+      "best_loss": 3.3377637713750206
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1622
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8381
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0322
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8407
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 170.8914
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.1936
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.138906478881836,
+        "lambda_max": 24.135488510131836,
+        "spectral_spread": 1.495484709739685
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014811679720878601,
+        "lambda_max": 1.8554428815841675,
+        "spectral_spread": 125.26890563964844
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015921831130981445,
+        "lambda_max": 1.8608579635620117,
+        "spectral_spread": 116.87461853027344
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19038203358650208,
+        "lambda_max": 1.7424238920211792,
+        "spectral_spread": 9.152249336242676
+      }
+    ],
+    "load_time_ms": 1505.51
+  },
+  {
+    "index": 13,
+    "filename": "quantum_step_700.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 3,
+      "step": 700,
+      "best_loss": 3.3377637713750206
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1593
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8393
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0327
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8423
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 177.6069
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.6069
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.137935638427734,
+        "lambda_max": 24.13410186767578,
+        "spectral_spread": 1.4954887628555298
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014813990332186222,
+        "lambda_max": 1.8564245700836182,
+        "spectral_spread": 125.31563568115234
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015902288258075714,
+        "lambda_max": 1.8611993789672852,
+        "spectral_spread": 117.03971862792969
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19044852256774902,
+        "lambda_max": 1.7482839822769165,
+        "spectral_spread": 9.179823875427246
+      }
+    ],
+    "load_time_ms": 1496.71
+  },
+  {
+    "index": 14,
+    "filename": "quantum_step_800.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 4,
+      "step": 800,
+      "best_loss": 2.046782023747762
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1577
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8396
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0326
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8428
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 181.0637
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.8293
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.1374568939209,
+        "lambda_max": 24.13329315185547,
+        "spectral_spread": 1.4954830408096313
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014821155928075314,
+        "lambda_max": 1.8565616607666016,
+        "spectral_spread": 125.26429748535156
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.015921376645565033,
+        "lambda_max": 1.8613595962524414,
+        "spectral_spread": 116.90946197509766
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.1904354840517044,
+        "lambda_max": 1.7483214139938354,
+        "spectral_spread": 9.180649757385254
+      }
+    ],
+    "load_time_ms": 1811.05
+  },
+  {
+    "index": 15,
+    "filename": "quantum_step_900.pt",
+    "file_size_mb": 782.27,
+    "training_metadata": {
+      "epoch": 4,
+      "step": 900,
+      "best_loss": 2.046782023747762
+    },
+    "total_params": 68348006,
+    "layer_count": 77,
+    "layers_sample": [
+      {
+        "layer": "embedding.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 101.1568
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "shape": [
+          729,
+          512
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8396
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.bias",
+        "shape": [
+          729
+        ],
+        "params": 729,
+        "dtype": "torch.float32",
+        "frobenius_norm": 0.0326
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "shape": [
+          512,
+          729
+        ],
+        "params": 373248,
+        "dtype": "torch.float32",
+        "frobenius_norm": 16.8428
+      },
+      {
+        "layer": "output_proj.weight",
+        "shape": [
+          50000,
+          512
+        ],
+        "params": 25600000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 182.4268
+      },
+      {
+        "layer": "output_proj.bias",
+        "shape": [
+          50000
+        ],
+        "params": 50000,
+        "dtype": "torch.float32",
+        "frobenius_norm": 8.9188
+      }
+    ],
+    "gram_spectral_metrics": [
+      {
+        "layer": "embedding.weight",
+        "lambda_min": 16.137165069580078,
+        "lambda_max": 24.132835388183594,
+        "spectral_spread": 1.4954817295074463
+      },
+      {
+        "layer": "quantum_layers.0.quantum_gate.weight",
+        "lambda_min": 0.014816469512879848,
+        "lambda_max": 1.8563193082809448,
+        "spectral_spread": 125.28755950927734
+      },
+      {
+        "layer": "quantum_layers.0.quantum_mixer.weight",
+        "lambda_min": 0.01591445878148079,
+        "lambda_max": 1.8611109256744385,
+        "spectral_spread": 116.94465637207031
+      },
+      {
+        "layer": "quantum_layers.0.ff1.weight",
+        "lambda_min": 0.19041025638580322,
+        "lambda_max": 1.747658133506775,
+        "spectral_spread": 9.17838191986084
+      }
+    ],
+    "load_time_ms": 1554.91
+  }
+]

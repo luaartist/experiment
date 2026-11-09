@@ -1,0 +1,452 @@
+{
+  "activation": {
+    "eeg_trees": {
+      "all_responsive": false,
+      "count": 22,
+      "inert_count": 16,
+      "inert_trees": [
+        "elite_tree_000",
+        "elite_tree_001",
+        "elite_tree_002",
+        "elite_tree_003",
+        "elite_tree_004",
+        "elite_tree_006",
+        "elite_tree_007",
+        "elite_tree_008",
+        "elite_tree_009",
+        "elite_tree_010",
+        "elite_tree_012",
+        "elite_tree_013",
+        "elite_tree_014",
+        "elite_tree_015",
+        "elite_tree_016",
+        "elite_tree_019"
+      ],
+      "per_tree": [
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.553243,
+          "min": 1.553243,
+          "tree": "elite_tree_000"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.554097,
+          "min": 1.554097,
+          "tree": "elite_tree_001"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.73885,
+          "min": 1.73885,
+          "tree": "elite_tree_002"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.514099,
+          "min": 1.514099,
+          "tree": "elite_tree_003"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.55406,
+          "min": 1.55406,
+          "tree": "elite_tree_004"
+        },
+        {
+          "distinct_outputs": 2,
+          "inert": false,
+          "label_correlation": null,
+          "max": 1.525925,
+          "min": 1.329776,
+          "tree": "elite_tree_005"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.377093,
+          "min": 1.377093,
+          "tree": "elite_tree_006"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.552786,
+          "min": 1.552786,
+          "tree": "elite_tree_007"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.554843,
+          "min": 1.554843,
+          "tree": "elite_tree_008"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.553832,
+          "min": 1.553832,
+          "tree": "elite_tree_009"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.553469,
+          "min": 1.553469,
+          "tree": "elite_tree_010"
+        },
+        {
+          "distinct_outputs": 3,
+          "inert": false,
+          "label_correlation": null,
+          "max": 1.700575,
+          "min": 1.508729,
+          "tree": "elite_tree_011"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.494464,
+          "min": 1.494464,
+          "tree": "elite_tree_012"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.365867,
+          "min": 1.365867,
+          "tree": "elite_tree_013"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 0.007812,
+          "min": 0.007812,
+          "tree": "elite_tree_014"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.372087,
+          "min": 1.372087,
+          "tree": "elite_tree_015"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.554272,
+          "min": 1.554272,
+          "tree": "elite_tree_016"
+        },
+        {
+          "distinct_outputs": 2,
+          "inert": false,
+          "label_correlation": null,
+          "max": 1.554298,
+          "min": 1.299165,
+          "tree": "elite_tree_017"
+        },
+        {
+          "distinct_outputs": 2,
+          "inert": false,
+          "label_correlation": null,
+          "max": 1.553944,
+          "min": 1.47556,
+          "tree": "elite_tree_018"
+        },
+        {
+          "distinct_outputs": 1,
+          "inert": true,
+          "label_correlation": null,
+          "max": 1.547812,
+          "min": 1.547812,
+          "tree": "elite_tree_019"
+        },
+        {
+          "distinct_outputs": 2,
+          "inert": false,
+          "label_correlation": null,
+          "max": 1.551362,
+          "min": 1.345494,
+          "tree": "elite_tree_020"
+        },
+        {
+          "distinct_outputs": 2,
+          "inert": false,
+          "label_correlation": null,
+          "max": 1.572016,
+          "min": 1.325488,
+          "tree": "elite_tree_021"
+        }
+      ],
+      "strongest_label_correlations": []
+    },
+    "events": 40,
+    "interpretation": "The 22 trees were fitted to EEG amplitudes. Sharing an index space with game boards makes them computable here, not correct here. Trust the ARC-3 forests trained by this module; treat the EEG trees as an input feature block and read the correlation column as evidence.",
+    "mesh": {
+      "active_cells": 2187,
+      "available": true,
+      "cells": 2187,
+      "max_abs_drive": 0.999998,
+      "mean_abs_drive": 0.574628,
+      "shape": [
+        40,
+        3,
+        27,
+        27
+      ],
+      "top_cells": [
+        {
+          "cell_index": 1705,
+          "column": 4,
+          "mean_abs_drive": 0.993564,
+          "plane": 2,
+          "row": 9
+        },
+        {
+          "cell_index": 842,
+          "column": 5,
+          "mean_abs_drive": 0.992128,
+          "plane": 1,
+          "row": 4
+        },
+        {
+          "cell_index": 1996,
+          "column": 25,
+          "mean_abs_drive": 0.991911,
+          "plane": 2,
+          "row": 19
+        },
+        {
+          "cell_index": 2154,
+          "column": 21,
+          "mean_abs_drive": 0.991652,
+          "plane": 2,
+          "row": 25
+        },
+        {
+          "cell_index": 1041,
+          "column": 15,
+          "mean_abs_drive": 0.991463,
+          "plane": 1,
+          "row": 11
+        },
+        {
+          "cell_index": 287,
+          "column": 17,
+          "mean_abs_drive": 0.990706,
+          "plane": 0,
+          "row": 10
+        },
+        {
+          "cell_index": 1869,
+          "column": 6,
+          "mean_abs_drive": 0.98731,
+          "plane": 2,
+          "row": 15
+        },
+        {
+          "cell_index": 1939,
+          "column": 22,
+          "mean_abs_drive": 0.98701,
+          "plane": 2,
+          "row": 17
+        },
+        {
+          "cell_index": 1544,
+          "column": 5,
+          "mean_abs_drive": 0.986952,
+          "plane": 2,
+          "row": 3
+        },
+        {
+          "cell_index": 1363,
+          "column": 13,
+          "mean_abs_drive": 0.986934,
+          "plane": 1,
+          "row": 23
+        },
+        {
+          "cell_index": 1268,
+          "column": 26,
+          "mean_abs_drive": 0.986376,
+          "plane": 1,
+          "row": 19
+        },
+        {
+          "cell_index": 575,
+          "column": 8,
+          "mean_abs_drive": 0.986026,
+          "plane": 0,
+          "row": 21
+        },
+        {
+          "cell_index": 246,
+          "column": 3,
+          "mean_abs_drive": 0.985696,
+          "plane": 0,
+          "row": 9
+        },
+        {
+          "cell_index": 417,
+          "column": 12,
+          "mean_abs_drive": 0.98477,
+          "plane": 0,
+          "row": 15
+        },
+        {
+          "cell_index": 10,
+          "column": 10,
+          "mean_abs_drive": 0.984066,
+          "plane": 0,
+          "row": 0
+        },
+        {
+          "cell_index": 1200,
+          "column": 12,
+          "mean_abs_drive": 0.983842,
+          "plane": 1,
+          "row": 17
+        },
+        {
+          "cell_index": 754,
+          "column": 25,
+          "mean_abs_drive": 0.983025,
+          "plane": 1,
+          "row": 0
+        },
+        {
+          "cell_index": 1050,
+          "column": 24,
+          "mean_abs_drive": 0.982277,
+          "plane": 1,
+          "row": 11
+        },
+        {
+          "cell_index": 1423,
+          "column": 19,
+          "mean_abs_drive": 0.981081,
+          "plane": 1,
+          "row": 25
+        },
+        {
+          "cell_index": 88,
+          "column": 7,
+          "mean_abs_drive": 0.980913,
+          "plane": 0,
+          "row": 3
+        },
+        {
+          "cell_index": 636,
+          "column": 15,
+          "mean_abs_drive": 0.98053,
+          "plane": 0,
+          "row": 23
+        },
+        {
+          "cell_index": 1415,
+          "column": 11,
+          "mean_abs_drive": 0.980126,
+          "plane": 1,
+          "row": 25
+        },
+        {
+          "cell_index": 1086,
+          "column": 6,
+          "mean_abs_drive": 0.979028,
+          "plane": 1,
+          "row": 13
+        },
+        {
+          "cell_index": 881,
+          "column": 17,
+          "mean_abs_drive": 0.978675,
+          "plane": 1,
+          "row": 5
+        },
+        {
+          "cell_index": 704,
+          "column": 2,
+          "mean_abs_drive": 0.978621,
+          "plane": 0,
+          "row": 26
+        }
+      ]
+    },
+    "positive_labels": 0
+  },
+  "claim": "implemented_unvalidated; becomes verified only when a Modal run reports status=completed. Trains a progress detector, not an ARC solver.",
+  "elite_forests": [
+    {
+      "index": 0,
+      "mutation_score": 0.0,
+      "stage_reached": 5,
+      "train_score": 0.0,
+      "val_score": 0.0
+    }
+  ],
+  "events": 40,
+  "feature_matrix": {
+    "bridge_columns": 132,
+    "eeg_tree_columns": 22,
+    "total_columns": 154
+  },
+  "games": {
+    "count": 2,
+    "selected": [
+      "ar25-0c556536",
+      "bp35-0a0ad940"
+    ]
+  },
+  "gank_export": {
+    "forests": 1,
+    "path": "/out/arc3_trainer/evolved_arc3_forest.py",
+    "pickle_used": false,
+    "sha256": "6815b9ed1e9193a9f40eaacc523b49e4407d2a731579177c395596b3316827f0",
+    "trees": 3
+  },
+  "gates": {
+    "latent_size": 512,
+    "model_digest": "089cffbe22cc88b5638fe1b0aad1dc30a8e7efd9098c0a9d90793d87cc23042b",
+    "synthetic": false
+  },
+  "label_balance": {
+    "train_positive": 0,
+    "train_total": 30,
+    "val_positive": 0,
+    "val_total": 10
+  },
+  "ledger": {
+    "events": 45,
+    "path": "/out/arc3_trainer/arc3_ledger.jsonl"
+  },
+  "stage_counts": {
+    "stage_1_mass_generation": 8,
+    "stage_2_coherence_flood": 2,
+    "stage_3_error_correction": 1,
+    "stage_4_mutation_flood": 1,
+    "stage_5_final_selection": 1
+  },
+  "status": "completed"
+}

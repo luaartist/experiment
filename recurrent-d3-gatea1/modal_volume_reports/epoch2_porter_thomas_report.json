@@ -1,0 +1,19 @@
+{
+  "timestamp": "20260919T180157Z",
+  "source": "/weights/quantum_epoch2_master.pt",
+  "layer_analyzed": "blocks.0.attn.in_proj_weight",
+  "matrix_shape": [
+    4608,
+    1536
+  ],
+  "N": 1536,
+  "cutoff_idx": 1228,
+  "bulk_count": 1886208,
+  "outlier_count": 473088,
+  "outputs": {
+    "figure": "/evidence/epoch2_porter_thomas_20260919T180157Z/fig4_porter_thomas_epoch2.png",
+    "npz": "/evidence/epoch2_porter_thomas_20260919T180157Z/porter_thomas_epoch2.npz"
+  },
+  "procedure": "exact copy of phase3_spectral_figures.figure4_porter_thomas (eigenvector intensity \u03c7\u00b2(1))",
+  "note": "Run on raw Epoch 2 master only. No TPH/bridge/mesh involved."
+}

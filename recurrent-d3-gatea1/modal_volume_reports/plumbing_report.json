@@ -1,0 +1,41 @@
+{
+  "bond_all_ok": true,
+  "bond_count": 295,
+  "claim": "implemented_unvalidated; verified only when a Modal run reports status=completed with bond_all_ok=true",
+  "config": {
+    "eeg_dir": "/eeg",
+    "execute": true,
+    "max_pkl_files": 295,
+    "mesh_dir": "/mesh",
+    "mesh_steps": 10,
+    "out_dir": "/out/plumbing_bond",
+    "use_synthetic_gates": false,
+    "volumes_mounted": [
+      "/eeg",
+      "/mesh",
+      "/out"
+    ]
+  },
+  "files_processed": 295,
+  "gates": {
+    "latent_size": 512,
+    "model_digest": "089cffbe22cc88b5638fe1b0aad1dc30a8e7efd9098c0a9d90793d87cc23042b",
+    "synthetic": false
+  },
+  "ledger": {
+    "events": 297,
+    "path": "/out/plumbing_bond/plumbing_ledger.jsonl"
+  },
+  "mesh_state": {
+    "path": "/out/plumbing_bond/mesh_state_last.npz",
+    "sha256": "fb534c5d81123cafdc07ab487f1dd1e1b1017eb6423a9ab98c77f83f9fc5629b",
+    "step": 2950
+  },
+  "pipeline_verification": {
+    "bridge": true,
+    "initialized": true,
+    "syndrome_table": 16,
+    "tesseract": true
+  },
+  "status": "completed"
+}
