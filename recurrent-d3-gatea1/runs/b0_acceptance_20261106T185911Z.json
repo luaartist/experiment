@@ -1,0 +1,340 @@
+{
+  "stage": "B0_minimal_adaptive_controller",
+  "generated_at": "2026-11-06T18:59:11.564983+00:00",
+  "acceptance_checks": {
+    "unchosen_action_invariance_verified": true,
+    "adapts_after_feedback_switch": false,
+    "outperforms_frozen_after_phase1_on_fresh_episodes": false,
+    "outperforms_reset_memory_on_fresh_episodes": false,
+    "rule30_without_guard_repeats_dead_actions": false,
+    "B0_ALL_PASS": false
+  },
+  "edge_cell_092_results": [
+    {
+      "mode": "adaptive_prng",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9966,
+      "phase1_late_15ep": {
+        "accuracy": 0.4333,
+        "mean_reward": 0.2417,
+        "dead_repeat_rate": 0.0667
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.3187,
+        "mean_reward": 0.0453,
+        "dead_repeat_rate": 0.1375
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4625,
+        "mean_reward": 0.3031,
+        "dead_repeat_rate": 0.0333
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.3937,
+        "mean_reward": 0.1953,
+        "dead_repeat_rate": 0.0625
+      },
+      "action_counts": [
+        285,
+        270,
+        261,
+        304
+      ]
+    },
+    {
+      "mode": "adaptive_rule30",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9966,
+      "phase1_late_15ep": {
+        "accuracy": 0.4667,
+        "mean_reward": 0.2771,
+        "dead_repeat_rate": 0.075
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.4062,
+        "mean_reward": 0.2062,
+        "dead_repeat_rate": 0.0688
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4208,
+        "mean_reward": 0.2323,
+        "dead_repeat_rate": 0.0583
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.4437,
+        "mean_reward": 0.2672,
+        "dead_repeat_rate": 0.05
+      },
+      "action_counts": [
+        266,
+        292,
+        290,
+        272
+      ]
+    },
+    {
+      "mode": "frozen_after_phase1",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9966,
+      "phase1_late_15ep": {
+        "accuracy": 0.4333,
+        "mean_reward": 0.2417,
+        "dead_repeat_rate": 0.0667
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.3187,
+        "mean_reward": 0.0312,
+        "dead_repeat_rate": 0.1562
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.3708,
+        "mean_reward": 0.1417,
+        "dead_repeat_rate": 0.0958
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.45,
+        "mean_reward": 0.2516,
+        "dead_repeat_rate": 0.0813
+      },
+      "action_counts": [
+        134,
+        148,
+        143,
+        135
+      ]
+    },
+    {
+      "mode": "reset_memory",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9966,
+      "phase1_late_15ep": {
+        "accuracy": 0.4917,
+        "mean_reward": 0.3333,
+        "dead_repeat_rate": 0.0417
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.4313,
+        "mean_reward": 0.2469,
+        "dead_repeat_rate": 0.0563
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4625,
+        "mean_reward": 0.2906,
+        "dead_repeat_rate": 0.05
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.5031,
+        "mean_reward": 0.3719,
+        "dead_repeat_rate": 0.0094
+      },
+      "action_counts": [
+        264,
+        285,
+        303,
+        268
+      ]
+    },
+    {
+      "mode": "frozen_from_start",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9966,
+      "phase1_late_15ep": {
+        "accuracy": 0.2417,
+        "mean_reward": -0.1042,
+        "dead_repeat_rate": 0.2083
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.2687,
+        "mean_reward": -0.0078,
+        "dead_repeat_rate": 0.125
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.2333,
+        "mean_reward": -0.0802,
+        "dead_repeat_rate": 0.1625
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.2375,
+        "mean_reward": -0.0633,
+        "dead_repeat_rate": 0.1469
+      },
+      "action_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "frozen_rule30_no_guard",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9966,
+      "phase1_late_15ep": {
+        "accuracy": 0.2333,
+        "mean_reward": -0.374,
+        "dead_repeat_rate": 0.5542
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.225,
+        "mean_reward": -0.3391,
+        "dead_repeat_rate": 0.4938
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.2708,
+        "mean_reward": -0.2146,
+        "dead_repeat_rate": 0.4042
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.2375,
+        "mean_reward": -0.2836,
+        "dead_repeat_rate": 0.4406
+      },
+      "action_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "interior_cell_044_results": [
+    {
+      "mode": "adaptive_prng",
+      "reservoir_cell": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "scalar_carry_pole": 0.44,
+      "empirical_perturbation_ratio": 0.9625,
+      "phase1_late_15ep": {
+        "accuracy": 0.475,
+        "mean_reward": 0.3187,
+        "dead_repeat_rate": 0.0333
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.3812,
+        "mean_reward": 0.1656,
+        "dead_repeat_rate": 0.0813
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.425,
+        "mean_reward": 0.2219,
+        "dead_repeat_rate": 0.0792
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.4813,
+        "mean_reward": 0.3117,
+        "dead_repeat_rate": 0.0531
+      },
+      "action_counts": [
+        289,
+        260,
+        287,
+        284
+      ]
+    },
+    {
+      "mode": "adaptive_rule30",
+      "reservoir_cell": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "scalar_carry_pole": 0.44,
+      "empirical_perturbation_ratio": 0.9625,
+      "phase1_late_15ep": {
+        "accuracy": 0.4458,
+        "mean_reward": 0.2604,
+        "dead_repeat_rate": 0.0625
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.3688,
+        "mean_reward": 0.1406,
+        "dead_repeat_rate": 0.0938
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.475,
+        "mean_reward": 0.3187,
+        "dead_repeat_rate": 0.0333
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.4844,
+        "mean_reward": 0.325,
+        "dead_repeat_rate": 0.0406
+      },
+      "action_counts": [
+        251,
+        298,
+        294,
+        277
+      ]
+    },
+    {
+      "mode": "reset_memory",
+      "reservoir_cell": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "scalar_carry_pole": 0.44,
+      "empirical_perturbation_ratio": 0.9625,
+      "phase1_late_15ep": {
+        "accuracy": 0.4917,
+        "mean_reward": 0.3333,
+        "dead_repeat_rate": 0.0417
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.4313,
+        "mean_reward": 0.2469,
+        "dead_repeat_rate": 0.0563
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4625,
+        "mean_reward": 0.2906,
+        "dead_repeat_rate": 0.05
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.5031,
+        "mean_reward": 0.3719,
+        "dead_repeat_rate": 0.0094
+      },
+      "action_counts": [
+        264,
+        285,
+        303,
+        268
+      ]
+    }
+  ]
+}

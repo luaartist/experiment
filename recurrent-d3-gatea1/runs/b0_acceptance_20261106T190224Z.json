@@ -1,0 +1,340 @@
+{
+  "stage": "B0_minimal_adaptive_controller",
+  "generated_at": "2026-11-06T19:02:24.267994+00:00",
+  "acceptance_checks": {
+    "unchosen_action_invariance_verified": true,
+    "adapts_after_feedback_switch": false,
+    "outperforms_frozen_after_phase1_on_fresh_episodes": false,
+    "outperforms_reset_memory_on_fresh_episodes": false,
+    "rule30_without_guard_repeats_dead_actions": true,
+    "B0_ALL_PASS": false
+  },
+  "edge_cell_092_results": [
+    {
+      "mode": "adaptive_prng",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9675,
+      "phase1_late_15ep": {
+        "accuracy": 0.4958,
+        "mean_reward": 0.3698,
+        "dead_repeat_rate": 0.0064
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.3937,
+        "mean_reward": 0.2422,
+        "dead_repeat_rate": 0.0064
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4417,
+        "mean_reward": 0.3021,
+        "dead_repeat_rate": 0.0064
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.5094,
+        "mean_reward": 0.3867,
+        "dead_repeat_rate": 0.0064
+      },
+      "action_counts": [
+        441,
+        430,
+        439,
+        439
+      ]
+    },
+    {
+      "mode": "adaptive_rule30",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9675,
+      "phase1_late_15ep": {
+        "accuracy": 0.5125,
+        "mean_reward": 0.3906,
+        "dead_repeat_rate": 0.0079
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.45,
+        "mean_reward": 0.3125,
+        "dead_repeat_rate": 0.0079
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.425,
+        "mean_reward": 0.2812,
+        "dead_repeat_rate": 0.0079
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.5531,
+        "mean_reward": 0.4414,
+        "dead_repeat_rate": 0.0079
+      },
+      "action_counts": [
+        432,
+        456,
+        445,
+        405
+      ]
+    },
+    {
+      "mode": "frozen_after_phase1",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9675,
+      "phase1_late_15ep": {
+        "accuracy": 0.4958,
+        "mean_reward": 0.3698,
+        "dead_repeat_rate": 0.0465
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.325,
+        "mean_reward": 0.1562,
+        "dead_repeat_rate": 0.0465
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.3542,
+        "mean_reward": 0.1927,
+        "dead_repeat_rate": 0.0465
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.3563,
+        "mean_reward": 0.1953,
+        "dead_repeat_rate": 0.0465
+      },
+      "action_counts": [
+        201,
+        212,
+        230,
+        212
+      ]
+    },
+    {
+      "mode": "reset_memory",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9675,
+      "phase1_late_15ep": {
+        "accuracy": 0.425,
+        "mean_reward": 0.2812,
+        "dead_repeat_rate": 0.0
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.4,
+        "mean_reward": 0.25,
+        "dead_repeat_rate": 0.0
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4625,
+        "mean_reward": 0.3281,
+        "dead_repeat_rate": 0.0
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.5406,
+        "mean_reward": 0.4258,
+        "dead_repeat_rate": 0.0
+      },
+      "action_counts": [
+        430,
+        425,
+        454,
+        424
+      ]
+    },
+    {
+      "mode": "frozen_from_start",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9675,
+      "phase1_late_15ep": {
+        "accuracy": 0.2167,
+        "mean_reward": 0.0208,
+        "dead_repeat_rate": 0.0
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.225,
+        "mean_reward": 0.0312,
+        "dead_repeat_rate": 0.0
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.2667,
+        "mean_reward": 0.0833,
+        "dead_repeat_rate": 0.0
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.2375,
+        "mean_reward": 0.0469,
+        "dead_repeat_rate": 0.0
+      },
+      "action_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "mode": "frozen_rule30_no_guard",
+      "reservoir_cell": [
+        0.2,
+        0.1,
+        0.6
+      ],
+      "scalar_carry_pole": 0.92,
+      "empirical_perturbation_ratio": 0.9675,
+      "phase1_late_15ep": {
+        "accuracy": 0.2417,
+        "mean_reward": 0.0521,
+        "dead_repeat_rate": 0.9768
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.225,
+        "mean_reward": 0.0312,
+        "dead_repeat_rate": 0.9768
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.2792,
+        "mean_reward": 0.099,
+        "dead_repeat_rate": 0.9768
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.2469,
+        "mean_reward": 0.0586,
+        "dead_repeat_rate": 0.9768
+      },
+      "action_counts": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "interior_cell_044_results": [
+    {
+      "mode": "adaptive_prng",
+      "reservoir_cell": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "scalar_carry_pole": 0.44,
+      "empirical_perturbation_ratio": 0.7811,
+      "phase1_late_15ep": {
+        "accuracy": 0.4625,
+        "mean_reward": 0.3281,
+        "dead_repeat_rate": 0.0029
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.3937,
+        "mean_reward": 0.2422,
+        "dead_repeat_rate": 0.0029
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.5333,
+        "mean_reward": 0.4167,
+        "dead_repeat_rate": 0.0029
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.65,
+        "mean_reward": 0.5625,
+        "dead_repeat_rate": 0.0029
+      },
+      "action_counts": [
+        440,
+        465,
+        464,
+        332
+      ]
+    },
+    {
+      "mode": "adaptive_rule30",
+      "reservoir_cell": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "scalar_carry_pole": 0.44,
+      "empirical_perturbation_ratio": 0.7811,
+      "phase1_late_15ep": {
+        "accuracy": 0.5,
+        "mean_reward": 0.375,
+        "dead_repeat_rate": 0.0015
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.4313,
+        "mean_reward": 0.2891,
+        "dead_repeat_rate": 0.0015
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4917,
+        "mean_reward": 0.3646,
+        "dead_repeat_rate": 0.0015
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.6719,
+        "mean_reward": 0.5898,
+        "dead_repeat_rate": 0.0015
+      },
+      "action_counts": [
+        411,
+        425,
+        434,
+        399
+      ]
+    },
+    {
+      "mode": "reset_memory",
+      "reservoir_cell": [
+        0.2,
+        0.7,
+        0.1
+      ],
+      "scalar_carry_pole": 0.44,
+      "empirical_perturbation_ratio": 0.7811,
+      "phase1_late_15ep": {
+        "accuracy": 0.425,
+        "mean_reward": 0.2812,
+        "dead_repeat_rate": 0.0
+      },
+      "phase2_transition_10ep": {
+        "accuracy": 0.4,
+        "mean_reward": 0.25,
+        "dead_repeat_rate": 0.0
+      },
+      "phase2_recovered_15ep": {
+        "accuracy": 0.4625,
+        "mean_reward": 0.3281,
+        "dead_repeat_rate": 0.0
+      },
+      "phase3_fresh_episodes": {
+        "accuracy": 0.5406,
+        "mean_reward": 0.4258,
+        "dead_repeat_rate": 0.0
+      },
+      "action_counts": [
+        430,
+        425,
+        454,
+        424
+      ]
+    }
+  ]
+}

@@ -187,3 +187,59 @@ Print["every arm. The conservative/draft boundaries measure a stronger,"];
 Print["drive-inclusive property — useful as Gate-A.1-adjacent safety margins,"];
 Print["but they are not the contraction status of the reservoir recursion."];
 Print["=== End R.3b ==="];
+
+
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+(* R.4: Ideal & Regularized RMS Normalization Jacobians (2026-11-09)           *)
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+Print[""];
+Print["=== R.4 Ideal & Regularized RMS Normalization Jacobians ==="];
+r4a = 235/100;
+r4N = 729;
+r4R = r4a * Sqrt[r4N];
+r4eps1 = 10^(-8);
+r4eps2 = 10^(-8);
+
+Clear[s, pSym, aSym, e1Sym, e2Sym];
+hScalar[s_, pSym_, aSym_, e1Sym_, e2Sym_] :=
+  (aSym * pSym * s) / (Sqrt[pSym^2 * s^2 + e1Sym] + e2Sym);
+hPrimeScalar[sVal_, pSym_, aSym_, e1Sym_, e2Sym_] :=
+  (aSym * pSym * (e1Sym + e2Sym * Sqrt[e1Sym + pSym^2 * sVal^2])) /
+  (Sqrt[e1Sym + pSym^2 * sVal^2] * (e2Sym + Sqrt[e1Sym + pSym^2 * sVal^2])^2);
+gammaPerpReg[s_, pSym_, aSym_, e1Sym_, e2Sym_] :=
+  (aSym * pSym) / (Sqrt[pSym^2 * s^2 + e1Sym] + e2Sym);
+
+Print["Symbolic radial derivative h'(s) = ", hPrimeScalar[s, pSym, aSym, e1Sym, e2Sym]];
+Print["Symbolic tangent multiplier gamma_perp_reg(s) = ", gammaPerpReg[s, pSym, aSym, e1Sym, e2Sym]];
+
+r4Poles = {
+  {"active_baseline", 0.7725},
+  {"live_corridor",   0.8250},
+  {"corridor_edge",   0.9200}
+};
+Print["pole_label | |p| | tangent_contraction_threshold rms(y) > 2.35*|p|"];
+Scan[
+  Print[#[[1]], "  |  ", #[[2]], "  |  ", N[r4a * #[[2]], 6]] &,
+  r4Poles
+];
+Print["=== End R.4 ==="];
+
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+(* R.5: Zero-Total-Drive Regularized Scalar RMS Recurrence Fixed Points        *)
+(* ═══════════════════════════════════════════════════════════════════════════ *)
+Print[""];
+Print["=== R.5 Zero-Drive Regularized Scalar RMS Fixed-Point Analysis ==="];
+r5p = 825/1000;
+sStarExact = Simplify[Sqrt[(r4a * r5p - r4eps2)^2 - r4eps1] / r5p];
+RStarExact = Sqrt[r4N] * sStarExact;
+hPrime0Exact = hPrimeScalar[0, r5p, r4a, r4eps1, r4eps2];
+hPrimeStarExact = hPrimeScalar[sStarExact, r5p, r4a, r4eps1, r4eps2];
+gammaPerpStarExact = gammaPerpReg[sStarExact, r5p, r4a, r4eps1, r4eps2];
+
+Print["Positive equilibrium RMS s_*      = ", N[sStarExact, 16]];
+Print["Equilibrium 729-D radius R_*      = ", N[RStarExact, 16]];
+Print["Radial deficit (2.35 - s_*)       = ", N[r4a - sStarExact, 10]];
+Print["Near-zero gain h'(0)              = ", N[hPrime0Exact, 10]];
+Print["Radial multiplier at s_*: h'(s_*) = ", N[hPrimeStarExact, 10]];
+Print["Tangent multiplier at s_*:        = ", N[gammaPerpStarExact, 16]];
+Print["=== End R.5 ==="];
