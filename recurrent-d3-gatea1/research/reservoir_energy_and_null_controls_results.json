@@ -1,0 +1,1054 @@
+{
+  "generated_at_utc": "2026-11-09T18:16:00Z",
+  "pinned_files_sha256": {
+    "lake-memory/experiments/modal_physical_energy_reservoir.py": "261524ce2955df772888ad4d81feff8db49c2ed9515fb161b499abe22f96ab57",
+    "experiment/recurrent-d3-gatea1/modal_d3_recurrent_loop.py": "68a242f7e172dc908b3167f4d4c2c8e2929435d9a8e04928c0bc0996c421a247",
+    "experiment/recurrent-d3-gatea1/modal_arc_epoch2_tph1667_binary_probe.py": "76f9581e08ea65f028ced9b2cbf20c0ff308d531594f942f3dad44c3b239a1e6",
+    "experiment/recurrent-d3-gatea1/modal_baiopenclaw_vliw_gate_swarm.py": "dce387b0d2724051df0f0c09f02c3b3db94545ad83f111c0a67acb8980417180",
+    "experiment/recurrent-d3-gatea1/modal_tph1667_dense_cluster_and_dialogue.py": "8f75791cb85e5f6bc77e5ad3e426151e257be778e9bec0d8b804c66a00a334c6",
+    "experiment/recurrent-d3-gatea1/research/RESERVOIR_ENERGY_AND_ARM_CHRONOLOGY_20261109.ORIGINAL_PRE_AMENDMENT.md": "a25916299fa3637b2b6c89c7c33d3128100addd376744b78e3eab5696c507e60"
+  },
+  "priority_1_and_2_energy_balance_closure": {
+    "local_cpu_32ch_cos_benchmark": {
+      "mode": "local_cpu_32ch_cos",
+      "n_steps": 100,
+      "driven_channels": 32,
+      "active_channels_within_driven_range": [],
+      "stillness_channels_within_driven_range": 32,
+      "omega_0_mass_gap_floor": 0.039864144290326864,
+      "float32_script_replica": {
+        "kinetic_energy_T": 0.055875860154628754,
+        "potential_energy_V": 0.0006965339385926723,
+        "total_energy_E": 0.05657239409322143,
+        "cumulative_work_in_naive_unmasked": 1.9523533096536998,
+        "cumulative_dissipated_endpoint": 0.13992217068644092,
+        "naive_net_work_minus_diss": 1.812431138967259,
+        "naive_balance_discrepancy_J": 1.7558587448740375,
+        "naive_overcount_ratio": 9.999999775142053,
+        "cumulative_work_in_aperture_masked_endpoint": 0.19523533535539167,
+        "masked_endpoint_net_work_minus_diss": 0.055313164668950754,
+        "masked_endpoint_residual_J": -0.0012592294242706747,
+        "masked_endpoint_relative_error_pct": 2.2258726088128507,
+        "phase_locking_value_PLV": 1.0
+      },
+      "float64_exact_verlet_closure": {
+        "kinetic_energy_T": 0.055875851773513605,
+        "potential_energy_V": 0.0006965338182230207,
+        "total_energy_E": 0.05657238559173663,
+        "W_in_exact_midpoint_masked": 0.1951738570827747,
+        "Q_diss_exact_midpoint": 0.1386020704315622,
+        "dE_symplectic_shadow_term": 5.989405240640039e-07,
+        "reconstructed_E_tot": 0.05657238559173658,
+        "first_law_closure_residual_abs_J": 4.85722573273506e-17
+      }
+    },
+    "modal_t4_64ch_sin_benchmark": {
+      "mode": "modal_t4_64ch_sin",
+      "n_steps": 100,
+      "driven_channels": 64,
+      "active_channels_within_driven_range": [
+        32
+      ],
+      "stillness_channels_within_driven_range": 63,
+      "omega_0_mass_gap_floor": 0.039864144290326864,
+      "float32_script_replica": {
+        "kinetic_energy_T": 0.24070268869400024,
+        "potential_energy_V": 0.009201793745183944,
+        "total_energy_E": 0.2499044824391842,
+        "cumulative_work_in_naive_unmasked": 12.844996860623365,
+        "cumulative_dissipated_endpoint": 2.5911860813765077,
+        "naive_net_work_minus_diss": 10.253810779246857,
+        "naive_balance_discrepancy_J": 10.003906296807672,
+        "naive_overcount_ratio": 4.506192033666952,
+        "cumulative_work_in_aperture_masked_endpoint": 2.8505214080214505,
+        "masked_endpoint_net_work_minus_diss": 0.25933532664494274,
+        "masked_endpoint_residual_J": 0.009430844205758543,
+        "masked_endpoint_relative_error_pct": 3.7737795311669116,
+        "phase_locking_value_PLV": 0.9091134667396545
+      },
+      "float64_exact_verlet_closure": {
+        "kinetic_energy_T": 0.24070267344102314,
+        "potential_energy_V": 0.00920179712940085,
+        "total_energy_E": 0.249904470570424,
+        "W_in_exact_midpoint_masked": 2.8342083205921647,
+        "Q_diss_exact_midpoint": 2.584296924921523,
+        "dE_symplectic_shadow_term": -6.9251002147851285e-06,
+        "reconstructed_E_tot": 0.2499044705704268,
+        "first_law_closure_residual_abs_J": 2.8033131371785203e-15
+      }
+    }
+  },
+  "priority_3_coherent_240_and_outlier_null_controls": {
+    "analytical_gaussian_rms_2_35_null": {
+      "target_rms": 2.35,
+      "n_dim": 729,
+      "round_clamp_zero_band": "[-0.5, +0.5]",
+      "p_zero": 0.1684904822232256,
+      "p_pos": 0.4157547588883872,
+      "p_neg": 0.4157547588883872,
+      "prob_surviving_coherent": 0.34570403907668196,
+      "prob_overlap_cancel": 0.3740930816764971,
+      "prob_asymmetric_one_zero": 0.280202879246821,
+      "expected_surviving_coherent_out_of_729": 252.01824448690115,
+      "std_surviving_coherent_out_of_729": 12.841126097300217,
+      "expected_overlap_cancel_out_of_729": 272.71385654216635,
+      "std_overlap_cancel_out_of_729": 13.064971853487675,
+      "z_score_of_240_under_null": -0.9359182672793728
+    },
+    "monte_carlo_10000_sphere_rms_2_35": {
+      "mean_surviving_coherent": 252.256,
+      "std_surviving_coherent": 12.781481291305793,
+      "p05_surviving_coherent": 231.0,
+      "p95_surviving_coherent": 273.0,
+      "mean_overlap_cancel": 272.8223,
+      "std_overlap_cancel": 13.023767608107878
+    },
+    "observed_stage5_h100_report": {
+      "surviving_coherent_across_tau": [
+        240,
+        244,
+        248,
+        240,
+        238,
+        238,
+        238,
+        244,
+        242,
+        242,
+        246
+      ],
+      "surviving_mean": 241.8181818181818,
+      "cancelled_zero_across_tau": [
+        277,
+        286,
+        296,
+        283,
+        274,
+        278,
+        285,
+        269,
+        271,
+        266,
+        274
+      ],
+      "cancelled_mean": 278.09090909090907,
+      "left_right_cosine_across_tau": [
+        0.00312,
+        -0.02113,
+        -0.04708,
+        -0.04364,
+        -0.04707,
+        -0.05691,
+        -0.06238,
+        -0.04334,
+        -0.04266,
+        -0.03493,
+        -0.05286
+      ]
+    },
+    "outlier_cutoff_audit": {
+      "rule_in_code": "cutoff_pt = int(N * 0.8)",
+      "stitched_729_dim_1536": {
+        "N": 1536,
+        "cutoff_idx": 1228,
+        "n_outlier_modes": 308,
+        "isotropic_null_energy_ratio": 0.20052083333333334,
+        "observed_range_in_h100_reports": [
+          0.1859,
+          0.2352
+        ]
+      },
+      "tph_1667_dim_256": {
+        "N": 256,
+        "cutoff_idx": 204,
+        "n_outlier_modes": 52,
+        "isotropic_null_energy_ratio": 0.203125,
+        "observed_range_in_h100_reports": [
+          0.1869,
+          0.189
+        ]
+      }
+    }
+  },
+  "priority_4_decoder_readout_collapse": {
+    "swarm_bridged_model_stage3": {
+      "arc_fracture_64x64": {
+        "emitted_token_ids_16": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "unique_tokens_emitted": 1,
+        "emitted_lsd_string": "[2][2][2][2][2][2][2][2][2][2][2][2][2][2][2][2]",
+        "emitted_binary_parity": "0000000000000000"
+      },
+      "rule30_single_seed": {
+        "emitted_token_ids_16": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "unique_tokens_emitted": 1,
+        "emitted_lsd_string": "[2][2][2][2][2][2][2][2][2][2][2][2][2][2][2][2]",
+        "emitted_binary_parity": "0000000000000000"
+      },
+      "binary_alt_0101_chair": {
+        "emitted_token_ids_16": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "unique_tokens_emitted": 1,
+        "emitted_lsd_string": "[2][2][2][2][2][2][2][2][2][2][2][2][2][2][2][2]",
+        "emitted_binary_parity": "0000000000000000"
+      },
+      "gateway_496_handshake": {
+        "emitted_token_ids_16": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "unique_tokens_emitted": 1,
+        "emitted_lsd_string": "[2][2][2][2][2][2][2][2][2][2][2][2][2][2][2][2]",
+        "emitted_binary_parity": "0000000000000000"
+      }
+    },
+    "tph_1667_stage4_checkpoints_in_probe": {
+      "tph_model_k8s_20250804_193056.pth": {
+        "entropy_ratio_1000_arc": 0.99851,
+        "entropy_ratio_729_r30": 0.9966,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          900,
+          900,
+          186,
+          900,
+          900,
+          186,
+          599,
+          186,
+          900,
+          900,
+          186,
+          900
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "00000010000000000010010010000100011",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_194756.pth": {
+        "entropy_ratio_1000_arc": 0.99862,
+        "entropy_ratio_729_r30": 0.99658,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          850,
+          850,
+          900,
+          850,
+          850,
+          900,
+          900,
+          900,
+          850,
+          850,
+          900,
+          850
+        ],
+        "unique_arc_tokens_in_first12": 2,
+        "r30_binary_reply_35bits": "00000000000000000000000000000000000",
+        "unique_bits_in_r30_reply": 1
+      },
+      "tph_model_k8s_20250804_200532.pth": {
+        "entropy_ratio_1000_arc": 0.99866,
+        "entropy_ratio_729_r30": 0.99667,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          165,
+          165,
+          465,
+          165,
+          165,
+          767,
+          767,
+          767,
+          165,
+          165,
+          767,
+          165
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "11111111111111111111111111111111101",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_202410.pth": {
+        "entropy_ratio_1000_arc": 0.99875,
+        "entropy_ratio_729_r30": 0.99676,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          850,
+          850,
+          571,
+          850,
+          165,
+          571,
+          900,
+          571,
+          850,
+          165,
+          571,
+          165
+        ],
+        "unique_arc_tokens_in_first12": 4,
+        "r30_binary_reply_35bits": "00101101011111111110101111000101100",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_204142.pth": {
+        "entropy_ratio_1000_arc": 0.99885,
+        "entropy_ratio_729_r30": 0.99685,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          900,
+          900,
+          741,
+          900,
+          900,
+          741,
+          741,
+          533,
+          900,
+          477,
+          741,
+          477
+        ],
+        "unique_arc_tokens_in_first12": 4,
+        "r30_binary_reply_35bits": "00100111011111010111111011000101101",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_205917.pth": {
+        "entropy_ratio_1000_arc": 0.99883,
+        "entropy_ratio_729_r30": 0.99692,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          477,
+          477,
+          859,
+          477,
+          477,
+          859,
+          859,
+          859,
+          477,
+          477,
+          859,
+          477
+        ],
+        "unique_arc_tokens_in_first12": 2,
+        "r30_binary_reply_35bits": "11111111111111111111111111111111101",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_211647.pth": {
+        "entropy_ratio_1000_arc": 0.99887,
+        "entropy_ratio_729_r30": 0.99701,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          900,
+          900,
+          859,
+          900,
+          900,
+          859,
+          859,
+          859,
+          900,
+          483,
+          859,
+          900
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "00100111011011010111111011000101000",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_213453.pth": {
+        "entropy_ratio_1000_arc": 0.99887,
+        "entropy_ratio_729_r30": 0.99711,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          518,
+          518,
+          477,
+          165,
+          165,
+          477,
+          477,
+          900,
+          530,
+          166,
+          477,
+          166
+        ],
+        "unique_arc_tokens_in_first12": 6,
+        "r30_binary_reply_35bits": "00111110001011111111101101001101101",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_215259.pth": {
+        "entropy_ratio_1000_arc": 0.9989,
+        "entropy_ratio_729_r30": 0.99725,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          756,
+          756,
+          416,
+          756,
+          756,
+          416,
+          416,
+          416,
+          756,
+          756,
+          416,
+          859
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "00000000000100000000000000000100000",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_221138.pth": {
+        "entropy_ratio_1000_arc": 0.999,
+        "entropy_ratio_729_r30": 0.99734,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          601,
+          601,
+          539,
+          601,
+          901,
+          900,
+          539,
+          539,
+          901,
+          601,
+          539,
+          601
+        ],
+        "unique_arc_tokens_in_first12": 4,
+        "r30_binary_reply_35bits": "11111011111111111111101110111111101",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_222911.pth": {
+        "entropy_ratio_1000_arc": 0.9991,
+        "entropy_ratio_729_r30": 0.99743,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          785,
+          785,
+          165,
+          785,
+          785,
+          379,
+          165,
+          379,
+          785,
+          785,
+          165,
+          785
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "11111111111111111111111111111111111",
+        "unique_bits_in_r30_reply": 1
+      },
+      "tph_model_k8s_20250804_224718.pth": {
+        "entropy_ratio_1000_arc": 0.99909,
+        "entropy_ratio_729_r30": 0.99756,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          900,
+          900,
+          86,
+          900,
+          900,
+          86,
+          599,
+          299,
+          900,
+          900,
+          86,
+          900
+        ],
+        "unique_arc_tokens_in_first12": 4,
+        "r30_binary_reply_35bits": "00000011000010000001110010000000010",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_230521.pth": {
+        "entropy_ratio_1000_arc": 0.99914,
+        "entropy_ratio_729_r30": 0.99767,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          806,
+          806,
+          629,
+          806,
+          806,
+          629,
+          629,
+          629,
+          806,
+          806,
+          629,
+          806
+        ],
+        "unique_arc_tokens_in_first12": 2,
+        "r30_binary_reply_35bits": "00100111001011010111111011000100010",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_232326.pth": {
+        "entropy_ratio_1000_arc": 0.99908,
+        "entropy_ratio_729_r30": 0.99774,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          55,
+          55,
+          86,
+          55,
+          55,
+          86,
+          900,
+          900,
+          447,
+          55,
+          900,
+          55
+        ],
+        "unique_arc_tokens_in_first12": 4,
+        "r30_binary_reply_35bits": "11011000110101101000000100111011111",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250804_234027.pth": {
+        "entropy_ratio_1000_arc": 0.99913,
+        "entropy_ratio_729_r30": 0.99782,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          165,
+          451,
+          859,
+          451,
+          165,
+          859,
+          859,
+          859,
+          951,
+          165,
+          859,
+          951
+        ],
+        "unique_arc_tokens_in_first12": 4,
+        "r30_binary_reply_35bits": "11111111111111111111111111111111111",
+        "unique_bits_in_r30_reply": 1
+      },
+      "tph_model_k8s_20250804_235728.pth": {
+        "entropy_ratio_1000_arc": 0.99918,
+        "entropy_ratio_729_r30": 0.99787,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          806,
+          806,
+          288,
+          806,
+          806,
+          288,
+          288,
+          288,
+          806,
+          951,
+          288,
+          806
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "00000000010000000000000000001001001",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250805_001607.pth": {
+        "entropy_ratio_1000_arc": 0.99925,
+        "entropy_ratio_729_r30": 0.99797,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          25,
+          25,
+          859,
+          25,
+          300,
+          859,
+          859,
+          859,
+          300,
+          25,
+          859,
+          300
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "11110111011011010111111011110100010",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250805_003413.pth": {
+        "entropy_ratio_1000_arc": 0.99918,
+        "entropy_ratio_729_r30": 0.998,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          952,
+          952,
+          699,
+          952,
+          952,
+          699,
+          699,
+          699,
+          952,
+          952,
+          699,
+          952
+        ],
+        "unique_arc_tokens_in_first12": 2,
+        "r30_binary_reply_35bits": "00100111001011010111111011000100000",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250805_005250.pth": {
+        "entropy_ratio_1000_arc": 0.99926,
+        "entropy_ratio_729_r30": 0.9981,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          730,
+          730,
+          859,
+          730,
+          730,
+          859,
+          859,
+          859,
+          730,
+          730,
+          859,
+          730
+        ],
+        "unique_arc_tokens_in_first12": 2,
+        "r30_binary_reply_35bits": "00100111001011010111111011000100001",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250805_011019.pth": {
+        "entropy_ratio_1000_arc": 0.99925,
+        "entropy_ratio_729_r30": 0.99817,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          830,
+          830,
+          699,
+          830,
+          830,
+          699,
+          699,
+          699,
+          952,
+          952,
+          699,
+          830
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "00100111001011010111111011000100000",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250805_012827.pth": {
+        "entropy_ratio_1000_arc": 0.99926,
+        "entropy_ratio_729_r30": 0.99824,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          411,
+          539,
+          699,
+          539,
+          411,
+          699,
+          699,
+          699,
+          539,
+          411,
+          699,
+          411
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "11111111111111111111111111111111111",
+        "unique_bits_in_r30_reply": 1
+      },
+      "tph_model_k8s_20250805_014631.pth": {
+        "entropy_ratio_1000_arc": 0.99926,
+        "entropy_ratio_729_r30": 0.99834,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          300,
+          411,
+          699,
+          300,
+          300,
+          699,
+          699,
+          699,
+          300,
+          300,
+          699,
+          411
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "01100111001111010111111011000100000",
+        "unique_bits_in_r30_reply": 2
+      },
+      "tph_model_k8s_20250805_020510.pth": {
+        "entropy_ratio_1000_arc": 0.99924,
+        "entropy_ratio_729_r30": 0.99837,
+        "gate_a1_entropy_pass": false,
+        "arc_top1_tokens_first12": [
+          447,
+          447,
+          741,
+          447,
+          447,
+          741,
+          202,
+          741,
+          447,
+          447,
+          202,
+          447
+        ],
+        "unique_arc_tokens_in_first12": 3,
+        "r30_binary_reply_35bits": "11111101110111101011101100111111111",
+        "unique_bits_in_r30_reply": 2
+      }
+    },
+    "tph_1667_stage4_12turn_dialogue_in_dense": {
+      "dialogue_rule30_single_seed": {
+        "brain_b_checkpoint": "tph_model_k8s_20250804_231651.pth",
+        "turn1_brain_a_trits_head12": [
+          652,
+          693,
+          689,
+          0,
+          364,
+          648,
+          415,
+          392,
+          291,
+          485,
+          691,
+          0
+        ],
+        "turn12_brain_a_trits_head12": [
+          0,
+          0,
+          416,
+          0,
+          0,
+          416,
+          416,
+          416,
+          0,
+          0,
+          416,
+          0
+        ],
+        "turn12_brain_a_unique_trits_in_head12": 2,
+        "turn12_brain_a_unique_729_states_full64": 5,
+        "turn12_brain_a_bits_35": "00000000000000000000000000100000000",
+        "turn1_brain_b_tokens_head12": [
+          539,
+          539,
+          900,
+          539,
+          539,
+          900,
+          900,
+          900,
+          539,
+          539,
+          900,
+          539
+        ],
+        "turn12_brain_b_tokens_head12": [
+          539,
+          539,
+          900,
+          539,
+          539,
+          900,
+          900,
+          900,
+          539,
+          539,
+          900,
+          539
+        ],
+        "turn12_brain_b_unique_1000_tokens_full64": 9,
+        "unique_brain_b_head12_sequences_across_12_turns": 1
+      },
+      "dialogue_videoframe_274355_fracture": {
+        "brain_b_checkpoint": "tph_model_k8s_20250804_231651.pth",
+        "turn1_brain_a_trits_head12": [
+          640,
+          648,
+          595,
+          364,
+          648,
+          0,
+          648,
+          648,
+          0,
+          190,
+          0,
+          648
+        ],
+        "turn12_brain_a_trits_head12": [
+          364,
+          364,
+          312,
+          364,
+          364,
+          312,
+          312,
+          312,
+          364,
+          364,
+          312,
+          364
+        ],
+        "turn12_brain_a_unique_trits_in_head12": 2,
+        "turn12_brain_a_unique_729_states_full64": 4,
+        "turn12_brain_a_bits_35": "00000000000000000000000000000000010",
+        "turn1_brain_b_tokens_head12": [
+          539,
+          539,
+          900,
+          539,
+          539,
+          900,
+          900,
+          900,
+          539,
+          539,
+          900,
+          539
+        ],
+        "turn12_brain_b_tokens_head12": [
+          539,
+          539,
+          900,
+          539,
+          539,
+          900,
+          900,
+          900,
+          539,
+          539,
+          900,
+          539
+        ],
+        "turn12_brain_b_unique_1000_tokens_full64": 9,
+        "unique_brain_b_head12_sequences_across_12_turns": 1
+      }
+    },
+    "vliw_gate_swarm_workloads": {
+      "workload1_videoframe_274355_fracture": {
+        "command_name": "videoframe_274355_fracture_gate",
+        "final_ternary_state": 0,
+        "unlocked_at_turn": null,
+        "turns_evaluated": 8,
+        "turn1_dominant_key729": 637,
+        "turn1_lyapunov_energy": 0.5532,
+        "last_turn_dominant_key729": 319,
+        "last_turn_lyapunov_energy": 2.9272
+      },
+      "workload2_rule30_single_seed_horizon": {
+        "command_name": "rule30_single_seed_horizon_gate",
+        "final_ternary_state": 1,
+        "unlocked_at_turn": 4,
+        "turns_evaluated": 4,
+        "turn1_dominant_key729": 378,
+        "turn1_lyapunov_energy": 1.1193,
+        "last_turn_dominant_key729": 364,
+        "last_turn_lyapunov_energy": 0.1042
+      },
+      "workload3_adversarial_forged_command": {
+        "command_name": "adversarial_forged_command_gate",
+        "final_ternary_state": -1,
+        "unlocked_at_turn": null,
+        "turns_evaluated": 1,
+        "turn1_dominant_key729": 637,
+        "turn1_lyapunov_energy": 0.5532,
+        "last_turn_dominant_key729": 637,
+        "last_turn_lyapunov_energy": 0.5532
+      }
+    },
+    "tph_probe_arc3_games": {
+      "checkpoint_static_lanes": {
+        "alu": 0.194427,
+        "flow": 0.208185,
+        "load": 0.194392,
+        "store": 0.209305,
+        "valu": 0.193692
+      },
+      "games_summary": {
+        "ar25-0c556536": {
+          "events": 80,
+          "dominant_board_lane": "store",
+          "lane_wins": {
+            "alu": 0,
+            "flow": 0,
+            "load": 0,
+            "store": 80,
+            "valu": 0
+          },
+          "same_winner_fraction": 1.0,
+          "cosine_min": 0.907359,
+          "cosine_max": 0.954765
+        },
+        "bp35-0a0ad940": {
+          "events": 80,
+          "dominant_board_lane": "store",
+          "lane_wins": {
+            "alu": 0,
+            "flow": 0,
+            "load": 18,
+            "store": 46,
+            "valu": 16
+          },
+          "same_winner_fraction": 0.575,
+          "cosine_min": 0.951476,
+          "cosine_max": 0.999586
+        },
+        "cd82-fb555c5d": {
+          "events": 80,
+          "dominant_board_lane": "store",
+          "lane_wins": {
+            "alu": 0,
+            "flow": 0,
+            "load": 0,
+            "store": 80,
+            "valu": 0
+          },
+          "same_winner_fraction": 1.0,
+          "cosine_min": 0.909477,
+          "cosine_max": 0.946727
+        },
+        "cn04-2fe56bfb": {
+          "events": 80,
+          "dominant_board_lane": "store",
+          "lane_wins": {
+            "alu": 0,
+            "flow": 0,
+            "load": 0,
+            "store": 80,
+            "valu": 0
+          },
+          "same_winner_fraction": 1.0,
+          "cosine_min": 0.90882,
+          "cosine_max": 0.945403
+        },
+        "dc22-fdcac232": {
+          "events": 80,
+          "dominant_board_lane": "store",
+          "lane_wins": {
+            "alu": 0,
+            "flow": 0,
+            "load": 0,
+            "store": 80,
+            "valu": 0
+          },
+          "same_winner_fraction": 1.0,
+          "cosine_min": 0.914901,
+          "cosine_max": 0.945394
+        }
+      }
+    },
+    "arc3_trainer_22_eeg_trees": {
+      "total_trees": 22,
+      "inert_trees_count": 16,
+      "active_trees_count": 6,
+      "inert_tree_ids": [
+        "elite_tree_000",
+        "elite_tree_001",
+        "elite_tree_002",
+        "elite_tree_003",
+        "elite_tree_004",
+        "elite_tree_006",
+        "elite_tree_007",
+        "elite_tree_008",
+        "elite_tree_009",
+        "elite_tree_010",
+        "elite_tree_012",
+        "elite_tree_013",
+        "elite_tree_014",
+        "elite_tree_015",
+        "elite_tree_016",
+        "elite_tree_019"
+      ],
+      "active_tree_ids": [
+        "elite_tree_005",
+        "elite_tree_011",
+        "elite_tree_017",
+        "elite_tree_018",
+        "elite_tree_020",
+        "elite_tree_021"
+      ],
+      "positive_labels": 0,
+      "train_positive": 0,
+      "val_positive": 0
+    }
+  }
+}
