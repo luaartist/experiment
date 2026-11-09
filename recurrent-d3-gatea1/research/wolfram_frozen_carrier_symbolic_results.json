@@ -1,0 +1,73 @@
+{
+	"engine":"Wolfram Language Kernel",
+	"wolfram_version":"14.2.0 for Microsoft Windows (64-bit) (January 7, 2025)",
+	"pillar_1_symbolic_recurrence_and_cad_corridor":{
+		"rsolve_closed_form_xt":"(g*(-1 + (1 + (-1 + beta)*lam)^t)*u0)\/(-1 + beta)",
+		"symbolic_pole_expression":"1 + (-1 + beta)*lam",
+		"exact_rational_pole_at_corridor":"23\/25",
+		"exact_rational_steady_state_at_corridor":"3\/4",
+		"universal_asymptotic_stability_forall_beta_lam_in_0_1":true,
+		"cad_corridor_condition_p_ge_9_10":"(Inequality[0, Less, beta, Less, 9\/10] && Inequality[0, Less, lam, LessEqual, -(-10 + 10*beta)^(-1)]) || (Inequality[9\/10, LessEqual, beta, Less, 1] && Inequality[0, Less, lam, Less, 1])",
+		"unconditional_rmsnorm_pole_inflation_forall_s":false,
+		"exact_rmsnorm_pole_inflation_bifurcation_theorem_proved":true,
+		"bifurcation_boundary_formula":"p < p_eff < 1  <==>  0 < s < r0 * Sqrt[1 - p^2]"
+	},
+	"pillar_2_certified_rational_counterexample_isotropic_vs_shift":{
+		"theorem":"For any isotropic scalar-pole carrier A = p*I, lag subspaces are collinear; FindInstance constructs exact rational trajectories with opposite lag-1 signs (u_{t-1}^A = +1 vs u_{t-1}^B = -1) and identical current input (u_t^A = u_t^B = +1) that yield 100% identical isotropic carrier state x_t^A == x_t^B, whereas the Shift-Mixed carrier separates them and recovers u_{t-1} with exact rational error 0.",
+		"find_instance_rational_witness":"{uA2 -> 0, uA1 -> 1, uA0 -> 1, uB2 -> 50\/23, uB1 -> -1, uB0 -> 1}",
+		"isotropic_state_A":"{72\/625, 0, 0, 0, 0, 0}",
+		"isotropic_state_B":"{72\/625, 0, 0, 0, 0, 0}",
+		"isotropic_l2_distance":"0",
+		"shift_mixed_state_A":"{3\/50, 0, 69\/1250, 0, 0, 0}",
+		"shift_mixed_state_B":"{3\/50, 0, -69\/1250, 0, 69\/625, 0}",
+		"shift_mixed_l2_distance":"(69*Sqrt[2])\/625",
+		"exact_rational_readout_recovered_lag1_A":1,
+		"exact_rational_readout_recovered_lag1_B":-1
+	},
+	"pillar_3_symbolic_kalman_controllability_and_observability":{
+		"isotropic_6d_controllability_rank":2,
+		"shift_mixed_6d_controllability_rank":6,
+		"shift_mixed_6d_observability_rank":6,
+		"shift_mixed_reachability_determinant":"psym^6",
+		"exact_symbolic_left_inverse_readout":"{{1, 0, 0, 0, 0, 0}, {0, 1, 0, 0, 0, 0}, {0, 0, psym^(-1), 0, 0, 0}, {0, 0, 0, psym^(-1), 0, 0}, {0, 0, 0, 0, psym^(-2), 0}, {0, 0, 0, 0, 0, psym^(-2)}}",
+		"symbolic_left_inverse_identity_error":0
+	},
+	"pillar_4_checklist_11_8c_symbolic_periodic_orbit_separation":{
+		"stream_A_periodic_orbit_symbolic":"{(1 + p)^(-1), -(1 + p)^(-1), (1 + p)^(-1), -(1 + p)^(-1)}",
+		"stream_B_periodic_orbit_symbolic":"{(1 + p)\/(1 + p^2), (-1 + p)\/(1 + p^2), -((1 + p)\/(1 + p^2)), (1 - p)\/(1 + p^2)}",
+		"symbolic_state_difference_xA_minus_xB":"{(-2*p)\/((1 + p)*(1 + p^2)), (-2*p^2)\/((1 + p)*(1 + p^2)), (2*(1 + p + p^2))\/((1 + p)*(1 + p^2)), -2\/((1 + p)*(1 + p^2))}",
+		"coincidence_step_0_difference_formula":"(-2*p)\/((1 + p)*(1 + p^2))",
+		"coincidence_step_1_difference_formula":"(-2*p^2)\/((1 + p)*(1 + p^2))",
+		"universal_same_sign_separation_forall_p_in_0_1_proved":true,
+		"exact_rational_separation_at_p_23_25_step0":"-14375\/27696",
+		"exact_rational_separation_at_p_23_25_step1":"-13225\/27696",
+		"numeric_separation_at_p_092_step0":-0.51902801848642403235,
+		"numeric_separation_at_p_092_step1":-0.47750577700751010976
+	},
+	"pillar_5_delayed_temporal_xor_impossibility_and_bilinear_witness":{
+		"exists_linear_readout_over_reals_resolve":false,
+		"certified_bilinear_integer_readout_findinstance":"{w0 -> -1, w1 -> 2, w2 -> 2, w12 -> -4}"
+	},
+	"pillar_6_symplectic_velocity_verlet_jacobian_and_energy_identity":{
+		"symbolic_jacobian_determinant":"(dt*gamma - 2*m)^2\/(4*m^2)",
+		"undamped_hamiltonian_jacobian_det_gamma_0":1,
+		"damped_jacobian_det_at_benchmark_params":"25281\/25600",
+		"exact_shadow_work_energy_residual_formula":"shadowPotentialCorrection",
+		"exact_midpoint_first_law_algebraic_residual":0
+	},
+	"pillar_7_exact_combinatorics_and_50digit_binaural_null":{
+		"tesseract_4x4x4x4_total_cells":256,
+		"tesseract_4x4x4x4_hidden_interior_2x2x2x2":16,
+		"tesseract_4x4x4x4_visible_boundary_cells_4pow4_minus_2pow4":240,
+		"e8_root_count_112_plus_128":240,
+		"euler_totient_phi_729":486,
+		"exact_symbolic_binaural_coherent_probability":"Erfc[(5*Sqrt[2])\/47]^2\/2",
+		"exact_symbolic_binaural_cancel_probability":"Erf[(5*Sqrt[2])\/47]^2 + Erfc[(5*Sqrt[2])\/47]^2\/2",
+		"expected_binaural_coherent_modes_50digits":"252.01824448690112202938246475714128374854305969568",
+		"std_binaural_coherent_modes_50digits":"12.841126097300216056145895038811610043016002979821",
+		"expected_binaural_cancelled_modes_50digits":"272.71385654216633953009530673893175995376257376673",
+		"z_score_of_240_coherent_modes_50digits":"-0.93591826727937039261245660328934482897789379993031",
+		"analytical_100step_verlet_sigma_q_bulk_50digits":"0.222060660655527558119076015975857282075636927181",
+		"analytical_100step_verlet_sigma_q_active_50digits":"2.22060660655527558119076015975857282075636927181"
+	}
+}
